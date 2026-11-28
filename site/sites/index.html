@@ -27,6 +27,7 @@
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
   .card p{margin:0}
   .card a.btn{margin-top:auto;padding-top:14px;font-weight:700;text-decoration:none}
+  .badge{color:var(--amber);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
   footer{padding:40px 0;color:var(--muted);font-size:14px}
 
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -39,6 +40,11 @@
   .missing-banner p{margin:0;color:#fff;font-weight:700;font-size:15px;line-height:1.45}
   .missing-banner a{color:#ffd6d6}
 
+
+  .card .badge{margin:0}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+  .card .actions a.btn{margin-top:0;padding-top:0}
+  .soon-note{margin:0;color:var(--muted);font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -54,49 +60,84 @@
   <h2>Live sites</h2>
   <div class="grid">
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Freedom Angel Corps</h3>
       <p>Public site for Freedom Angel Corps, a Colorado corporation.</p>
-      <a class="btn" href="https://fac.oaudrey.com/">Open Freedom Angel Corps</a>
+      <div class="actions">
+        <a class="btn" href="https://fac.oaudrey.com/">Open Freedom Angel Corps</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>EcoAnchor</h3>
-      <p>Basalt-fiber ground anchor product site.</p>
-      <a class="btn" href="https://ecoanchor.oaudrey.com/">Open EcoAnchor</a>
+      <p>Basalt-fiber ground anchor product site. There is no checkout yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://ecoanchor.oaudrey.com/">Open EcoAnchor</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Sakura Property Scout</h3>
-      <p>Bargain-home intelligence for listings, not just cheap prices.</p>
-      <a class="btn" href="https://sakura.oaudrey.com/">Open Sakura Property Scout</a>
+      <p>Bargain-home intelligence for listings, not just cheap prices. The site is a listings tool; there is no product checkout.</p>
+      <div class="actions">
+        <a class="btn" href="https://sakura.oaudrey.com/">Open Sakura Property Scout</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>Project Face</h3>
-      <p>AI-powered skin analysis.</p>
-      <a class="btn" href="https://project-face.oaudrey.com/project-face/">Open Project Face</a>
+      <p>AI-powered skin analysis. There is no checkout yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://project-face.oaudrey.com/project-face/">Open Project Face</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Meet Audrey Evans</h3>
       <p>A central hub for music, data intelligence, apps and other work.</p>
-      <a class="btn" href="https://meetaudrey.oaudrey.com/">Open Meet Audrey</a>
+      <div class="actions">
+        <a class="btn" href="https://meetaudrey.oaudrey.com/">Open Meet Audrey</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>soul2bowl</h3>
-      <p>Local catering, meal planning and pickup food in Northern Colorado.</p>
-      <a class="btn" href="https://soul2bowl.oaudrey.com/">Open soul2bowl</a>
+      <p>Local catering, meal planning and pickup food in Northern Colorado. Online ordering is not available yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://soul2bowl.oaudrey.com/">Open soul2bowl</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>Pretty Portions</h3>
-      <p>Tiny bites, big joy.</p>
-      <a class="btn" href="https://pretty-portions.oaudrey.com/">Open Pretty Portions</a>
+      <p>Tiny bites, big joy. The site has a waitlist; there is no checkout yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://pretty-portions.oaudrey.com/">Open Pretty Portions</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">From $19</p>
       <h3>Deck-to-Video Kit</h3>
-      <p>Turn any slide deck into a 30-second AI video.</p>
-      <a class="btn" href="https://deck-to-video.oaudrey.com/">Open the Deck-to-Video Kit</a>
+      <p>Turn any slide deck into a 30-second AI video. Playbook $19, Full Kit $49, or request done-for-you at $299.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/deck-to-video-playbook">Buy the Playbook — $19</a>
+        <a class="btn" href="https://angelreporter.gumroad.com/l/deck-to-video-kit">Buy the Full Kit — $49</a>
+        <a class="btn" href="mailto:angelreporters@gmail.com?subject=Done-for-you%20deck%20video%20(from%20%24299)">Request done-for-you — $299</a>
+        <a class="btn" href="https://deck-to-video.oaudrey.com/">Open the product page</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>Aloha hub draft</h3>
-      <p>Kimi’s Hawaiian-theme oaudrey.com hub, with product tabs. Published as it was written.</p>
-      <a class="btn" href="/aloha/">Open the Aloha hub</a>
+      <p>Kimi’s Hawaiian-theme oaudrey.com hub, with product tabs. The ventures on that page are not for sale yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="/aloha/">Open the Aloha hub</a>
+      </div>
     </article>
   </div>
 </section>
