@@ -157,7 +157,8 @@ function rewriteMeetAudreyLinks(html) {
   const to = 'https://oaudrey.com/openaudrey/';
   return String(html || '')
     .replaceAll('https://www.meetaudreyevans.com', to)
-    .replaceAll('https://meetaudreyevans.com', to);
+    .replaceAll('https://meetaudreyevans.com', to)
+    .replaceAll('>meetaudreyevans.com<', '>oaudrey.com/openaudrey/<');
 }
 
 function hideZeroWaitlist(html) {

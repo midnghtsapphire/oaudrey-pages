@@ -1,3 +1,5 @@
+- 2026-11-28 — WebForge: Also rewrite the visible Deck-to-Video footer label so it no longer shows meetaudreyevans.com after the href was pointed at OpenAudrey.
+
 - 2026-11-28 — WebForge: Site tidy and a Books tab. Removed the internal “upload the PDF” note from the home page. Rewrote the Deck-to-Video footer (and structured-data author URL) from meetaudreyevans.com to https://oaudrey.com/openaudrey/. Hid Pretty Portions’ “Join 0 others” waitlist count until it is non-zero (oaudrey-app-paths Worker). Removed bot names from public pages, including the Sites blurb for the Aloha hub, and moved `site/README.md` out of the published tree. Confirmed /aloha product links were already marked Coming soon (no dead hrefs). Added `/books` with plain Amazon links for eight live titles (no affiliate tags, no prices). The soul2bowl README issue is on that site’s own origin and was left alone. The Pretty Portions and Deck-to-Video rewrites go live after Worker `oaudrey-app-paths` is redeployed.
 
 - 2026-11-28 — WebForge: Sort the `/bots` live feed by most recently updated public pull requests so the board shows current work, not the oldest PRs.
