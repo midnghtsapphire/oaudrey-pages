@@ -19,3 +19,8 @@ No scripts, no embeds, no cookies, no tracking or affiliate code; CSP stays `def
 - Previous versions kept as `index.html.superseded-2026-11-28-pre-membership` and `worker.js.superseded-2026-11-28-pre-membership`.
 - Rollback: re-upload `worker.js.superseded-2026-11-28-pre-membership` under Worker name `peekabyss-pages`.
 - Plan and draft PayPal specs live in `midnghtsapphire/peekabyss` under `membership/` and `school/`.
+
+## 2026-11-28 (PayPal): join buttons on
+- Membership section now has three plain `<a>` links to PayPal subscription plans (Explorer Monthly $4.99, Explorer Yearly $39, Founding Family Yearly $29, labeled "First 50 families"), plus a `#thanks` section. No scripts, no pixels, CSP unchanged.
+- **The 50-family cap is manual.** PayPal cannot cap subscribers. When 50 founding families have joined, turn the Founding Family plan OFF in the PayPal dashboard and remove its card from `index.html`.
+- Rollback: re-upload `worker.js.superseded-2026-11-28-pre-paypal` as Worker `peekabyss-pages` (restores the "coming soon" buttons).
