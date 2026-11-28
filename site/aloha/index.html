@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>oAudrey — Automation with Aloha · Freedom Angel Corp</title>
+    <meta
+      name="description"
+      content="oAudrey is the autonomous automation software hub for Freedom Angel Corp — software, mobile apps, autonomous systems, marketing & ecommerce products. A percentage of proceeds is donated to trafficking survivors for reskilling, recovery, and restoration."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;"
+    />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#160F33" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="oAudrey — Automation with Aloha" />
+    <meta
+      property="og:description"
+      content="Autonomous automation hub for Freedom Angel Corp. Proceeds fund reskilling, recovery, and restoration for trafficking survivors."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oaudrey.com" />
+
+    <!-- Tailwind CSS (CDN; matches the FieldWork landing-page convention) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter + JetBrains Mono + Pacifico (aloha script accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              twilight: "#160F33", // deep Hawaiian dusk
+              dusk: "#241848", // upper sky
+              coral: "#FF7A59", // setting sun
+              golden: "#FFB25A", // golden hour
+              hibiscus: "#FF4D8D", // hibiscus pink
+              lagoon: "#0FB5AE", // lagoon teal
+              cyan: "#3DDCFF", // signal cyan (brand carry-over)
+              sand: "#FBE8C8", // warm sand
+              foam: "#EAFBF8", // sea foam
+              mist: "#A9A3C7", // dusk mist (muted text)
+              gold: "#F7C948", // mission gold (brand carry-over)
+              ember: "#FF6B6B", // advocacy ember (brand carry-over)
+              palm: "#1E5E4E", // palm green
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+              aloha: ["Pacifico", "cursive"],
+            },
+            letterSpacing: { tightest: "-0.035em" },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        color: #eafbf8;
+        background: #160f33;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---- Hawaiian sunset sky ---- */
+      .sunset-sky {
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 108%, rgba(255, 122, 89, 0.55), transparent 60%),
+          radial-gradient(ellipse 70% 45% at 50% 112%, rgba(255, 178, 90, 0.5), transparent 55%),
+          radial-gradient(ellipse 50% 32% at 50% 116%, rgba(255, 77, 141, 0.35), transparent 60%),
+          linear-gradient(180deg, #160f33 0%, #241848 38%, #4a2a6b 62%, #8a3d6e 82%, #c04f63 100%);
+      }
+      .glass {
+        background: rgba(36, 24, 72, 0.55);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(251, 232, 200, 0.12);
+      }
+      .glass:hover {
+        border-color: rgba(255, 178, 90, 0.35);
+      }
+      .circuit {
+        background-image:
+          linear-gradient(rgba(61, 220, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(61, 220, 255, 0.045) 1px, transparent 1px);
+        background-size: 44px 44px;
+      }
+
+      /* ---- Gentle motion (disabled under prefers-reduced-motion) ---- */
+      @keyframes drift {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-26px); }
+      }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) rotate(-2deg); }
+        50% { transform: translateY(-10px) rotate(2deg); }
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 1; }
+      }
+      .wave-drift-slow { animation: drift 14s ease-in-out infinite; }
+      .wave-drift { animation: drift 9s ease-in-out infinite reverse; }
+      .float-bob { animation: bob 7s ease-in-out infinite; }
+      .sun-shimmer { animation: shimmer 6s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .wave-drift-slow, .wave-drift, .float-bob, .sun-shimmer { animation: none !important; }
+      }
+
+      /* ---- Accessible tabs ---- */
+      [role="tab"] {
+        transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      }
+      [role="tab"][aria-selected="true"] {
+        background: linear-gradient(135deg, rgba(255, 122, 89, 0.18), rgba(255, 77, 141, 0.14));
+        border-color: rgba(255, 178, 90, 0.55);
+        color: #fbe8c8;
+      }
+      [role="tab"]:focus-visible {
+        outline: 2px solid #3ddcff;
+        outline-offset: 2px;
+      }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid #3ddcff;
+        outline-offset: 2px;
+      }
+      [role="tabpanel"][hidden] { display: none; }
+
+      .text-gradient-sunset {
+        background: linear-gradient(92deg, #ffb25a 0%, #ff7a59 45%, #ff4d8d 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .text-gradient-lagoon {
+        background: linear-gradient(92deg, #3ddcff 0%, #0fb5ae 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    </style>
+  </head>
+
+  <body class="sunset-sky min-h-screen">
+    <!-- ============ ORIGINAL SVG ART (no third-party assets) ============ -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <!-- oAudrey monogram: orbit + aperture + signal dot -->
+        <symbol id="oaudrey-mark" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="url(#markGrad)" stroke-width="2.5" />
+          <circle cx="24" cy="24" r="11" fill="none" stroke="url(#markGrad)" stroke-width="2" stroke-dasharray="10 6" />
+          <circle cx="24" cy="24" r="4" fill="#FFB25A" />
+          <circle cx="38.5" cy="14" r="3" fill="#3DDCFF" />
+        </symbol>
+        <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFB25A" />
+          <stop offset="100%" stop-color="#FF4D8D" />
+        </linearGradient>
+
+        <!-- Hibiscus bloom -->
+        <symbol id="hibiscus" viewBox="0 0 64 64">
+          <g fill="#FF4D8D">
+            <path d="M32 30c-8-14-2-24 0-26 2 2 8 12 0 26z" />
+            <path d="M32 30c-8-14-2-24 0-26 2 2 8 12 0 26z" transform="rotate(72 32 32)" />
+            <path d="M32 30c-8-14-2-24 0-26 2 2 8 12 0 26z" transform="rotate(144 32 32)" />
+            <path d="M32 30c-8-14-2-24 0-26 2 2 8 12 0 26z" transform="rotate(216 32 32)" />
+            <path d="M32 30c-8-14-2-24 0-26 2 2 8 12 0 26z" transform="rotate(288 32 32)" />
+          </g>
+          <circle cx="32" cy="32" r="4.5" fill="#FFB25A" />
+          <path d="M32 32c4-8 10-12 16-13" stroke="#F7C948" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <circle cx="49" cy="18.6" r="2.4" fill="#F7C948" />
+        </symbol>
+
+        <!-- Plumeria -->
+        <symbol id="plumeria" viewBox="0 0 64 64">
+          <g fill="#FBE8C8">
+            <path d="M32 32c-10-3-16-12-14-22 9 1 16 10 14 22z" />
+            <path d="M32 32c-10-3-16-12-14-22 9 1 16 10 14 22z" transform="rotate(72 32 32)" />
+            <path d="M32 32c-10-3-16-12-14-22 9 1 16 10 14 22z" transform="rotate(144 32 32)" />
+            <path d="M32 32c-10-3-16-12-14-22 9 1 16 10 14 22z" transform="rotate(216 32 32)" />
+            <path d="M32 32c-10-3-16-12-14-22 9 1 16 10 14 22z" transform="rotate(288 32 32)" />
+          </g>
+          <circle cx="32" cy="32" r="4" fill="#FFB25A" />
+        </symbol>
+
+        <!-- Palm silhouette -->
+        <symbol id="palm" viewBox="0 0 120 160">
+          <path d="M60 160c2-40 1-78-6-108" stroke="#0d0a24" stroke-width="7" fill="none" stroke-linecap="round" />
+          <g fill="none" stroke="#0d0a24" stroke-width="5" stroke-linecap="round">
+            <path d="M54 54C36 40 16 38 4 46c16 2 34 8 50 8z" />
+            <path d="M54 54C42 34 24 26 8 26c14 8 30 20 46 28z" />
+            <path d="M54 54c-2-22-12-38-26-44 8 14 18 32 26 44z" />
+            <path d="M54 54c10-20 28-28 44-28-14 8-28 20-44 28z" />
+            <path d="M54 54c16-12 36-14 50-8-16 4-34 8-50 8z" />
+            <path d="M54 54c4-20 16-34 30-40-10 14-20 28-30 40z" />
+          </g>
+          <circle cx="58" cy="56" r="5" fill="#0d0a24" />
+          <circle cx="50" cy="60" r="4.4" fill="#0d0a24" />
+        </symbol>
+
+        <!-- Wave layer -->
+        <symbol id="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path
+            d="M0 64c80-28 160-40 240-36s160 20 240 28 160 4 240-8 160-24 240-20 160 20 240 28 160 8 240-4v68H0z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ============ NAV ============ -->
+    <header class="fixed top-0 inset-x-0 z-50 glass border-x-0 border-t-0">
+      <nav class="mx-auto max-w-6xl px-5 py-3.5 flex items-center justify-between" aria-label="Main">
+        <a href="#top" class="flex items-center gap-3 group">
+          <svg class="w-9 h-9" aria-hidden="true"><use href="#oaudrey-mark" /></svg>
+          <span class="font-extrabold tracking-tightest text-xl text-sand">oAudrey</span>
+          <span class="hidden sm:inline font-aloha text-golden text-sm mt-1">aloha</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-foam/80">
+          <a href="#products" class="hover:text-golden transition-colors">Products</a>
+          <a href="#pledge" class="hover:text-golden transition-colors">Giving Pledge</a>
+          <a href="#subdomains" class="hover:text-golden transition-colors">Subdomains</a>
+          <a
+            href="#products"
+            class="rounded-full bg-gradient-to-r from-coral to-hibiscus px-4 py-2 font-semibold text-white shadow-lg shadow-hibiscus/25 hover:shadow-hibiscus/40 transition-shadow"
+            >Explore the hub</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <!-- IMAGE SLOT: hero — replace the CSS sunset with your Hawaiian photo by setting
+         style="background-image:url('assets/hero.jpg');background-size:cover;background-position:center"
+         on this section and keeping the overlay div for legibility. -->
+    <section id="top" class="relative overflow-hidden pt-36 pb-64 sm:pb-72">
+      <div class="circuit absolute inset-0" aria-hidden="true"></div>
+
+      <!-- Setting sun -->
+      <div class="sun-shimmer absolute left-1/2 -translate-x-1/2 bottom-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full"
+        style="background: radial-gradient(circle, #FFE3A3 0%, #FFB25A 34%, #FF7A59 62%, rgba(255,77,141,0.0) 74%); filter: blur(2px); opacity: .95;"
+        aria-hidden="true"></div>
+
+      <!-- Palm silhouettes -->
+      <svg class="absolute bottom-24 -left-4 w-36 sm:w-52 opacity-90 float-bob" style="animation-delay:-2s" aria-hidden="true"><use href="#palm" /></svg>
+      <svg class="absolute bottom-24 -right-6 w-44 sm:w-64 opacity-90 float-bob" style="transform: scaleX(-1); animation-delay:-4.5s" aria-hidden="true"><use href="#palm" /></svg>
+
+      <div class="relative mx-auto max-w-4xl px-5 text-center">
+        <p class="font-aloha text-2xl sm:text-3xl text-golden mb-4">Aloha kākou — welcome, everyone</p>
+        <h1 class="text-5xl sm:text-7xl font-black tracking-tightest leading-[1.02] text-sand">
+          Automation<br />with <span class="text-gradient-sunset">aloha</span>.
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-foam/85 max-w-2xl mx-auto leading-relaxed">
+          <strong class="text-sand">oAudrey</strong> is the autonomous software hub of
+          <strong class="text-sand">Freedom Angel Corp</strong> — an umbrella over self-running
+          software, mobile apps, autonomous systems, marketing and ecommerce products,
+          built to fill the gaps that need filling.
+        </p>
+        <p class="mt-4 text-sm sm:text-base text-mist max-w-xl mx-auto">
+          A percentage of every proceeds dollar funds
+          <span class="text-gold font-semibold">reskilling, recovery, and restoration</span>
+          for trafficking survivors.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#products"
+            class="rounded-full bg-gradient-to-r from-coral to-hibiscus px-7 py-3.5 font-bold text-white text-lg shadow-xl shadow-hibiscus/30 hover:shadow-hibiscus/50 hover:-translate-y-0.5 transition-all"
+            >Meet the products</a
+          >
+          <a
+            href="#pledge"
+            class="rounded-full glass px-7 py-3.5 font-semibold text-sand hover:border-gold/50 transition-colors"
+            >Our giving pledge</a
+          >
+        </div>
+      </div>
+
+      <!-- Layered waves -->
+      <div class="absolute bottom-0 inset-x-0" aria-hidden="true">
+        <svg class="wave-drift-slow block w-[110%] -ml-[5%] h-20 text-lagoon/25" viewBox="0 0 1440 120" preserveAspectRatio="none"><use href="#wave" fill="currentColor" /></svg>
+        <svg class="wave-drift block w-[110%] -ml-[5%] h-24 -mt-14 text-lagoon/45" viewBox="0 0 1440 120" preserveAspectRatio="none"><use href="#wave" fill="currentColor" /></svg>
+        <svg class="block w-full h-24 -mt-16 text-[#0d3f4d]" viewBox="0 0 1440 120" preserveAspectRatio="none"><use href="#wave" fill="currentColor" /></svg>
+        <div class="h-10 -mt-1 bg-[#0d3f4d]"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTS (accessible tabs) ============ -->
+    <section id="products" class="relative bg-[#0d3f4d] pt-4 pb-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="text-center mb-12">
+          <p class="font-aloha text-xl text-lagoon mb-2">nā huahana — the products</p>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tightest text-foam">
+            One hub. <span class="text-gradient-lagoon">Every venture.</span>
+          </h2>
+          <p class="mt-4 text-foam/70 max-w-2xl mx-auto">
+            Every Freedom Angel Corp product ships to its own
+            <code class="font-mono text-cyan text-sm">&lt;app&gt;.oaudrey.com</code> subdomain
+            and surfaces here as a tab.
+          </p>
+        </div>
+
+        <div class="glass rounded-3xl p-4 sm:p-8">
+          <div
+            role="tablist"
+            aria-label="oAudrey products"
+            class="flex flex-wrap gap-2 justify-center mb-8"
+          >
+            <button role="tab" id="tab-fieldwork" aria-selected="true" aria-controls="panel-fieldwork" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">FieldWork</button>
+            <button role="tab" id="tab-growlingeyes" aria-selected="false" aria-controls="panel-growlingeyes" tabindex="-1" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">GrowlingEyes</button>
+            <button role="tab" id="tab-penny" aria-selected="false" aria-controls="panel-penny" tabindex="-1" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">Penny Yield Scout</button>
+            <button role="tab" id="tab-agents" aria-selected="false" aria-controls="panel-agents" tabindex="-1" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">Agent Factory</button>
+            <button role="tab" id="tab-market" aria-selected="false" aria-controls="panel-market" tabindex="-1" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">Market</button>
+            <button role="tab" id="tab-coldtrace" aria-selected="false" aria-controls="panel-coldtrace" tabindex="-1" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">ColdTrace</button>
+            <button role="tab" id="tab-reese" aria-selected="false" aria-controls="panel-reese" tabindex="-1" class="rounded-full border border-foam/15 px-4 py-2 text-sm font-semibold text-foam/75">Reese Reviews</button>
+          </div>
+
+          <div class="relative">
+            <div role="tabpanel" id="panel-fieldwork" aria-labelledby="tab-fieldwork" class="text-center py-6">
+              <h3 class="text-2xl font-extrabold text-sand">FieldWork</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Field operations and research tooling — the original landing lane of the oAudrey hub.</p>
+              <a href="https://fieldwork.oaudrey.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">fieldwork.oaudrey.com ↗</a>
+            </div>
+            <div role="tabpanel" id="panel-growlingeyes" aria-labelledby="tab-growlingeyes" class="text-center py-6" hidden>
+              <h3 class="text-2xl font-extrabold text-sand">GrowlingEyes</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Watchful autonomous monitoring — eyes on what matters, around the clock.</p>
+              <a href="https://growlingeyes.oaudrey.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">growlingeyes.oaudrey.com ↗</a>
+            </div>
+            <div role="tabpanel" id="panel-penny" aria-labelledby="tab-penny" class="text-center py-6" hidden>
+              <h3 class="text-2xl font-extrabold text-sand">Penny Sovereign Yield Scout</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Yield scouting and micro-revenue intelligence for the sovereign portfolio.</p>
+              <a href="https://penny.oaudrey.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">penny.oaudrey.com ↗</a>
+            </div>
+            <div role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" class="text-center py-6" hidden>
+              <h3 class="text-2xl font-extrabold text-sand">Agent Factory</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Research-first autonomous agent production — including the Rex lane with no-key Perplexity research.</p>
+              <a href="https://agents.oaudrey.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">agents.oaudrey.com ↗</a>
+            </div>
+            <div role="tabpanel" id="panel-market" aria-labelledby="tab-market" class="text-center py-6" hidden>
+              <h3 class="text-2xl font-extrabold text-sand">Marketing &amp; Ecommerce</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Storefronts, funnels, and campaign automation for the product family.</p>
+              <a href="https://market.oaudrey.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">market.oaudrey.com ↗</a>
+            </div>
+            <div role="tabpanel" id="panel-coldtrace" aria-labelledby="tab-coldtrace" class="text-center py-6" hidden>
+              <h3 class="text-2xl font-extrabold text-sand">ColdTrace</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Cold-case research and trace analysis — structured timelines, evidence graphs, and long-memory investigation.</p>
+              <a href="https://coldtrace.oaudrey.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">coldtrace.oaudrey.com ↗</a>
+            </div>
+            <div role="tabpanel" id="panel-reese" aria-labelledby="tab-reese" class="text-center py-6" hidden>
+              <h3 class="text-2xl font-extrabold text-sand">Reese Reviews</h3>
+              <p class="mt-3 text-foam/75 max-w-xl mx-auto">Review intelligence and reputation signal processing.</p>
+              <a href="https://reesereviews.com" class="mt-5 inline-block font-mono text-cyan hover:text-golden transition-colors">reesereviews.com ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave divider into pledge -->
+      <div aria-hidden="true" class="mt-16">
+        <svg class="block w-full h-20 text-twilight" viewBox="0 0 1440 120" preserveAspectRatio="none"><use href="#wave" fill="currentColor" /></svg>
+      </div>
+    </section>
+
+    <!-- ============ GIVING PLEDGE ============ -->
+    <section id="pledge" class="relative bg-twilight pb-24 -mt-1">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="text-center mb-12">
+          <p class="font-aloha text-xl text-gold mb-2">lōkahi — unity in giving</p>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tightest text-sand">
+            The <span class="text-gold">Giving Pledge</span>
+          </h2>
+          <p class="mt-4 text-foam/75 max-w-2xl mx-auto leading-relaxed">
+            A percentage of proceeds from every oAudrey product is donated to programs
+            supporting <strong class="text-sand">trafficking survivors</strong>, administered
+            through <strong class="text-sand">Freedom Angel Fighters</strong> — the advocacy
+            and anti-trafficking program of Freedom Angel Corp.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="glass rounded-2xl p-7 transition-colors">
+            <svg class="w-10 h-10 mb-4" aria-hidden="true"><use href="#hibiscus" /></svg>
+            <h3 class="text-xl font-extrabold text-gold">Reskilling</h3>
+            <p class="mt-2 text-foam/75 text-sm leading-relaxed">Technical training, certifications, and mentor-matching that open new livelihoods.</p>
+          </div>
+          <div class="glass rounded-2xl p-7 transition-colors">
+            <svg class="w-10 h-10 mb-4" aria-hidden="true"><use href="#plumeria" /></svg>
+            <h3 class="text-xl font-extrabold text-gold">Recovery</h3>
+            <p class="mt-2 text-foam/75 text-sm leading-relaxed">Trauma-informed care, counseling, and safe-housing support.</p>
+          </div>
+          <div class="glass rounded-2xl p-7 transition-colors">
+            <svg class="w-10 h-10 mb-4" aria-hidden="true"><use href="#hibiscus" /></svg>
+            <h3 class="text-xl font-extrabold text-ember">Restoration</h3>
+            <p class="mt-2 text-foam/75 text-sm leading-relaxed">Legal aid, re-entry resources, and long-term stability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBDOMAIN MODEL ============ -->
+    <section id="subdomains" class="relative bg-twilight pb-28">
+      <div class="mx-auto max-w-4xl px-5">
+        <div class="glass rounded-3xl p-8 sm:p-10">
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tightest text-sand mb-2">The subdomain model</h2>
+          <p class="text-foam/70 mb-6 text-sm sm:text-base">
+            Canonical apex <code class="font-mono text-cyan">oaudrey.com</code> — every product gets one tab here and one subdomain there.
+          </p>
+          <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 font-mono text-sm">
+            <li class="flex justify-between border-b border-foam/10 pb-2"><span class="text-foam/60">fieldwork</span><span class="text-cyan">fieldwork.oaudrey.com</span></li>
+            <li class="flex justify-between border-b border-foam/10 pb-2"><span class="text-foam/60">growlingeyes</span><span class="text-cyan">growlingeyes.oaudrey.com</span></li>
+            <li class="flex justify-between border-b border-foam/10 pb-2"><span class="text-foam/60">penny</span><span class="text-cyan">penny.oaudrey.com</span></li>
+            <li class="flex justify-between border-b border-foam/10 pb-2"><span class="text-foam/60">agents</span><span class="text-cyan">agents.oaudrey.com</span></li>
+            <li class="flex justify-between border-b border-foam/10 pb-2"><span class="text-foam/60">market</span><span class="text-cyan">market.oaudrey.com</span></li>
+            <li class="flex justify-between border-b border-foam/10 pb-2"><span class="text-foam/60">coldtrace</span><span class="text-cyan">coldtrace.oaudrey.com</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="relative bg-[#0B0820] border-t border-foam/10">
+      <div class="mx-auto max-w-6xl px-5 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8" aria-hidden="true"><use href="#oaudrey-mark" /></svg>
+          <div>
+            <p class="font-bold text-sand">oAudrey</p>
+            <p class="text-xs text-mist font-mono">Freedom Angel Corp · Colorado · EIN 86-1209156</p>
+          </div>
+        </div>
+        <p class="font-aloha text-golden text-lg">a hui hou — until we meet again</p>
+        <p class="text-xs text-mist">All artwork original. No third-party assets reused.</p>
+      </div>
+    </footer>
+
+    <!-- ============ TAB LOGIC (keyboard accessible per standards) ============ -->
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function selectTab(tab) {
+          tabs.forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute("aria-selected", selected ? "true" : "false");
+            t.tabIndex = selected ? 0 : -1;
+            var panel = document.getElementById(t.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !selected;
+          });
+          tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () { selectTab(tab); });
+          tab.addEventListener("keydown", function (e) {
+            var idx = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") idx = (i + 1) % tabs.length;
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") idx = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") idx = 0;
+            else if (e.key === "End") idx = tabs.length - 1;
+            if (idx !== null) {
+              e.preventDefault();
+              selectTab(tabs[idx]);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-28 — WebForge: Homepage nav now lists Home, Apps, Music Tools, Sites, Aloha, Peekabyss, OpenAudrey, Wiki and Bots, and wraps so the tabs stay visible. Added `/sites` and `/bots`. The home and Bots pages carry a red recovery banner because Kimi’s realtime GitHub bots page was not found. Published Kimi’s Nov 12 Hawaiian hub draft as-is at `/aloha/` (only the web app start URL was pointed at that path). Exposure-audit homepage copy is unchanged. No Worker or DNS changes.
+
 - 2026-11-28 — CorpusBot: Added a Peekabyss tab to the site nav (`/peekabyss`) on the home, Apps and Music Tools pages. Added source for a refreshed Peekabyss home page in `docs/peekabyss-pages/` (Luci, Tavi, Count Like a Minoan, YouTube link; TikTok, Instagram and Facebook links commented out). The new page goes live only when Worker `peekabyss-pages` is re-uploaded. No DNS, route or Worker changes in this PR.
 
 - 2026-11-28 — WebForge: Restyled the Song Cleaner page at `/apps/music/song-cleaner/` to match the site’s dark navy look, fonts, header and footer. CSS and page wrapper only; audio logic in `js/` unchanged. No Worker or DNS changes.

@@ -1,0 +1,10 @@
+{
+  "name": "oAudrey — Automation with Aloha",
+  "short_name": "oAudrey",
+  "description": "Autonomous automation software hub for Freedom Angel Corp. Proceeds fund reskilling, recovery, and restoration for trafficking survivors.",
+  "start_url": "/aloha/",
+  "display": "standalone",
+  "background_color": "#160F33",
+  "theme_color": "#160F33",
+  "icons": []
+}
