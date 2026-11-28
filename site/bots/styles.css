@@ -1,5 +1,5 @@
 /* oAudrey front page. System fonts only, so the page does not call a font host.
-   2026-11-11 MarketShipper. The loop is a demo. Motion is optional. */
+   2026-11-11 . The loop is a demo. Motion is optional. */
 
 :root {
   --paper: #efe4d2;
