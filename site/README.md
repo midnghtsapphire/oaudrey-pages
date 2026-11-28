@@ -14,3 +14,5 @@ No tracking, no watermarks, no external dependencies.
 - 2026-11-28 — WebForge: `/apps` now lists live products and sites on their own oaudrey.com subdomains (served by Worker `oaudrey-app-paths`, source in `docs/oaudrey-app-paths/`). Approved by Audrey 2026-11-28. Not merged by the author.
 
 - 2026-11-28 — WebForge: Added a Music Tools sub-tab at `site/apps/music/index.html` (`/apps/music/`) with coming-soon cards for the AI-artifact song scrubber and Song Cleaner. No live tool links. Approved by Audrey 2026-11-28.
+
+- 2026-11-28 — WebForge: Folded the AI-artifact song scrubber into the Song Cleaner on `/apps/music/` and removed the separate coming-soon card. The Song Cleaner card and the `/apps` Music Tools blurb now mention its auto artifact cuts, including AI artifacts.
