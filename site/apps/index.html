@@ -47,6 +47,10 @@
   .nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:100%}
   .nav a{color:var(--text);text-decoration:none;margin:0;font-weight:600;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--amber);border-bottom-color:var(--amber)}
+  .card .badge{margin:0}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+  .card .actions a.btn{margin-top:0;padding-top:0}
+  .soon-note{margin:0;color:var(--muted);font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -64,17 +68,91 @@
 
 <section class="wrap">
   <h2>Products</h2>
-  <p>Things you can buy or download today.</p>
+  <p>Things you can buy or download today. Paid checkout is on Gumroad. Prices are as shown on those product pages on 28 November 2026.</p>
   <div class="grid">
     <article class="card">
+      <p class="badge">From $19</p>
       <h3>Deck-to-Video Kit</h3>
-      <p>Turn any slide deck into a 30-second AI video: playbook, full production kit, or done-for-you. From $19.</p>
-      <a class="btn" href="https://deck-to-video.oaudrey.com/">Open the Deck-to-Video Kit</a>
+      <p>Turn any slide deck into a 30-second AI video: playbook, full production kit, or done-for-you.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/deck-to-video-playbook">Buy the Playbook — $19</a>
+        <a class="btn" href="https://angelreporter.gumroad.com/l/deck-to-video-kit">Buy the Full Kit — $49</a>
+        <a class="btn" href="mailto:angelreporters@gmail.com?subject=Done-for-you%20deck%20video%20(from%20%24299)">Request done-for-you — $299</a>
+        <a class="btn" href="https://deck-to-video.oaudrey.com/">Open the product page</a>
+      </div>
     </article>
     <article class="card">
-      <h3>GitHub Free Toolkit</h3>
-      <p>Free, small, open GitHub tools, plus a Pro Pack for PR hygiene, stale-PR reports and repo health. Opens on Gumroad.</p>
-      <a class="btn" href="https://angelreporter.gumroad.com/l/fpxeyn">Open on Gumroad</a>
+      <p class="badge">$9+</p>
+      <h3>GitHub Free Toolkit — Pro Pack</h3>
+      <p>PR hygiene, stale-PR reports and repo health for your AI assistant. The tools themselves are free on GitHub; the Pro Pack is pay-what-you-want from $9.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/fpxeyn">Buy the Pro Pack — $9+</a>
+        <a class="btn" href="https://github.com/midnghtsapphire/github-free-toolkit">Get the free tools on GitHub</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$99</p>
+      <h3>The Revvel AI Skills Vault</h3>
+      <p>49 production-ready agent skills — copy-paste playbooks for Claude Code, Cursor, Windsurf, Cline and other agents.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/oefmwi">Buy on Gumroad — $99</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$29</p>
+      <h3>Growth, Content &amp; Analytics Pack</h3>
+      <p>8 production-ready AI-agent skills for growth, content and product analytics.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/gccegs">Buy on Gumroad — $29</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$29</p>
+      <h3>Security &amp; Compliance Pack</h3>
+      <p>6 production-ready AI-agent skills for security, GRC and accessibility compliance.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/lmesfo">Buy on Gumroad — $29</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$29</p>
+      <h3>DevOps &amp; Automation Pack</h3>
+      <p>6 production-ready AI-agent skills for DevOps and automation.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/pkdjmy">Buy on Gumroad — $29</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$29</p>
+      <h3>Code Review &amp; Testing Pack</h3>
+      <p>8 production-ready AI-agent skills for autonomous code review and testing.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/harmm">Buy on Gumroad — $29</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$29</p>
+      <h3>Developer Workflow Pack</h3>
+      <p>15 production-ready AI-agent skills for day-to-day developer workflow.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/kohdkz">Buy on Gumroad — $29</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$29</p>
+      <h3>AI Agent Operations Pack</h3>
+      <p>11 production-ready AI-agent skills for multi-agent operations.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/treilq">Buy on Gumroad — $29</a>
+      </div>
+    </article>
+    <article class="card">
+      <p class="badge">$1</p>
+      <h3>SEO Metadata Skill for Next.js</h3>
+      <p>Alt text, Open Graph, JSON-LD and robots metadata for Next.js.</p>
+      <div class="actions">
+        <a class="btn" href="https://angelreporter.gumroad.com/l/xqxgc">Buy on Gumroad — $1</a>
+      </div>
     </article>
   </div>
 </section>
@@ -83,24 +161,36 @@
   <h2>On oaudrey.com</h2>
   <div class="grid">
     <article class="card">
+      <p class="badge">$2,500 · book a call</p>
       <h3>Exposure audit</h3>
-      <p>A five-day exposure audit for schools, clinics and small manufacturers. This site’s home page.</p>
-      <a class="btn" href="/">Open the audit page</a>
+      <p>A five-day exposure audit for schools, clinics and small manufacturers. There is no self-serve checkout; you book a call to pay. A leadership briefing ($1,500) and ransomware readiness review ($4,000) are listed on the same page.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:hello@oaudrey.com?subject=Exposure%20audit%20call">Book a 20-minute call</a>
+        <a class="btn" href="/">Open the audit page</a>
+      </div>
     </article>
     <article class="card">
       <h3>Peekabyss</h3>
-      <p>Deep-sea light, undeciphered scripts, and how things work. A project of Freedom Angel Corp.</p>
-      <a class="btn" href="/peekabyss">Open Peekabyss</a>
+      <p>Deep-sea light, undeciphered scripts, and how things work. A project of Freedom Angel Corp. Membership checkout is on the Peekabyss page.</p>
+      <div class="actions">
+        <a class="btn" href="/peekabyss">Open Peekabyss</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Free</p>
       <h3>OpenAudrey</h3>
       <p>Umbrella brand identity for the business portfolio. A project of Freedom Angel Corp.</p>
-      <a class="btn" href="/openaudrey/">Open OpenAudrey</a>
+      <div class="actions">
+        <a class="btn" href="/openaudrey/">Open OpenAudrey</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Music Tools</h3>
       <p>The Song Cleaner runs in your browser and auto-cuts clicks, glitches and AI artifacts. You can also make your own cuts, fix a bad note, add a polish preset and download a WAV and a fix report.</p>
-      <a class="btn" href="/apps/music/">Open Music Tools</a>
+      <div class="actions">
+        <a class="btn" href="/apps/music/">Open Music Tools</a>
+      </div>
     </article>
   </div>
 </section>
@@ -110,39 +200,64 @@
   <p>Each one has its own oaudrey.com address.</p>
   <div class="grid">
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Freedom Angel Corps</h3>
       <p>Public site for Freedom Angel Corps, a Colorado corporation.</p>
-      <a class="btn" href="https://fac.oaudrey.com/">Open Freedom Angel Corps</a>
+      <div class="actions">
+        <a class="btn" href="https://fac.oaudrey.com/">Open Freedom Angel Corps</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>EcoAnchor</h3>
-      <p>Basalt-fiber ground anchor product site.</p>
-      <a class="btn" href="https://ecoanchor.oaudrey.com/">Open EcoAnchor</a>
+      <p>Basalt-fiber ground anchor product site. There is no checkout yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://ecoanchor.oaudrey.com/">Open EcoAnchor</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Sakura Property Scout</h3>
-      <p>Bargain-home intelligence for listings, not just cheap prices.</p>
-      <a class="btn" href="https://sakura.oaudrey.com/">Open Sakura Property Scout</a>
+      <p>Bargain-home intelligence for listings, not just cheap prices. The site is a listings tool; there is no product checkout.</p>
+      <div class="actions">
+        <a class="btn" href="https://sakura.oaudrey.com/">Open Sakura Property Scout</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>Project Face</h3>
-      <p>AI-powered skin analysis.</p>
-      <a class="btn" href="https://project-face.oaudrey.com/project-face/">Open Project Face</a>
+      <p>AI-powered skin analysis. There is no checkout yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://project-face.oaudrey.com/project-face/">Open Project Face</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Free</p>
       <h3>Meet Audrey Evans</h3>
       <p>A central hub for music, data intelligence, apps and other work.</p>
-      <a class="btn" href="https://meetaudrey.oaudrey.com/">Open Meet Audrey</a>
+      <div class="actions">
+        <a class="btn" href="https://meetaudrey.oaudrey.com/">Open Meet Audrey</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>soul2bowl</h3>
-      <p>Local catering, meal planning and pickup food in Northern Colorado.</p>
-      <a class="btn" href="https://soul2bowl.oaudrey.com/">Open soul2bowl</a>
+      <p>Local catering, meal planning and pickup food in Northern Colorado. Online ordering is not available yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://soul2bowl.oaudrey.com/">Open soul2bowl</a>
+      </div>
     </article>
     <article class="card">
+      <p class="badge">Coming soon</p>
       <h3>Pretty Portions</h3>
-      <p>Tiny bites, big joy.</p>
-      <a class="btn" href="https://pretty-portions.oaudrey.com/">Open Pretty Portions</a>
+      <p>Tiny bites, big joy. The site has a waitlist; there is no checkout yet.</p>
+      <div class="actions">
+        <p class="soon-note">Coming soon</p>
+        <a class="btn" href="https://pretty-portions.oaudrey.com/">Open Pretty Portions</a>
+      </div>
     </article>
   </div>
 </section>

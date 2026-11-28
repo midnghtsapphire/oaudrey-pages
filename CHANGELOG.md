@@ -2,6 +2,8 @@
 
 # Changelog
 
+- 2026-11-28 — WebForge: Wired working Gumroad checkout links on `/apps` and `/sites` for every published Angel Reporter product (Deck-to-Video Playbook $19 and Full Kit $49, GitHub Free Toolkit Pro Pack $9+, Revvel AI Skills Vault $99, the $29 skill packs, and the $1 SEO skill). Labeled Music Tools, OpenAudrey, Freedom Angel Corps, Sakura and Meet Audrey as Free. Labeled EcoAnchor, Project Face, soul2bowl, Pretty Portions and the Aloha hub ventures as Coming soon, with no dead buy buttons. Exposure audit stays a book-a-call path (no Gumroad listing). Deck-to-video.oaudrey.com checkout was already correct and was left unchanged. No Worker or DNS changes.
+
 - 2026-11-28 — WebForge: Homepage nav now lists Home, Apps, Music Tools, Sites, Aloha, Peekabyss, OpenAudrey, Wiki and Bots, and wraps so the tabs stay visible. Added `/sites` and `/bots`. The home and Bots pages carry a red recovery banner because Kimi’s realtime GitHub bots page was not found. Published Kimi’s Nov 12 Hawaiian hub draft as-is at `/aloha/` (only the web app start URL was pointed at that path). Exposure-audit homepage copy is unchanged. No Worker or DNS changes.
 
 - 2026-11-28 — CorpusBot: Added a Peekabyss tab to the site nav (`/peekabyss`) on the home, Apps and Music Tools pages. Added source for a refreshed Peekabyss home page in `docs/peekabyss-pages/` (Luci, Tavi, Count Like a Minoan, YouTube link; TikTok, Instagram and Facebook links commented out). The new page goes live only when Worker `peekabyss-pages` is re-uploaded. No DNS, route or Worker changes in this PR.
