@@ -16,3 +16,4 @@ No tracking, no watermarks, no external dependencies.
 - 2026-11-28 — WebForge: Added a Music Tools sub-tab at `site/apps/music/index.html` (`/apps/music/`) with coming-soon cards for the AI-artifact song scrubber and Song Cleaner. No live tool links. Approved by Audrey 2026-11-28.
 
 - 2026-11-28 — WebForge: Folded the AI-artifact song scrubber into the Song Cleaner on `/apps/music/` and removed the separate coming-soon card. The Song Cleaner card and the `/apps` Music Tools blurb now mention its auto artifact cuts, including AI artifacts.
+- 2026-11-28 — WebForge: Site nav lists Home, Apps, Music Tools, Sites, Aloha, Peekabyss, OpenAudrey, Wiki and Bots. `/sites` is the subdomain directory. `/bots` is a recovery notice for the missing realtime GitHub bots page. `/aloha/` is Kimi’s Hawaiian hub draft, published as written. Landing-page audit copy is unchanged.

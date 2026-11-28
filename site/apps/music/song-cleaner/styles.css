@@ -31,19 +31,21 @@ header .wrap {
   gap: 16px;
   flex-wrap: wrap;
 }
-.brand { font-weight: 700; letter-spacing: .02em; }
+.brand { font-weight: 700; letter-spacing: 0.02em; }
 .brand span { color: var(--amber); }
 .brand a { color: inherit; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; max-width: 100%; }
 .nav a {
   color: var(--text);
   text-decoration: none;
-  margin-right: 18px;
+  margin: 0;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
 }
-.nav a:last-child { margin-right: 0; }
 .nav a:hover,
-.nav a[aria-current="page"] { color: var(--amber); }
+.nav a[aria-current="page"] { color: var(--amber); border-bottom-color: var(--amber); }
 .subnav { margin-top: 20px; }
 .subnav a {
   color: var(--text);
