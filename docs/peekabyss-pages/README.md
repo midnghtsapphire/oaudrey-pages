@@ -24,3 +24,10 @@ No scripts, no embeds, no cookies, no tracking or affiliate code; CSP stays `def
 - Membership section now has three plain `<a>` links to PayPal subscription plans (Explorer Monthly $4.99, Explorer Yearly $39, Founding Family Yearly $29, labeled "First 50 families"), plus a `#thanks` section. No scripts, no pixels, CSP unchanged.
 - **The 50-family cap is manual.** PayPal cannot cap subscribers. When 50 founding families have joined, turn the Founding Family plan OFF in the PayPal dashboard and remove its card from `index.html`.
 - Rollback: re-upload `worker.js.superseded-2026-11-28-pre-paypal` as Worker `peekabyss-pages` (restores the "coming soon" buttons).
+
+## 2026-11-28 (member gate)
+- `/peekabyss/members` is a grown-up magic-link login, gated on KV `peekabyss-members` (hashed emails). `/peekabyss/paypal-webhook` exists but returns 503 until Secret sets `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_WEBHOOK_ID` from a **new** PayPal app named Peekabyss (not Digital Arbitrage Academy).
+- Email sending is not on yet (Email Routing is inbound only). See `MEMBERS.md` for Secret's steps and the manual `scripts/allowlist-add.sh` / `issue-magic-link.sh`.
+- Public pages stay cookie-free and script-free. The members area sets one `peekabyss_session` cookie after sign-in. Privacy and terms were updated to say so.
+- Rollback: re-upload `worker.js.superseded-2026-11-28-pre-gate`.
+- Source of the Worker logic is `worker-logic.js`. Run `python3 build-worker.py` then `python3 build-deploy.py` after HTML or logic changes. `node test-gate.mjs` is the local test (it does not send mail).

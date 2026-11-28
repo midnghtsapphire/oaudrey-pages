@@ -1,10 +1,15 @@
-# Regenerates worker.js by replacing the inlined INDEX_HTML, PRIVACY_HTML and TERMS_HTML
-# constants in worker.js with the current index.html, privacy.html and terms.html.
-# Usage: python3 build-worker.py   (then python3 build-deploy.py for the connector upload code)
-import json, re
-w = open('worker.js').read()
+# Regenerates worker.js from the HTML files plus worker-logic.js.
+# Usage: python3 build-worker.py   (then python3 build-deploy.py)
+import json, pathlib
+root = pathlib.Path(__file__).resolve().parent
+parts = [
+    '// Peekabyss pages Worker. Serves only oaudrey.com/peekabyss and oaudrey.com/peekabyss/*.',
+    '// Routes: oaudrey.com/peekabyss, oaudrey.com/peekabyss/*. Every other path stays on its existing handler.',
+    '// Public pages: no cookies, no tracking, no scripts. Members area: one sign-in cookie, see MEMBERS.md.',
+    '// Source: index.html, privacy.html, terms.html, and worker-logic.js in this folder.',
+]
 for name, f in (('INDEX_HTML', 'index.html'), ('PRIVACY_HTML', 'privacy.html'), ('TERMS_HTML', 'terms.html')):
-    h = json.dumps(open(f).read())
-    w, n = re.subn(r'^const %s = .*;$' % name, lambda m: 'const %s = %s;' % (name, h), w, flags=re.M)
-    assert n == 1, name
-open('worker.js', 'w').write(w)
+    parts.append('globalThis.%s = %s;' % (name, json.dumps((root / f).read_text())))
+parts.append((root / 'worker-logic.js').read_text())
+(root / 'worker.js').write_text('\n'.join(parts))
+print('wrote', root / 'worker.js', 'bytes', (root / 'worker.js').stat().st_size)

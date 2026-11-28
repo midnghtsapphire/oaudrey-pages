@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<title>Peekabyss: a curiosity channel for kids and grown-ups</title>
+<meta name="description" content="Peekabyss is an energetic curiosity channel on YouTube. Meet Luci the sea spider and her friend Tavi the dolphin, and Count Like a Minoan.">
+<link rel="canonical" href="https://oaudrey.com/peekabyss">
+<style>
+  :root{--bg:#0b1220;--panel:#131c2e;--text:#f4f7fb;--muted:#93a1b8;--amber:#e8b04b;--red:#e2483d;--line:#22304a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--amber);text-underline-offset:3px}
+  a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:3px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#111;padding:10px 16px;font-weight:700;z-index:10}
+  .skip:focus{left:16px;top:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand span{color:var(--amber)}
+  .brand a{color:inherit;text-decoration:none}
+  .nav a{color:var(--text);text-decoration:none;margin-right:18px;font-weight:600;font-size:14px}
+  .nav a:last-child{margin-right:0}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--amber)}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 18px}
+  h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 16px}
+  h3{margin:0 0 8px}
+  p{margin:0 0 14px;color:var(--muted)}
+  .eyebrow{color:var(--amber);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+  .lead{font-size:19px;color:#cdd7e6;max-width:720px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line)}
+  .btn.primary{background:var(--amber);color:#111;border-color:var(--amber)}
+  .btn.ghost{color:var(--text)}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card p{margin:0}
+  .card p+p{margin-top:10px}
+  .tag{display:inline-block;margin-bottom:10px;padding:2px 10px;border-radius:999px;border:1px solid var(--amber);color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .know{border-left:4px solid var(--amber)}
+  ul.plain{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+  ul.plain li{margin:6px 0}
+  ul.plain strong{color:var(--text)}
+  .note{font-size:14px;color:var(--muted)}
+  .btn.disabled{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:not-allowed}
+  .price{font-size:30px;font-weight:700;color:var(--text)}
+  .price span{font-size:15px;font-weight:400;color:var(--muted)}
+  ol.lessons{margin:14px 0 0;padding-left:22px;color:var(--muted)}
+  ol.lessons li{margin:4px 0}
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
+  footer nav a{margin-right:18px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><div class="brand"><a href="/peekabyss">PEEK<span>ABYSS</span></a></div><nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/apps">Apps</a><a href="/peekabyss" aria-current="page">Peekabyss</a><a href="#membership">Membership &amp; School</a></nav></div></header>
+
+<main id="main">
+<section class="wrap">
+  <p class="eyebrow">Peekabyss</p>
+  <h1>Peek into the abyss!</h1>
+  <p class="lead">Peekabyss is an energetic curiosity channel on YouTube. Quick, kind, careful videos about the strange and wonderful corners of our world: glowing deep-sea animals, writing nobody can read yet, and how things work. Come ask big questions with us.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://www.youtube.com/@peekabyss">Watch on YouTube</a>
+    <a class="btn ghost" href="#minoan">Count Like a Minoan</a>
+  </div>
+  <p class="note" style="margin-top:18px">The button goes to YouTube. This website does not embed videos or collect anything about you.</p>
+</section>
+
+<section class="wrap" aria-labelledby="meet">
+  <h2 id="meet">Meet the crew</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">Host</span>
+      <h3>Luci the sea spider</h3>
+      <p>Luci is a friendly cartoon sea spider with a tiny body, eight very long legs, big curious eyes and a little headset. She talks fast, gets excited about everything and always asks, "How do we know that?"</p>
+      <p>Real sea spiders are called pycnogonids. They are not true spiders, but they really do have a small body and very long legs.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Guest friend</span>
+      <h3>Tavi the dolphin navigator</h3>
+      <p>Tavi (say TAH-vee) is a young cartoon dolphin from an imagined sea bay on an island inspired by Bronze Age Crete. She counts on her knuckles, steers by the stars, and always tells you whether something is "what we know" or "let's imagine."</p>
+      <p>Tavi makes special appearances. More friends will join Luci over time.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="minoan" aria-labelledby="minoan-h">
+  <p class="eyebrow">Series</p>
+  <h2 id="minoan-h">Count Like a Minoan</h2>
+  <p class="lead">A counting and star-watching series for kids, about 6 to 11 years old, with Luci and Tavi. Learn to count on your fingers and knuckles, and find your way by the night sky.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Knuckles and Stars</h3>
+      <p>Our first long episode, about 20 minutes, is in the works. It teaches counting on your finger joints, then shows how to measure the sky with your own hand.</p>
+    </article>
+    <article class="card">
+      <h3>Short "peeks"</h3>
+      <p>Lots of quick Shorts, 30 to 60 seconds each: one idea, one try-it-at-home moment.</p>
+    </article>
+    <article class="card know">
+      <h3>What we know vs. let's imagine</h3>
+      <p>Nobody can read Minoan writing yet, and we have no proof that Minoans counted on their knuckles. Every part of the series says clearly which bits are real history and which are a fun "let's imagine." Saying "we don't know yet" is a good ending.</p>
+    </article>
+  </div>
+  <ul class="plain">
+    <li><strong>Stay safe:</strong> counting is a sit-down, hands-only game. Never look at the sun, and stargaze at night with a grown-up nearby.</li>
+    <li><strong>Captions:</strong> every video has captions and large, easy-to-read words.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="membership" aria-labelledby="membership-h">
+  <p class="eyebrow">Join</p>
+  <h2 id="membership-h">Membership &amp; School</h2>
+  <p class="lead">Bonus videos and a step-by-step school for curious kids, to enjoy with a grown-up. Our Shorts stay free on YouTube.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Bonus videos</h3>
+      <p>Extra and extended videos, and early looks at new Count Like a Minoan episodes.</p>
+    </article>
+    <article class="card">
+      <h3>Peekabyss School</h3>
+      <p>Short lessons, about 15 minutes each: watch, try it, talk about it. Each lesson keeps &ldquo;what we know&rdquo; and &ldquo;let&rsquo;s imagine&rdquo; apart. We start with Count Like a Minoan.</p>
+    </article>
+    <article class="card know">
+      <h3>For grown-ups</h3>
+      <p>A grown-up joins and pays through PayPal. Kids do not make accounts or type anything.</p>
+    </article>
+  </div>
+  <div class="grid plans">
+    <article class="card">
+      <h3>Explorer, monthly</h3>
+      <p class="price">$4.99 <span>/ month</span></p>
+      <p><a class="btn primary" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-2TH35669CK6734527NMFTCRI" target="_blank" rel="noopener noreferrer">Join monthly</a></p>
+    </article>
+    <article class="card">
+      <h3>Explorer, yearly</h3>
+      <p class="price">$39 <span>/ year</span></p>
+      <p><a class="btn primary" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-96707443VB313064SNMFTEHI" target="_blank" rel="noopener noreferrer">Join yearly</a></p>
+    </article>
+    <article class="card know">
+      <span class="tag">First 50 families</span>
+      <h3>Founding Family, yearly</h3>
+      <p class="price">$29 <span>/ year</span></p>
+      <p><a class="btn primary" href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-5YG14863349301709NMFTEOY" target="_blank" rel="noopener noreferrer">Join as a founding family</a></p>
+    </article>
+  </div>
+  <p class="note" style="margin-top:14px">A parent or other grown-up must subscribe. The membership renews automatically, and you can cancel any time in PayPal. All plans include every lesson and bonus video. The buttons open PayPal in a new tab.</p>
+  <h3 style="margin-top:28px">The first lessons</h3>
+  <ol class="lessons">
+    <li>Why is a snowflake six-sided?</li>
+    <li>Why you should be careful around turkeys</li>
+    <li>Meet Tavi and the two stamps</li>
+    <li>Count to 12 on one hand</li>
+    <li>Two hands can count to 60</li>
+    <li>Where do you see twelve?</li>
+    <li>How the Minoans wrote numbers</li>
+    <li>Write your age like a Minoan</li>
+    <li>ku-ro: the Minoan word for total?</li>
+    <li>Did Minoans count on their knuckles?</li>
+    <li>Did Minoan sailors steer by the stars?</li>
+    <li>The Bear in the sky, and why Polaris was not the North Star</li>
+    <li>Your fist is a sky ruler</li>
+    <li>Star clusters, star clocks and sailing winds</li>
+    <li>Capstone: Tavi&rsquo;s imagined night voyage</li>
+  </ol>
+  <p class="note" style="margin-top:14px">Lessons are being added over time. Member video links are sent by email after you join.</p>
+</section>
+
+<section class="wrap" id="thanks" aria-labelledby="thanks-h">
+  <p class="eyebrow">Thank you</p>
+  <h2 id="thanks-h">Welcome to the Peekabyss crew!</h2>
+  <p class="lead">Thank you for joining. Luci and Tavi are so glad you are here.</p>
+  <ul class="plain">
+    <li><strong>For kids:</strong> get ready to count on your knuckles, watch the night sky with a grown-up, and say what you know and what you only imagine.</li>
+    <li><strong>For grown-ups:</strong> your member video links will arrive by email. Check your inbox, and your spam folder too. You can cancel any time in your PayPal account under automatic payments.</li>
+  </ul>
+  <p class="note">Kids do not need to type anything or make an account. Questions? Look for the Peekabyss channel on YouTube.</p>
+</section>
+
+<section class="wrap" aria-labelledby="explore">
+  <h2 id="explore">What we explore</h2>
+  <div class="grid">
+    <article class="card"><h3>Deep-sea glowing life</h3><p>Glowing fish, jellies and squid, and the chemistry that lets them make light in the dark.</p></article>
+    <article class="card"><h3>Undeciphered scripts</h3><p>Writing systems no one can read yet, and what trying to crack them has taught us.</p></article>
+    <article class="card"><h3>How things work</h3><p>Everyday and extraordinary machines and natural systems, explained plainly.</p></article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="find">
+  <h2 id="find">Find Peekabyss</h2>
+  <ul class="plain">
+    <li><strong>YouTube:</strong> <a href="https://www.youtube.com/@peekabyss">youtube.com/@peekabyss</a></li>
+    <!-- Placeholder, uncomment when the account exists and is verified. TikTok:
+    <li><strong>TikTok:</strong> <a href="https://www.tiktok.com/@peekabyss">tiktok.com/@peekabyss</a></li>
+    -->
+    <!-- Placeholder, uncomment when the account exists and is verified. Instagram:
+    <li><strong>Instagram:</strong> <a href="https://www.instagram.com/peekabyss">instagram.com/peekabyss</a></li>
+    -->
+    <!-- Placeholder, uncomment when the Page exists and is verified. Facebook:
+    <li><strong>Facebook:</strong> <a href="https://www.facebook.com/peekabyss">facebook.com/peekabyss</a></li>
+    -->
+  </ul>
+</section>
+
+<section class="wrap" aria-labelledby="how">
+  <h2 id="how">How it is made</h2>
+  <p>Peekabyss is a bot-run channel. Our uploader app uses the YouTube Data API only to upload the channel's own videos. It does not collect any data about viewers, and this site adds no tracking of its own. Read the <a href="/peekabyss/privacy">Peekabyss privacy policy</a>.</p>
+  <p>Peekabyss is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<nav aria-label="Peekabyss pages"><a href="/peekabyss">Home</a><a href="/peekabyss/privacy">Privacy policy</a><a href="/peekabyss/terms">Terms of service</a></nav>
+<p>Peekabyss is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p>
+</div></footer>
+</body>
+</html>
