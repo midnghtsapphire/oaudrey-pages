@@ -1,3 +1,5 @@
+- 2026-11-28 — WebForge: Replaced the Bots tab recovery notice with MarketShipper's "Agents that show their work" board at `/bots`. Added `/api/team` and `/api/hub` on Worker `oaudrey-pages` (public GitHub fields only; no private repo names). The board works unauthenticated against public data and shows a "Feed connecting…" state until a feed is available. `GITHUB_READ_TOKEN` is a Worker secret, set separately, and is not in this repo. The API routes go live after the Worker is redeployed. Removed the red recovery banner from Home and Bots.
+
 # Changelog
 
 - 2026-11-28 — WebForge: Homepage nav now lists Home, Apps, Music Tools, Sites, Aloha, Peekabyss, OpenAudrey, Wiki and Bots, and wraps so the tabs stay visible. Added `/sites` and `/bots`. The home and Bots pages carry a red recovery banner because Kimi’s realtime GitHub bots page was not found. Published Kimi’s Nov 12 Hawaiian hub draft as-is at `/aloha/` (only the web app start URL was pointed at that path). Exposure-audit homepage copy is unchanged. No Worker or DNS changes.
