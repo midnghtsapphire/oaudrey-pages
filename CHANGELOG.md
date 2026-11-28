@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-28 — CorpusBot: Added a Peekabyss tab to the site nav (`/peekabyss`) on the home, Apps and Music Tools pages. Added source for a refreshed Peekabyss home page in `docs/peekabyss-pages/` (Luci, Tavi, Count Like a Minoan, YouTube link; TikTok, Instagram and Facebook links commented out). The new page goes live only when Worker `peekabyss-pages` is re-uploaded. No DNS, route or Worker changes in this PR.
+
 - 2026-11-28 — WebForge: Restyled the Song Cleaner page at `/apps/music/song-cleaner/` to match the site’s dark navy look, fonts, header and footer. CSS and page wrapper only; audio logic in `js/` unchanged. No Worker or DNS changes.
 
 - 2026-11-28 — WebForge: Folded the AI-artifact song scrubber into the Song Cleaner on `/apps/music/` (its auto artifact cuts also cover AI artifacts) and removed the separate coming-soon card. Updated the Music Tools blurb on `/apps`. No Worker or DNS changes.
