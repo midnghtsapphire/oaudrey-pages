@@ -9,3 +9,15 @@ index.html, so the page's relative ./styles.css and ./js/ paths also load
 when the page is opened without a trailing slash (/apps/music/song-cleaner).
 
 Copyright Freedom Angel Corp / Audrey Evans. All rights reserved.
+
+
+## 2026-11-28 follow-up
+
+- `README.md` and this provenance note were moved with `git mv` from
+  `site/apps/music/song-cleaner/` to `docs/song-cleaner/`, so they are no
+  longer published on oaudrey.com. The private source repo is named only
+  here and in the pull request, not on the live site.
+- The page title and heading were changed from "Cut cleaner" to
+  "Song Cleaner". No other restyle.
+- A site favicon (`site/favicon.ico`) was added: a simple amber G on the
+  site navy, with no Auky art, linked from the public HTML pages.

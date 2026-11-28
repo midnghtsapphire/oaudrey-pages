@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-28 — WebForge: Song Cleaner follow-up: moved `README.md` and `PROVENANCE.md` out of `site/` (now `docs/song-cleaner/`) so they are not published; renamed the page title and heading to Song Cleaner; added a simple site favicon at `/favicon.ico`. No Worker or DNS changes.
+
 - 2026-11-28 — IndexRunner: Added a wiki-style documentation folder `docs/wiki/` (Home, Index, one page per oaudrey.com surface and subdomain). Docs only; no site files changed.
 
 - 2026-11-28 — WebForge: Added Music Tools sub-tab at `/apps/music/` with coming-soon cards for the AI-artifact song scrubber and Song Cleaner. No Worker, DNS, or live-tool-link changes in this PR.
