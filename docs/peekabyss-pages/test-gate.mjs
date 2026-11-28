@@ -9,6 +9,7 @@ function kv() {
     async get(k) { return m.has(k) ? m.get(k) : null; },
     async put(k, v, _o) { m.set(k, v); },
     async delete(k) { m.delete(k); },
+    async list({ prefix }) { return { keys: [...m.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })) }; },
     _m: m,
   };
 }

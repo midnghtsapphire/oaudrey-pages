@@ -22,7 +22,8 @@ Rollback: re-upload `worker.js.superseded-2026-11-28-pre-gate` as Worker `peekab
 | `login:<64-hex>` | `{ "h": "<hash>", "exp": <ms> }` (15 minutes, one-time) |
 | `session:<64-hex>` | `{ "h": "<hash>", "status":"active", "exp": <ms> }` (14 days) |
 | `catalog` | `{ "videos": [ { "title", "url", "minutes", "description" } ] }` |
-| `meta:founding-count` | integer as a string |
+| `founder:<hash>` | `1` while that household is on the Founding Family plan (idempotent cap count) |
+| `meta:founding-count` | integer as a string, recounted from `founder:*` keys |
 | `webhook:<paypal-transmission-id>` | `1` (idempotency) |
 
 ## Manual allowlist (until the webhook is live)

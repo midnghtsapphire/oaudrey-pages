@@ -198,7 +198,8 @@ async function getSession(env, request) {
 
 async function rateLimited(env, ip) {
   if (!hasKv(env)) return false;
-  const key = 'rate:' + (ip || 'unknown');
+  const bucket = Math.floor(Date.now() / (LOGIN_RATE_WINDOW * 1000));
+  const key = 'rate:' + (ip || 'unknown') + ':' + bucket;
   const n = parseInt(await env.MEMBERS.get(key) || '0', 10);
   if (n >= LOGIN_RATE_LIMIT) return true;
   await env.MEMBERS.put(key, String(n + 1), { expirationTtl: LOGIN_RATE_WINDOW });
@@ -320,11 +321,7 @@ async function applySubscriptionEvent(env, event) {
   const now = new Date().toISOString();
   if (eventType === 'BILLING.SUBSCRIPTION.ACTIVATED') {
     await env.MEMBERS.put(key, JSON.stringify({ status: 'active', source: 'paypal', plan, updated: now }));
-    if (plan === FOUNDING_PLAN_ID) {
-      const n = parseInt(await env.MEMBERS.get('meta:founding-count') || '0', 10) + 1;
-      await env.MEMBERS.put('meta:founding-count', String(n));
-      if (n >= 50) await env.MEMBERS.put('meta:founding-cap-alert', String(n));
-    }
+    if (plan === FOUNDING_PLAN_ID) await refreshFoundingCount(env, h, true);
     return { ok: true, action: 'activate' };
   }
   if (eventType === 'BILLING.SUBSCRIPTION.CANCELLED' || eventType === 'BILLING.SUBSCRIPTION.SUSPENDED' || eventType === 'BILLING.SUBSCRIPTION.EXPIRED') {
@@ -333,9 +330,22 @@ async function applySubscriptionEvent(env, event) {
     let prevPlan = plan;
     try { if (prevRaw) prevPlan = JSON.parse(prevRaw).plan || plan; } catch {}
     await env.MEMBERS.put(key, JSON.stringify({ status, source: 'paypal', plan: prevPlan, updated: now }));
+    if ((prevPlan || plan) === FOUNDING_PLAN_ID) await refreshFoundingCount(env, h, false);
     return { ok: true, action: status };
   }
   return { ok: true, action: 'ignored' };
+}
+
+
+async function refreshFoundingCount(env, hash, active) {
+  const key = 'founder:' + hash;
+  if (active) await env.MEMBERS.put(key, '1');
+  else await env.MEMBERS.delete(key);
+  const list = await env.MEMBERS.list({ prefix: 'founder:' });
+  const n = (list && list.keys) ? list.keys.length : 0;
+  await env.MEMBERS.put('meta:founding-count', String(n));
+  if (n >= 50) await env.MEMBERS.put('meta:founding-cap-alert', String(n));
+  else await env.MEMBERS.delete('meta:founding-cap-alert');
 }
 
 export async function handleWebhook(request, env) {
