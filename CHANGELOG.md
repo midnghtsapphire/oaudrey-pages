@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-28 — WebForge: Restyled the Song Cleaner page at `/apps/music/song-cleaner/` to match the site’s dark navy look, fonts, header and footer. CSS and page wrapper only; audio logic in `js/` unchanged. No Worker or DNS changes.
+
 - 2026-11-28 — WebForge: Folded the AI-artifact song scrubber into the Song Cleaner on `/apps/music/` (its auto artifact cuts also cover AI artifacts) and removed the separate coming-soon card. Updated the Music Tools blurb on `/apps`. No Worker or DNS changes.
 
 - 2026-11-28 — WebForge: Song Cleaner follow-up: moved `README.md` and `PROVENANCE.md` out of `site/` (now `docs/song-cleaner/`) so they are not published; renamed the page title and heading to Song Cleaner; added a simple site favicon at `/favicon.ico`. No Worker or DNS changes.
