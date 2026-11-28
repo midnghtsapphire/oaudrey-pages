@@ -558,7 +558,6 @@ async function loadTeam(token, now) {
   const rawPrs = [];
   let partial = false;
   for (const repo of repos) {
-    if (rawPrs.length >= BOTS_MAX_PRS) break;
     try {
       const list = await githubGet('/repos/' + repo + '/pulls?state=all&sort=updated&direction=desc&per_page=20', token, now);
       if (!Array.isArray(list)) continue;
@@ -566,7 +565,6 @@ async function loadTeam(token, now) {
         if (!pr || typeof pr.number !== 'number') continue;
         if (!publicPrUrl(pr.html_url, allow)) continue;
         rawPrs.push({ repo, pr });
-        if (rawPrs.length >= BOTS_MAX_PRS) break;
       }
     } catch (error) {
       if (error.reason === 'rate_limited') {
@@ -578,7 +576,7 @@ async function loadTeam(token, now) {
     }
   }
 
-  rawPrs.sort((a, b) => String((b.pr && b.pr.updated_at) || '').localeCompare(String((a.pr && a.pr.updated_at) || '')));
+  rawPrs.sort((a, b) => String(b.pr?.updated_at || '').localeCompare(String(a.pr?.updated_at || '')));
   if (rawPrs.length > BOTS_MAX_PRS) rawPrs.length = BOTS_MAX_PRS;
 
   const prs = [];
