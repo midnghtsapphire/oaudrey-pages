@@ -1,6 +1,6 @@
 /* Browser demo for the oAudrey front page.
    The loop only changes which card is marked active. It does not fetch,
-   count visitors, or call a model. 2026-11-11 MarketShipper. */
+   count visitors, or call a model. 2026-11-11 . */
 
 (function () {
   var steps = ['plan', 'act', 'check', 'ship'];

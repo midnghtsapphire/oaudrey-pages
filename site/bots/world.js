@@ -1,6 +1,6 @@
 /* Maze world for GitCandyland and GitAloha. Stations, quotes, and pellets
    follow /api/team. A missing feed draws the maze with the host napping.
-   2026-11-11 MarketShipper. */
+   2026-11-11 . */
 (function (root) {
   var ROWS = [
     '#######################',

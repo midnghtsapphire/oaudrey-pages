@@ -1,6 +1,6 @@
 /* Swappable world skins. Default is candy (GitCandyland). GitAloha is the
    second skin. Art is drawn in world.js from these tokens. No trademarked
-   character names. 2026-11-11 MarketShipper. */
+   character names. 2026-11-11 . */
 (function (root) {
   var stations = {
     pushPier: 'Push Pier',

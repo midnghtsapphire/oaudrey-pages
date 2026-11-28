@@ -152,6 +152,18 @@ async function serveOurMedia(req, u) {
   return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: out });
 }
 
+
+function rewriteMeetAudreyLinks(html) {
+  const to = 'https://oaudrey.com/openaudrey/';
+  return String(html || '')
+    .replaceAll('https://www.meetaudreyevans.com', to)
+    .replaceAll('https://meetaudreyevans.com', to);
+}
+
+function hideZeroWaitlist(html) {
+  return String(html || '').replace(/Join 0 others( on the waitlist)?\.\s*/gi, '');
+}
+
 export default {
   async fetch(req) {
     const u = new URL(req.url);
@@ -210,10 +222,12 @@ export default {
       if (u.hostname === 'deck-to-video.oaudrey.com') {
         html = html.split(OG_MANUS).join(publicBase + '/manus-storage/yfLoUttebxQoIRae.jpg');
         html = rewriteProductOfferUrls(html);
+        html = rewriteMeetAudreyLinks(html);
         out.delete('content-length'); out.delete('etag'); out.delete('content-range');
         out.set('cache-control', 'public, max-age=300');
         return checkoutHtmlRewriter().transform(new Response(html, { status: 200, headers: out }));
       }
+      if (u.hostname === 'pretty-portions.oaudrey.com') html = hideZeroWaitlist(html);
       if (u.hostname === 'openaudrey.oaudrey.com') html = redactOpenAudrey(html);
       out.delete('content-length'); out.delete('etag'); out.delete('content-range');
       out.set('cache-control', 'public, max-age=300');
