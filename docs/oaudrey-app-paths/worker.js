@@ -154,11 +154,10 @@ async function serveOurMedia(req, u) {
 
 
 function rewriteMeetAudreyLinks(html) {
+  const to = 'https://oaudrey.com/openaudrey/';
   return String(html || '')
-    .split('https://www.meetaudreyevans.com').join('https://oaudrey.com/openaudrey/')
-    .split('http://www.meetaudreyevans.com').join('https://oaudrey.com/openaudrey/')
-    .split('https://meetaudreyevans.com').join('https://oaudrey.com/openaudrey/')
-    .split('http://meetaudreyevans.com').join('https://oaudrey.com/openaudrey/');
+    .replaceAll('https://www.meetaudreyevans.com', to)
+    .replaceAll('https://meetaudreyevans.com', to);
 }
 
 function hideZeroWaitlist(html) {
