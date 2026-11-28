@@ -560,7 +560,7 @@ async function loadTeam(token, now) {
   for (const repo of repos) {
     if (rawPrs.length >= BOTS_MAX_PRS) break;
     try {
-      const list = await githubGet('/repos/' + repo + '/pulls?state=all&sort=updated&per_page=8', token, now);
+      const list = await githubGet('/repos/' + repo + '/pulls?state=all&sort=updated&direction=desc&per_page=20', token, now);
       if (!Array.isArray(list)) continue;
       for (const pr of list) {
         if (!pr || typeof pr.number !== 'number') continue;
@@ -577,6 +577,9 @@ async function loadTeam(token, now) {
       partial = true;
     }
   }
+
+  rawPrs.sort((a, b) => String((b.pr && b.pr.updated_at) || '').localeCompare(String((a.pr && a.pr.updated_at) || '')));
+  if (rawPrs.length > BOTS_MAX_PRS) rawPrs.length = BOTS_MAX_PRS;
 
   const prs = [];
   const teamMap = new Map();
