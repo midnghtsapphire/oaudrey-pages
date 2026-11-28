@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<title>Minoan Midnight: coming-of-age stories and the Linear A mystery</title>
+<meta name="description" content="Minoan Midnight is a YouTube Shorts channel for teens and young adults: moody coming-of-age stories in the shadow of Linear A, the undeciphered script of Minoan Crete. Every reading is a hypothesis.">
+<link rel="canonical" href="https://oaudrey.com/minoan-midnight">
+<style>
+  :root{--bg:#07031a;--panel:#140a2b;--text:#f2e9ff;--muted:#a99cc4;--violet:#c9a8ff;--line:#2a1a4a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 30% 0,#1b0b3a 0,var(--bg) 60%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--violet);text-underline-offset:3px}
+  a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:3px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--violet);color:#111;padding:10px 16px;font-weight:700;z-index:10}
+  .skip:focus{left:16px;top:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-family:Georgia,serif;font-style:italic;letter-spacing:.12em}
+  .brand a{color:inherit;text-decoration:none}
+  .nav a{color:var(--text);text-decoration:none;margin-right:18px;font-weight:600;font-size:14px}
+  .nav a:last-child{margin-right:0}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,54px);line-height:1.1;margin:0 0 18px}
+  h2{font-family:Georgia,serif;font-size:clamp(24px,3.5vw,34px);margin:0 0 16px}
+  h3{margin:0 0 8px}
+  p{margin:0 0 14px;color:var(--muted)}
+  .eyebrow{color:var(--violet);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}
+  .lead{font-size:19px;color:#ddd0f5;max-width:720px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card p{margin:0}
+  .tag{display:inline-block;margin-bottom:10px;padding:2px 10px;border-radius:999px;border:1px solid var(--violet);color:var(--violet);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line)}
+  .btn.disabled{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:not-allowed}
+  .price{font-size:30px;font-weight:700;color:var(--text)}
+  .price span{font-size:15px;font-weight:400;color:var(--muted)}
+  .note{font-size:14px;color:var(--muted)}
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><div class="brand"><a href="/minoan-midnight">MINOAN MIDNIGHT</a></div><nav class="nav" aria-label="Site"><a href="/">Home</a><a href="#about">About</a><a href="#membership">Membership &amp; School</a></nav></div></header>
+<main id="main">
+<section class="wrap">
+  <p class="eyebrow">YouTube Shorts &middot; ages 13+</p>
+  <h1>Some things aren&rsquo;t meant to be read yet.</h1>
+  <p class="lead">Minoan Midnight tells coming-of-age stories in the shadow of Linear A, the script of Bronze Age Crete that nobody has deciphered. Moody, honest, and always clear about what we know and what we&rsquo;re only imagining.</p>
+  <p class="note">Channel launching soon on YouTube as @MinoanMidnight.</p>
+</section>
+<section class="wrap" id="about" aria-labelledby="about-h">
+  <h2 id="about-h">Two stamps, every time</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">What we know</span><p>Facts with sources: where the tablets were found, how Linear B was deciphered in 1952, who did the work.</p></div>
+    <div class="card"><span class="tag">Let&rsquo;s imagine</span><p>Ideas and proposed readings. Linear A is still undeciphered, so every reading is a hypothesis, and we say so.</p></div>
+    <div class="card"><span class="tag">Meet Wren</span><p>Our narrator is an original cartoon teen who finds comfort in mysteries that don&rsquo;t have answers yet.</p></div>
+  </div>
+</section>
+<section class="wrap" id="membership" aria-labelledby="membership-h">
+  <h2 id="membership-h">Membership &amp; School</h2>
+  <p>Extra Shorts and short lessons on how scripts get deciphered, how to tell a hypothesis from a finding, and how the Minoans lived.</p>
+  <div class="grid">
+    <div class="card"><h3>Night Owl Monthly</h3><p class="price">$4.99 <span>/ month</span></p><p><span class="btn disabled" aria-disabled="true">Coming soon</span></p></div>
+    <div class="card"><h3>Night Owl Yearly</h3><p class="price">$39 <span>/ year</span></p><p><span class="btn disabled" aria-disabled="true">Coming soon</span></p></div>
+    <div class="card"><h3>Founding Night Owl</h3><p class="price">$29 <span>/ year</span></p><p class="note">First 50 members.</p><p><span class="btn disabled" aria-disabled="true">Coming soon</span></p></div>
+  </div>
+  <p class="note">Members must be 18 or older, or have a parent or guardian subscribe.</p>
+</section>
+</main>
+<footer><div class="wrap"><p>Minoan Midnight is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p></div></footer>
+</body>
+</html>
