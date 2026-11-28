@@ -13,3 +13,9 @@ Merging this PR puts the **Peekabyss nav tab** live on the main site immediately
 Rollback: re-upload `worker.js.superseded-2026-11-28` under the same Worker name.
 
 No scripts, no embeds, no cookies, no tracking or affiliate code; CSP stays `default-src 'none'; style-src 'unsafe-inline'`. Social links for TikTok, Instagram and Facebook are commented out in `index.html` until those accounts exist.
+
+## 2026-11-28 (later): Membership & School section
+- `index.html` gains a **Membership & School** section (`#membership`) and a header link. Both join buttons are disabled "coming soon" spans (no links, no scripts, no PayPal code). No prices are shown until Audrey approves them.
+- Previous versions kept as `index.html.superseded-2026-11-28-pre-membership` and `worker.js.superseded-2026-11-28-pre-membership`.
+- Rollback: re-upload `worker.js.superseded-2026-11-28-pre-membership` under Worker name `peekabyss-pages`.
+- Plan and draft PayPal specs live in `midnghtsapphire/peekabyss` under `membership/` and `school/`.
