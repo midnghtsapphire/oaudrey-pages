@@ -21,3 +21,11 @@ Copyright Freedom Angel Corp / Audrey Evans. All rights reserved.
   "Song Cleaner". No other restyle.
 - A site favicon (`site/favicon.ico`) was added: a simple amber G on the
   site navy, with no Auky art, linked from the public HTML pages.
+
+- The page was restyled to match oaudrey.com (dark navy theme, site fonts,
+  the same header, nav and footer as `/apps/music/`). Only `index.html`
+  (the page wrapper) and `styles.css` changed. The audio logic in `js/`
+  was not changed. The `<base href>` and favicon link were kept.
+  Contrast meets WCAG AA (notes use the site muted color, not the quieter
+  `.note` gray from other pages; Cut/Keep use darker red/green so white
+  label text passes).
