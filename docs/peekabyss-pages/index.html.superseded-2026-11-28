@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peekabyss: deep-sea light, undeciphered scripts and how things work</title>
+<meta name="description" content="Peekabyss is a curiosity YouTube channel about deep-sea glowing life, undeciphered scripts and how things work.">
+<link rel="canonical" href="https://oaudrey.com/peekabyss">
+<meta name="theme-color" content="#061224">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#061224;background-image:radial-gradient(ellipse at 50% -10%,#0d2a4a 0%,#061224 55%,#030a16 100%);background-attachment:fixed;color:#d7e6f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:1.0625rem;line-height:1.65;min-height:100vh}
+a{color:#5ff2d8;text-underline-offset:3px}
+a:hover{color:#9ffbea}
+a:focus-visible{outline:3px solid #5ff2d8;outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:#5ff2d8;color:#031018;padding:.5rem 1rem;font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:3rem}
+.brand{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:#5ff2d8;text-decoration:none;font-weight:600}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;color:#f2fbff;text-shadow:0 0 24px rgba(95,242,216,.35)}
+h2{font-size:1.35rem;margin:2.2rem 0 .6rem;color:#bff7ec}
+.lede{font-size:1.2rem;color:#c3d6e6}
+.glow{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#5ff2d8;box-shadow:0 0 12px 4px rgba(95,242,216,.55);margin-right:.6rem;vertical-align:middle}
+ul{padding-left:1.25rem}
+li{margin:.35rem 0}
+.card{background:rgba(10,34,60,.6);border:1px solid rgba(95,242,216,.25);border-radius:14px;padding:1.1rem 1.3rem;margin:1.2rem 0}
+.mission{font-style:italic;color:#9fe9dc;border-left:3px solid #5ff2d8;padding:.3rem 0 .3rem 1rem;margin:1.6rem 0}
+code{background:rgba(95,242,216,.1);color:#bff7ec;padding:.1rem .35rem;border-radius:4px;font-size:.92em;word-break:break-all}
+footer{margin-top:3rem;padding-bottom:3rem;border-top:1px solid rgba(95,242,216,.2);padding-top:1.2rem;font-size:.92rem;color:#9db3c6}
+footer nav a{margin-right:1.2rem}
+@media (prefers-reduced-motion:no-preference){.glow{animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/peekabyss">Peekabyss</a>
+</header>
+<main id="main">
+<h1>Peek into the abyss.</h1>
+<p class="lede">Peekabyss is a curiosity channel on YouTube. Short, careful videos about the strange corners of our world, made and uploaded by a small automated pipeline.</p>
+
+<h2>What we explore</h2>
+<div class="card">
+<ul>
+<li><span class="glow" aria-hidden="true"></span><strong>Deep-sea glowing life.</strong> Bioluminescent fish, jellies, squid and the chemistry that lets them make light in the dark.</li>
+<li><span class="glow" aria-hidden="true"></span><strong>Undeciphered scripts.</strong> Writing systems no one can read yet, and what the attempts to crack them have taught us.</li>
+<li><span class="glow" aria-hidden="true"></span><strong>How things work.</strong> Everyday and extraordinary machines and natural systems, explained plainly.</li>
+</ul>
+</div>
+
+<h2>How it is made</h2>
+<p>Peekabyss is a bot-run channel. Our uploader app uses the YouTube Data API only to upload the channel's own videos. It does not collect any data about viewers, and this site uses no tracking, analytics or cookies. Read the <a href="/peekabyss/privacy">Peekabyss privacy policy</a>.</p>
+
+<h2>Who we are</h2>
+<p>Peekabyss is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p>
+<p class="mission">rescue, reskill, refreedom ... any living thing in mortal danger of extinction.</p>
+
+<h2>Contact</h2>
+<p>Email <a href="mailto:peekabyss@gmail.com">peekabyss@gmail.com</a>.</p>
+</main>
+<footer>
+<nav aria-label="Peekabyss pages"><a href="/peekabyss">Home</a><a href="/peekabyss/privacy">Privacy policy</a><a href="/peekabyss/terms">Terms of service</a></nav>
+<p>Peekabyss is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p>
+</footer>
+</body>
+</html>
