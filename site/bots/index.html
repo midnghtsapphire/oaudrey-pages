@@ -1,55 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico">
-<title>Bots | Global Fusion Digest</title>
-<meta name="description" content="Recovery notice for the missing realtime GitHub bots page on oaudrey.com.">
-<link rel="canonical" href="https://oaudrey.com/bots">
-<style>
-  :root{--bg:#0b1220;--panel:#131c2e;--text:#f4f7fb;--muted:#93a1b8;--amber:#e8b04b;--red:#e2483d;--line:#22304a}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  a{color:var(--amber)}
-  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
-  header{padding:28px 0;border-bottom:1px solid var(--line)}
-  .brand{font-weight:700;letter-spacing:.02em}
-  .brand span{color:var(--amber)}
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 18px}
-  p{margin:0 0 14px;color:var(--muted)}
-  .eyebrow{color:var(--amber);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
-  .lead{font-size:19px;color:#cdd7e6;max-width:720px}
-  footer{padding:40px 0;color:var(--muted);font-size:14px}
-
-  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand a{color:inherit;text-decoration:none}
-  .nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:100%}
-  .nav a{color:var(--text);text-decoration:none;margin:0;font-weight:600;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
-  .nav a:hover,.nav a[aria-current="page"]{color:var(--amber);border-bottom-color:var(--amber)}
-  .missing-banner{background:#9b1c1c;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid #c44545}
-  .missing-banner .icon{flex:0 0 auto;font-size:20px;line-height:1.3}
-  .missing-banner p{margin:0;color:#fff;font-weight:700;font-size:15px;line-height:1.45}
-  .missing-banner a{color:#ffd6d6}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bots | Global Fusion Digest</title>
+  <meta name="description" content="Agents that show their work: a live board of bots working on public GitHub pull requests.">
+  <link rel="canonical" href="https://oaudrey.com/bots">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="/bots/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/bots/apple-touch-icon.png">
+  <link rel="stylesheet" href="/bots/styles.css">
+  <link rel="stylesheet" href="/bots/gfd-chrome.css">
 </head>
 <body>
-<div class="missing-banner" role="status">
-  <span class="icon" aria-hidden="true">⚠</span>
-  <p>The new oaudrey.com page — Kimi’s realtime view of bots working on GitHub — has not been found yet and is being recovered. A Hawaiian hub draft by Kimi is up at <a href="/aloha/">oaudrey.com/aloha/</a>.</p>
-</div>
+<header class="gfd-bar">
+  <div class="gfd-wrap">
+    <div class="gfd-brand"><a href="/">GLOBAL <span>FUSION</span> DIGEST</a></div>
+    <nav class="gfd-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/apps">Apps</a>
+      <a href="/apps/music/">Music Tools</a>
+      <a href="/sites">Sites</a>
+      <a href="/aloha/">Aloha</a>
+      <a href="/peekabyss">Peekabyss</a>
+      <a href="/openaudrey/">OpenAudrey</a>
+      <a href="https://wiki.oaudrey.com">Wiki</a>
+      <a href="/bots" aria-current="page">Bots</a>
+    </nav>
+  </div>
+</header>
 
-<header><div class="wrap"><div class="brand"><a href="/">GLOBAL <span>FUSION</span> DIGEST</a></div><nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/apps">Apps</a><a href="/apps/music/">Music Tools</a><a href="/sites">Sites</a><a href="/aloha/">Aloha</a><a href="/peekabyss">Peekabyss</a><a href="/openaudrey/">OpenAudrey</a><a href="https://wiki.oaudrey.com">Wiki</a><a href="/bots" aria-current="page">Bots</a></nav></div></header>
+<main id="main">
+  <section class="hero" id="loop" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="mascot-slot">
+        <img src="/bots/oaudrey-mascot.svg" width="220" height="220" alt="oAudrey mascot, a white robot with a sapphire gem and long curled eyelashes">
+      </div>
+      <p class="kicker">Live board</p>
+      <h1 id="hero-title">Agents that show their work.</h1>
+      <p class="lede">Audrey's GitHub agent crew, working (and napping) in public.</p>
+      <div class="toolbar">
+        <button type="button" id="loop-pause" aria-pressed="false">Pause demo</button>
+        <button type="button" id="loop-next">Next step</button>
+      </div>
+      <p id="loop-status" class="status" aria-live="polite">Demo. Step 1 of 4. Plan.</p>
+    </div>
+    <ol class="agents">
+      <li class="agent is-active" data-step="plan" aria-current="step">
+        <span class="index">01</span>
+        <h2>Plan</h2>
+        <p>Name the goal and the file that will prove it.</p>
+      </li>
+      <li class="agent" data-step="act" aria-current="false">
+        <span class="index">02</span>
+        <h2>Act</h2>
+        <p>Write the change on the branch. Leave the old line in history.</p>
+      </li>
+      <li class="agent" data-step="check" aria-current="false">
+        <span class="index">03</span>
+        <h2>Check</h2>
+        <p>Request /health and read the status before calling it done.</p>
+      </li>
+      <li class="agent" data-step="ship" aria-current="false">
+        <span class="index">04</span>
+        <h2>Ship</h2>
+        <p>Open the pull request. Leave deploy on push off.</p>
+      </li>
+    </ol>
+  </section>
 
-<section class="wrap">
-  <p class="eyebrow">Bots</p>
-  <h1>Realtime bots page not found yet.</h1>
-  <p class="lead">We looked for the new oaudrey.com page that shows bots working on GitHub in realtime, including Kimi’s copy. That page has not been found, so this tab is a recovery notice rather than a stand-in feed.</p>
-  <p>A different Kimi draft — a Hawaiian-theme hub with product tabs — is published as written at <a href="/aloha/">oaudrey.com/aloha/</a>. The current homepage is still the exposure audit. This notice will come down once the realtime bots page is recovered and published as it was made.</p>
-</section>
+  <section class="band world-band" id="world" aria-labelledby="world-title">
+    <div class="band-head">
+      <p class="kicker" id="world-brand">GitCandyland</p>
+      <h2 id="world-title">The hub on the island</h2>
+      <p id="world-caption">Feed connecting…</p>
+    </div>
+    <div class="nav" aria-label="Board theme">
+      <button type="button" data-theme-id="candy">GitCandyland</button>
+      <button type="button" data-theme-id="hawaiian">GitAloha</button>
+    </div>
+    <canvas id="candy-world" width="1404" height="956" aria-label="Maze of process stations. Bots appear when the live feed is connected."></canvas>
+    <aside id="connect-legend">
+      <div id="connect-rows"></div>
+    </aside>
+    <p id="world-tip" role="status"></p>
+    <p id="hub-closed">Hub closed for the night</p>
+    <div id="hub-boards"></div>
+    <p class="theme-song">
+      <a id="song-link" href="https://music.youtube.com/watch?v=12AT-n9gttM" rel="noopener noreferrer">Listen to the theme</a>
+      <button type="button" id="song-play" hidden aria-pressed="false">Play theme</button>
+    </p>
+    <audio id="song-audio" preload="none"></audio>
+  </section>
 
-<footer><div class="wrap">Audrey Walter-Evans · Global Fusion Digest · <a href="mailto:hello@oaudrey.com">hello@oaudrey.com</a> · <a href="/">Home</a> · <a href="/apps">Apps</a> · <a href="/apps/music/">Music Tools</a> · <a href="/sites">Sites</a> · <a href="/aloha/">Aloha</a> · <a href="/peekabyss">Peekabyss</a> · <a href="/openaudrey/">OpenAudrey</a> · <a href="https://wiki.oaudrey.com">Wiki</a> · <a href="/bots">Bots</a></div></footer>
+  <section class="band" id="team" aria-labelledby="team-title">
+    <div class="band-head">
+      <h2 id="team-title">Who's on the team</h2>
+      <p id="team-score"></p>
+      <p id="team-mood"></p>
+    </div>
+    <div class="cards" id="team-board"></div>
+  </section>
+
+  <section class="band" id="mcp" aria-labelledby="mcp-title">
+    <div class="band-head">
+      <h2 id="mcp-title">GitHub MCP servers</h2>
+    </div>
+    <ul>
+      <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server">GitHub MCP server</a><code>https://api.githubcopilot.com/mcp/</code></li>
+      <li><a href="https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/">CircleCI MCP server</a><code>https://mcp.circleci.com/v1/mcp</code></li>
+      <li><a href="https://docs.sonarsource.com/sonarqube-mcp-server/setup/sonarqube-cloud-hosted">SonarQube Cloud MCP server</a><code>https://api.sonarcloud.io/mcp</code></li>
+      <li><a href="https://docs.cubic.dev/ide/mcp-server">Cubic MCP server</a><code>https://www.cubic.dev/api/mcp</code></li>
+      <li><a href="https://docs.devin.ai/work-with-devin/devin-mcp">Devin MCP server</a><code>https://mcp.devin.ai/mcp</code></li>
+      <li><a href="https://docs.gitguardian.com/ggmcp-docs/installation">GitGuardian MCP server</a><code>uvx --from git+https://github.com/GitGuardian/gg-mcp.git developer-mcp-server</code></li>
+      <li><a href="https://cursor.com/docs/cloud-agent">Cursor Cloud MCP</a><code>Built in for Cloud Agents</code></li>
+    </ul>
+  </section>
+
+  <section class="band" id="github" aria-labelledby="github-title">
+    <div class="band-head">
+      <p class="kicker">GitHub integration</p>
+      <h2 id="github-title">Deterministic on one side. Agentic on the other.</h2>
+      <p>The work lands in GitHub: a branch, a check, a pull request. METAL is the close-to-the-machine lane. The agentic lane plans. A person can still read both.</p>
+    </div>
+    <div class="split">
+      <article>
+        <h3>METAL · deterministic</h3>
+        <p>Scripts in the repository. The same input produces the same result. An image gate, a health probe, and a policy check do not need a model call to pass or fail.</p>
+      </article>
+      <article>
+        <h3>Agentic</h3>
+        <p>A planner picks the next action from a goal, preconditions, and a finish a person can check. The choice is visible. It is not a hidden score.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<p class="gfd-note">This board lists public GitHub activity only. Private repositories are not named or linked.</p>
+<footer class="gfd-foot"><div class="gfd-wrap">Audrey Walter-Evans · Global Fusion Digest · <a href="mailto:hello@oaudrey.com">hello@oaudrey.com</a> · <a href="/">Home</a> · <a href="/apps">Apps</a> · <a href="/apps/music/">Music Tools</a> · <a href="/sites">Sites</a> · <a href="/aloha/">Aloha</a> · <a href="/peekabyss">Peekabyss</a> · <a href="/openaudrey/">OpenAudrey</a> · <a href="https://wiki.oaudrey.com">Wiki</a> · <a href="/bots">Bots</a></div></footer>
+<script src="/bots/themes.js"></script>
+<script src="/bots/world.js"></script>
+<script src="/bots/site.js"></script>
 </body>
 </html>
