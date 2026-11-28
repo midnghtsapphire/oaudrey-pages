@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | Peekabyss</title>
+<meta name="description" content="Privacy policy for the Peekabyss YouTube uploader app. It uses the YouTube Data API only to upload the channel's own videos and collects no viewer data.">
+<link rel="canonical" href="https://oaudrey.com/peekabyss/privacy">
+<meta name="theme-color" content="#061224">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#061224;background-image:radial-gradient(ellipse at 50% -10%,#0d2a4a 0%,#061224 55%,#030a16 100%);background-attachment:fixed;color:#d7e6f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:1.0625rem;line-height:1.65;min-height:100vh}
+a{color:#5ff2d8;text-underline-offset:3px}
+a:hover{color:#9ffbea}
+a:focus-visible{outline:3px solid #5ff2d8;outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:#5ff2d8;color:#031018;padding:.5rem 1rem;font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:3rem}
+.brand{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:#5ff2d8;text-decoration:none;font-weight:600}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;color:#f2fbff;text-shadow:0 0 24px rgba(95,242,216,.35)}
+h2{font-size:1.35rem;margin:2.2rem 0 .6rem;color:#bff7ec}
+.lede{font-size:1.2rem;color:#c3d6e6}
+.glow{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#5ff2d8;box-shadow:0 0 12px 4px rgba(95,242,216,.55);margin-right:.6rem;vertical-align:middle}
+ul{padding-left:1.25rem}
+li{margin:.35rem 0}
+.card{background:rgba(10,34,60,.6);border:1px solid rgba(95,242,216,.25);border-radius:14px;padding:1.1rem 1.3rem;margin:1.2rem 0}
+.mission{font-style:italic;color:#9fe9dc;border-left:3px solid #5ff2d8;padding:.3rem 0 .3rem 1rem;margin:1.6rem 0}
+code{background:rgba(95,242,216,.1);color:#bff7ec;padding:.1rem .35rem;border-radius:4px;font-size:.92em;word-break:break-all}
+footer{margin-top:3rem;padding-bottom:3rem;border-top:1px solid rgba(95,242,216,.2);padding-top:1.2rem;font-size:.92rem;color:#9db3c6}
+footer nav a{margin-right:1.2rem}
+@media (prefers-reduced-motion:no-preference){.glow{animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/peekabyss">Peekabyss</a>
+</header>
+<main id="main">
+<h1>Privacy policy</h1>
+<p class="lede">Effective date: November 26, 2026</p>
+<p>This policy covers the Peekabyss YouTube uploader app (the "app") and these Peekabyss web pages. Peekabyss is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p>
+
+<h2>Summary</h2>
+<div class="card">
+<ul>
+<li>The app uses the YouTube Data API only to upload videos to the Peekabyss channel's own YouTube account.</li>
+<li>We collect no data about viewers or other YouTube users.</li>
+<li>No tracking, no analytics, no advertising and no cookies, in the app or on these pages.</li>
+<li>We never sell, rent or share Google user data.</li>
+</ul>
+</div>
+
+<h2>Google API user data we access</h2>
+<p>The app signs in only to the Peekabyss channel's own Google account and requests a single permission, the YouTube upload scope (<code>https://www.googleapis.com/auth/youtube.upload</code>). It uses that permission for one purpose: to upload the channel's own videos, with their titles, descriptions and thumbnails, to the Peekabyss channel.</p>
+<p>The app does not read, collect or store viewer data, comments, subscriber lists, watch history, contacts, email or any other Google user data, and it does not access any account other than the Peekabyss channel's own account.</p>
+
+<h2>How we use and share it</h2>
+<p>Data received from Google APIs is used only to upload Peekabyss videos. It is not sold, rented, shared with third parties, used for advertising, or used to train AI or machine-learning models. Peekabyss's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Storage and security</h2>
+<p>The only Google data the app keeps is the OAuth access and refresh tokens for the Peekabyss channel's account. They are stored as encrypted secrets, are available only to the uploader, and are never shared or sold. Tokens are kept only as long as the app needs to upload videos and are deleted when access is revoked or the app is retired.</p>
+
+<h2>How to revoke access</h2>
+<p>The account holder can remove the app's access at any time on the Google account permissions page at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Once access is revoked, the app can no longer upload videos and its stored tokens stop working.</p>
+
+<h2>YouTube</h2>
+<p>The app uses YouTube API Services. By watching or interacting with Peekabyss videos on YouTube, you are subject to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Peekabyss itself receives no data about you from those views.</p>
+
+<h2>These web pages</h2>
+<p>These pages set no cookies, run no scripts, and load no outside fonts, trackers or analytics.</p>
+
+<h2>Children</h2>
+<p>The app does not knowingly collect information from anyone, including children.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, we will update this page and its effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:peekabyss@gmail.com">peekabyss@gmail.com</a>.</p>
+<p class="mission">rescue, reskill, refreedom ... any living thing in mortal danger of extinction.</p>
+</main>
+<footer>
+<nav aria-label="Peekabyss pages"><a href="/peekabyss">Home</a><a href="/peekabyss/privacy">Privacy policy</a><a href="/peekabyss/terms">Terms of service</a></nav>
+<p>Peekabyss is a project of Freedom Angel Corp, a Colorado nonprofit corporation.</p>
+</footer>
+</body>
+</html>
