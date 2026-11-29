@@ -1,0 +1,30 @@
+name: Self-hosted check
+# Free check that runs on the self-hosted runner (Caresse). No secrets needed.
+# Manual run only, so it never runs on pull requests.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: self-hosted
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Theme check (copies identical, WCAG AA)
+        run: python tests/check-theme.py
+      - name: Workers rebuild cleanly and match the repo
+        run: |
+          python scripts/build-static-worker.py docs/corpus-pages corpus.oaudrey.com
+          python scripts/build-static-worker.py docs/mind-mapper-pages mind-mapper.oaudrey.com
+          git status --short
+          git diff --quiet -- docs/corpus-pages/worker.js docs/mind-mapper-pages/worker.js && echo "worker.js files match their source"
+      - name: Live sites answer 200
+        run: |
+          for u in https://oaudrey.com/ https://corpus.oaudrey.com/ https://mind-mapper.oaudrey.com/ https://oaudrey.com/theme.css; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 3 --retry-all-errors "$u")
+            echo "$u -> $code"; test "$code" = "200"
+          done
