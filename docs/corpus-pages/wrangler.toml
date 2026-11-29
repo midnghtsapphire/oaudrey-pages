@@ -1,0 +1,8 @@
+# Worker corpus-pages serves https://corpus.oaudrey.com/ . Deployed by .github/workflows/pages.yml.
+# Rebuild worker.js first: python3 scripts/build-static-worker.py docs/corpus-pages corpus.oaudrey.com
+name = "corpus-pages"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+routes = [
+  { pattern = "corpus.oaudrey.com", custom_domain = true }
+]

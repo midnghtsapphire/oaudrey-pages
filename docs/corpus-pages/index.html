@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear A Corpus Project | corpus.oaudrey.com</title>
+<meta name="description" content="A public overview of the Linear A corpus project: a clean corpus built after the GORILA findings, and three plain-language proof tests (column closure, arrears parity, extraction yield). Description and outcomes only.">
+<link rel="canonical" href="https://corpus.oaudrey.com/">
+<meta name="author" content="Audrey Walter-Evans">
+<style>
+  :root{--bg:#0b1220;--panel:#131c2e;--text:#f4f7fb;--muted:#a7b3c7;--amber:#e8b04b;--accent:#e8b04b;--line:#22304a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header{padding:22px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand a{color:inherit;text-decoration:none}
+  nav a{margin-right:16px;font-size:14px;text-decoration:none;color:var(--text)}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px}
+  h2{font-size:26px;margin:0 0 12px}
+  h3{margin:0 0 6px}
+  p,li{color:var(--muted)}
+  .lead{font-size:19px;color:#d6deea}
+  .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card p{margin:0}
+  .note{font-size:14px}
+  .box{border:1px solid var(--accent);border-radius:12px;padding:16px 18px;background:rgba(111,211,160,.06)}
+  footer{padding:30px 0 50px;font-size:14px;color:var(--muted)}
+  ul{padding-left:20px}
+  .nav a{margin:0 14px 0 0;font-weight:600;font-size:14px;text-decoration:none;color:var(--text)}
+</style>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><a href="https://oaudrey.com/">oaudrey.com</a> / corpus</div><nav class="nav"><a href="#what">What it is</a><a href="#approach">Approach</a><a href="#tests">Proof tests</a><a href="#sources">Sources</a></nav></div></header>
+
+<main>
+<section class="wrap">
+  <p class="eyebrow">Linear A corpus project</p>
+  <h1>A clean Linear A corpus, and honest tests of what it can tell us.</h1>
+  <p class="lead">Linear A is the unread script of Bronze Age Crete. This project builds a careful, source-traced text corpus and checks it with simple tests that can be repeated and compared against known scripts.</p>
+  <p class="note">This is an early, unpolished page. It will be corrected and expanded. It describes the project and its outcomes only.</p>
+</section>
+
+<section class="wrap" id="what">
+  <h2>What it is</h2>
+  <p>The project collects published Linear A inscriptions into one working corpus. Every entry keeps a note of where it came from. Anything that cannot be traced to a published source is labeled as such and kept out of results that claim to be real data.</p>
+  <p>The goal is not to announce a decipherment. The goal is to find out what the tablets themselves allow us to say, and to say it with the evidence next to it.</p>
+</section>
+
+<section class="wrap" id="approach">
+  <h2>The GORILA-stripped, clean-corpus approach</h2>
+  <p>GORILA (<em>Recueil des inscriptions en lin&eacute;aire A</em>) is the standard printed edition of the inscriptions. The corpus here is built after the GORILA findings: the published inscription records are used as the source, and the editors&rsquo; commentary and interpretive layers are stripped away so that the text being tested is as plain as the record allows.</p>
+  <ul>
+    <li><strong>Used as is.</strong> Stated totals and entries are never adjusted to make a tablet &ldquo;work.&rdquo;</li>
+    <li><strong>Traced.</strong> Each entry carries a provenance note. No provenance means it is not counted as real data.</li>
+    <li><strong>Checked against the images.</strong> Readings are compared with published tracings and photographs.</li>
+  </ul>
+  <p class="note">The working corpus files, sign lists and tooling are not published here. This page does not reproduce inscription lines.</p>
+</section>
+
+<section class="wrap" id="tests">
+  <h2>The proof tests, in plain words</h2>
+  <p>Each test asks a yes-or-no question that a ledger should answer, and each result is compared with many shuffled versions of the same data. If a test passes just as often on shuffled data, it tells us nothing.</p>
+  <div class="grid">
+    <div class="card"><h3>Column closure</h3><p>When a tablet lists items and then gives a total, do the listed amounts add up to the stated total?</p></div>
+    <div class="card"><h3>Arrears parity</h3><p>When a record shows what was assessed, what was delivered, what was exempt and what is still owed, do the parts balance the whole?</p></div>
+    <div class="card"><h3>Extraction yield</h3><p>When raw source material is cleaned into the corpus, how much checkable information survives compared with the raw material?</p></div>
+  </div>
+  <h3 style="margin-top:26px">Outcomes so far</h3>
+  <ul>
+    <li><strong>Known scripts as controls.</strong> On published Linear B tax tablets and on a large set of Sumerian texts, the accounting tests pass far above what shuffled data gives. That shows the tests can find real bookkeeping.</li>
+    <li><strong>Linear A.</strong> The Linear A ledgers show the same kind of bookkeeping as the controls: totals that close, with a few that are short or depend on a disputed reading. The bookkeeping matches. The language underneath is still open.</li>
+    <li><strong>A simple entropy screen did not hold up.</strong> A fixed cutoff rejected Sumerian, a known language, and could not tell Linear A from shuffled signs. It is being replaced with a check against shuffled data at the same sample size.</li>
+    <li><strong>Not yet run.</strong> Extraction yield needs matched raw and refined data that is not ready.</li>
+  </ul>
+  <div class="box"><strong>Short version:</strong> the ledger holds; the language does not yet give way. No claim of decipherment is made.</div>
+</section>
+
+<section class="wrap" id="sources">
+  <h2>Public sources</h2>
+  <p>The project stands on published work by others. Please go to the originals.</p>
+  <ul>
+    <li><a href="https://sigla.phis.me/" rel="noopener">SigLA</a>: The Signs of Linear A, an online palaeographic database.</li>
+    <li><a href="https://lineara.xyz/" rel="noopener">lineara.xyz</a>: an open Linear A explorer for browsing the inscriptions.</li>
+    <li><a href="https://editions.efa.gr/?id=1050&amp;r=publication" rel="noopener">RILA-S1</a>: the 2025 supplement from the French School at Athens, adding documents to GORILA.</li>
+    <li>GORILA: Godart and Olivier, <em>Recueil des inscriptions en lin&eacute;aire A</em>, 5 volumes, &Eacute;tudes cr&eacute;toises 21 (1976&ndash;1985). A printed edition; see the <a href="https://www.efa.gr/" rel="noopener">&Eacute;cole fran&ccedil;aise d&rsquo;Ath&egrave;nes</a>.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Author: <strong>Audrey Walter-Evans</strong> &middot; ORCID <a href="https://orcid.org/0009-0004-9108-3995" rel="noopener">0009-0004-9108-3995</a></p>
+  <p>Part of <a href="https://oaudrey.com/">oaudrey.com</a>. No ads, no affiliate links. Visitor counts use Cloudflare Web Analytics, which is cookie-free.</p>
+</footer>
+</body>
+</html>

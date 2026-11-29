@@ -1,0 +1,12 @@
+/* theme-light: BACKUP of the palette in place before the 2026-11-28 inversion.
+   Append-only snapshot. Not linked from any page. Do not edit or delete.
+   Note on the name: this is the original palette. On the Global Fusion Digest pages
+   (home, apps, sites, books, music tools) that palette is dark navy with an amber accent.
+   Restore it by deleting the <link rel="stylesheet" href="/theme.css"> line from a page
+   (the page's own inline <style> still holds these values), or by serving this file as /theme.css. */
+:root{--bg:#0b1220;--panel:#131c2e;--text:#f4f7fb;--muted:#93a1b8;--amber:#e8b04b;--red:#e2483d;--line:#22304a}
+.lead{color:#cdd7e6}
+.note{color:#5e6c84}
+.btn.primary{color:#111}
+.gfd-bar,.gfd-foot{background:#0b1220;color:#f4f7fb}
+.gfd-bar a,.gfd-foot a{color:#e8b04b}
