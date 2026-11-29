@@ -1,0 +1,6 @@
+# Worker oaudrey-pages (oaudrey.com and www.oaudrey.com). Deployed by .github/workflows/pages.yml.
+# Routes are deliberately NOT set here: the existing zone routes (oaudrey.com/*, www.oaudrey.com/*)
+# and the GITHUB_READ_TOKEN secret stay as they are in Cloudflare. wrangler deploy leaves them alone.
+name = "oaudrey-pages"
+main = "worker.js"
+compatibility_date = "2026-11-01"
