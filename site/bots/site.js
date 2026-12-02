@@ -124,12 +124,15 @@
   if (play && audio) {
     play.hidden = true;
     audio.muted = true;
-    fetch('/audio/candyland-song.mp3', { method: 'HEAD' }).then(function (res) {
+    // The theme song is not hosted on this domain yet. Only probe for a local file if the page names one (data-src),
+    // so the browser makes no request to a missing file. Until then the "Listen to the theme" link stays.
+    var songSrc = audio.getAttribute('data-src');
+    (songSrc ? fetch(songSrc, { method: 'HEAD' }) : Promise.reject(new Error('no local song file'))).then(function (res) {
       if (!res.ok) return;
       if (link) link.hidden = true;
       play.hidden = false;
       play.addEventListener('click', function () {
-        if (!audio.getAttribute('src')) audio.src = '/audio/candyland-song.mp3';
+        if (!audio.getAttribute('src')) audio.src = songSrc;
         audio.muted = false;
         if (audio.paused) audio.play();
         else audio.pause();
