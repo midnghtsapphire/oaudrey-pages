@@ -560,7 +560,7 @@
       }
     }
     if (hubBox) drawCastle(ctx, theme, hubBox);
-    var host = loadImage('oaudrey-mascot.svg');
+    var host = loadImage('/bots/oaudrey-mascot.svg');
     if (hubBox && host && host.complete && host.naturalWidth) {
       ctx.drawImage(host, hubBox.x + hubBox.w / 2 - 24, hubBox.y - 36, 48, 48);
       if (!model.connected) {
@@ -859,7 +859,7 @@
     }
     document.documentElement.dataset.theme = themeId;
     showSkin();
-    fetch('team-connections.json').then(function (res) { return res.ok ? res.json() : null; }).then(function (data) {
+    fetch('/bots/team-connections.json').then(function (res) { return res.ok ? res.json() : null; }).then(function (data) {
       connections = data;
       renderLegend();
     }).catch(function () { connections = null; });
