@@ -92,9 +92,48 @@
 </section>
 
 <section class="wrap" id="crew">
+  <style>
+    .crew-scene{position:relative;margin:18px 0 8px}
+    .crew-scene figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+    .crew-static{padding:16px 16px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+    .crew-cast{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:10px 14px;margin-bottom:-10px}
+    .crew-floor{height:22px;background:var(--panel);border-top:4px solid var(--accent);border-radius:0 0 12px 12px}
+    .crew-static .lead-auky{width:132px;height:132px}
+    .crew-static .lead-lil{width:96px;height:172px;object-fit:cover;object-position:center top;border-radius:18px;border:3px solid var(--accent);background:#0b1220}
+    .crew-static .bot{width:48px;height:48px;box-sizing:border-box;object-fit:contain;background:#f4f7fb;border:2px solid #1a140f;border-radius:50%;padding:6px}
+    #crew-canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--bg);border:1px solid var(--line);border-radius:14px;pointer-events:none}
+    #crew-canvas[hidden]{display:none !important}
+    .crew-scene.is-running .crew-static{visibility:hidden;position:absolute;width:0;height:0;overflow:hidden;margin:0;padding:0;border:0}
+    @media (min-width:760px){
+      #crew-canvas{aspect-ratio:960/340}
+    }
+    @media (prefers-reduced-motion:reduce){
+      #crew-canvas{display:none !important}
+      .crew-scene.is-running .crew-static{visibility:visible;position:static;width:auto;height:auto;overflow:visible;margin:0;padding:16px 16px 0;border:1px solid var(--line)}
+    }
+  </style>
   <p class="eyebrow">The crew</p>
   <h2>They work where you can see them.</h2>
-  <p>Each line is a public GitHub event. Nothing private is named.</p>
+  <p>Each line is a public GitHub event. Nothing private is named. The picture moves when a line arrives. If you asked for less motion, or the page cannot run scripts, the crew stands still.</p>
+  <figure class="crew-scene" id="crew-scene" data-crew-state="static">
+    <div class="crew-static" id="crew-static" aria-hidden="true">
+      <div class="crew-cast">
+        <img class="lead-auky" data-crew="auky" src="/assets/mascots/auky-hula.png" width="256" height="256" alt="" loading="lazy" decoding="async">
+        <img class="lead-lil" data-crew="lil" src="/assets/mascots/lil-audrey-wave.jpg" width="357" height="640" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="circleci" src="/bots/logos/circleci.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="sonarcloud" src="/bots/logos/sonarcloud.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="cursor" src="/bots/logos/cursor.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="cubic" src="/bots/logos/cubic.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="devin" src="/bots/logos/devin.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="github-actions" src="/bots/logos/github-actions.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="gitguardian" src="/bots/logos/gitguardian.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <img class="bot" data-crew="gitar" src="/bots/logos/gitar.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="crew-floor"></div>
+    </div>
+    <canvas id="crew-canvas" width="960" height="340" hidden aria-hidden="true"></canvas>
+    <figcaption>Auky and Lil Audrey with the public bots. Decorative.</figcaption>
+  </figure>
   <ul class="plain" id="feed"><li>Loading public events…</li></ul>
 </section>
 
@@ -115,20 +154,29 @@
 </section>
 
 <footer class="wrap"><p>Global Fusion Digest. The Aloha product tabs, books, apps, and the exposure audit are still on this domain.</p></footer>
+<script src="/crew.js"></script>
 <script>
 (function () {
   var list = document.getElementById("feed");
   fetch("https://api.github.com/users/midnghtsapphire/events/public?per_page=8", { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (events) {
-      if (!events.length) { list.innerHTML = "<li>No public events in this window.</li>"; return; }
+      if (!events.length) {
+        list.innerHTML = "<li>No public events in this window.</li>";
+        if (window.oaudreyCrew) window.oaudreyCrew.setEvents(events);
+        return;
+      }
       list.innerHTML = events.slice(0, 8).map(function (ev) {
         var repo = (ev.repo && ev.repo.name) || "public";
         var type = (ev.type || "Event").replace("Event", "");
         return "<li>" + type + " · " + repo + "</li>";
       }).join("");
+      if (window.oaudreyCrew) window.oaudreyCrew.setEvents(events);
     })
-    .catch(function () { list.innerHTML = "<li>The public feed did not answer.</li>"; });
+    .catch(function () {
+      list.innerHTML = "<li>The public feed did not answer.</li>";
+      if (window.oaudreyCrew) window.oaudreyCrew.setEvents([]);
+    });
 
   var canvas = document.getElementById("clay");
   var ctx = canvas.getContext("2d");
