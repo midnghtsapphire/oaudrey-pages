@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks the home-page crew scene: still fallback, reduced motion, theme contrast,
 local assets only, and the motion math in site/crew.js. Exit 1 on any failure."""
-import pathlib, re, subprocess, sys
+import pathlib, re, shutil, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 html = (root / "site/index.html").read_text()
@@ -52,12 +52,14 @@ srcs = re.findall(r"<script[^>]*\ssrc=\"([^\"]+)\"", html)
 need(srcs == ["/theme.js", "/crew.js"], "script sources are only /theme.js and /crew.js (got %s)" % srcs)
 
 need('id="crew-scene"' in html and 'data-crew-state="static"' in html, "scene starts static, before any script")
-need('id="crew-canvas"' in html and 'aria-hidden="true"' in html and "hidden" in html, "canvas is hidden and marked decorative")
+canvas_tag = re.search(r'<canvas[^>]*id="crew-canvas"[^>]*>', html)
+need(canvas_tag and re.search(r'\shidden[\s>]', canvas_tag.group(0)) and 'aria-hidden="true"' in canvas_tag.group(0), "canvas is hidden and marked decorative")
 need("tabindex" not in html[html.index('id="crew-scene"'):html.index('id="feed"')], "crew scene does not take a tab stop")
 need("prefers-reduced-motion:reduce" in html.replace(" ", ""), "reduced motion CSS keeps a still scene")
 need("#crew-canvas{display:none !important}" in html.replace(" ", "") or "#crew-canvas { display: none !important; }" in html or re.search(r"#crew-canvas\s*\{\s*display:\s*none\s*!important", html), "reduced motion hides the canvas")
 need("pointer-events:none" in html.replace(" ", ""), "canvas does not catch clicks or focus")
-need('id="crew-static"' in html and 'aria-hidden="true"' in html, "still picture is in the HTML and decorative")
+static_tag = re.search(r'<div[^>]*id="crew-static"[^>]*>', html)
+need(static_tag and 'aria-hidden="true"' in static_tag.group(0), "still picture is in the HTML and decorative")
 need("Auky and Lil Audrey with the public bots" in html, "figure caption names the scene")
 need("var(--muted)" in html[html.index(".crew-scene figcaption"):html.index(".crew-scene figcaption") + 120], "caption uses the theme muted color")
 need("var(--bg)" in html and "var(--panel)" in html and "var(--accent)" in html, "scene colors follow the theme variables")
@@ -167,12 +169,20 @@ assert(gentle.mode === "idle", "no event means the gentle patrol");
 assert(gentle.x !== start, "the gentle patrol still moves");
 console.log("motion ok");
 """
-proc = subprocess.run(["node", "-e", node], cwd=root, capture_output=True, text=True)
-if proc.returncode != 0:
-    fail("motion math\n" + proc.stdout + proc.stderr)
+node_bin = shutil.which("node")
+if not node_bin:
+    fail("motion math: node is not on PATH; install Node or add a setup-node step")
 else:
-    print("OK: motion math")
-    if proc.stdout.strip():
-        print(proc.stdout.strip())
+    try:
+        proc = subprocess.run([node_bin, "-e", node], cwd=root, capture_output=True, text=True)
+    except OSError as err:
+        fail("motion math: could not run node: %s" % err)
+    else:
+        if proc.returncode != 0:
+            fail("motion math\n" + proc.stdout + proc.stderr)
+        else:
+            print("OK: motion math")
+            if proc.stdout.strip():
+                print(proc.stdout.strip())
 
 sys.exit(0 if ok else 1)
