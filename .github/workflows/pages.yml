@@ -54,6 +54,9 @@ jobs:
       - name: Check theme (copies identical, WCAG AA contrast)
         run: python tests/check-theme.py || python3 tests/check-theme.py
 
+      - name: Check the home crew scene
+        run: python tests/check-crew.py || python3 tests/check-crew.py
+
       - name: Rebuild the one-page Workers
         run: |
           py=python; command -v python >/dev/null || py=python3

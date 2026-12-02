@@ -1,3 +1,5 @@
+- 2026-12-02 — WebForge: Added a decorative crew scene to the home page. Auky and Lil Audrey move with the public-bot logos when the GitHub lines already on the page arrive. A still picture stays for reduced motion and for browsers that do not run scripts. No new network calls, no CDN, no tracking.
+
 - 2026-12-01 — WebForge: The home page is now the oAudrey A Engine introduction (kiln, public GitHub crew, links to the Aloha product tabs). The exposure audit moved to /audit/ and was not deleted. Aloha, apps, books, bots, and sites were left in place. No Worker or DNS change; the edge reads site/ from main.
 
 - 2026-12-02 — Proofy: Added an opt-in dark theme toggle ("Dark theme" button in the site menu). The inverted light theme stays the default. Files: `site/theme-dark.css` (the pre-2026-11-28 palette, header stays beige), `site/theme.js` (stores one value in this browser only; no tracking, no network calls). `tests/check-theme.py` now also checks WCAG AA for the dark palette. — Proofy · Assistant PROOF
