@@ -124,6 +124,8 @@ export default {
     if (u.pathname === '/openaudrey' || u.pathname.startsWith('/openaudrey/')) {
       return serveOpenAudrey(req, u);
     }
+    // Extensionless paths such as /books, /bots and /papers are files under site/.
+    // /papers and /papers/ both resolve to site/papers/index.html.
     let p = u.pathname;
     if (p.endsWith('/')) p += 'index.html';
     if (p === '/lander') return Response.redirect('https://oaudrey.com/', 301);

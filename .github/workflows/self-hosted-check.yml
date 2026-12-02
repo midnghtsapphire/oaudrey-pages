@@ -18,6 +18,8 @@ jobs:
         run: python tests/check-theme.py
       - name: Home crew scene check
         run: python tests/check-crew.py
+      - name: Papers page check
+        run: python tests/check-papers.py
       - name: Workers rebuild cleanly and match the repo
         run: |
           python scripts/build-static-worker.py docs/corpus-pages corpus.oaudrey.com

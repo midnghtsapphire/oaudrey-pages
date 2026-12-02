@@ -1,3 +1,5 @@
+- 2026-12-02 — WebForge: Added `/papers`, a static list of public papers by Audrey Walter-Evans (ORCID 0009-0004-9108-3995 only). Titles, years, Zenodo, and DOIs. Concept DOI shown, latest version linked. No browser calls to ORCID or Zenodo. Papers link added on the site menu the same way Books is linked. `/papers` is served like `/books` and `/bots`: the Worker reads `site/papers/index.html` from main.
+
 - 2026-12-02 — WebForge: Added a decorative crew scene to the home page. Auky and Lil Audrey move with the public-bot logos when the GitHub lines already on the page arrive. A still picture stays for reduced motion and for browsers that do not run scripts. No new network calls, no CDN, no tracking.
 
 - 2026-12-01 — WebForge: The home page is now the oAudrey A Engine introduction (kiln, public GitHub crew, links to the Aloha product tabs). The exposure audit moved to /audit/ and was not deleted. Aloha, apps, books, bots, and sites were left in place. No Worker or DNS change; the edge reads site/ from main.
