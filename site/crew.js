@@ -63,6 +63,8 @@
     var last = 0;
     var onScreen = false;
     var leadTimer = 0;
+    var leadsGaveUp = false;
+    var leadsWatched = false;
 
     function pick(cs, name, fb) {
       var v = cs.getPropertyValue(name);
@@ -243,14 +245,53 @@
       return ready;
     }
 
+    function leadsFailed() {
+      if (!leads.length) return false;
+      var saw = false;
+      var n;
+      for (n = 0; n < leads.length; n++) {
+        var img = leads[n].img;
+        if (!img) continue;
+        saw = true;
+        if (!img.complete || img.naturalWidth) return false;
+      }
+      return saw;
+    }
+
+    function onLeadSettle() {
+      if (leadsReady()) leadsGaveUp = false;
+      sync();
+    }
+
+    function watchLeads() {
+      if (leadsWatched) return;
+      leadsWatched = true;
+      var n;
+      for (n = 0; n < leads.length; n++) {
+        var img = leads[n].img;
+        if (!img) continue;
+        img.addEventListener("load", onLeadSettle);
+        img.addEventListener("error", onLeadSettle);
+      }
+    }
+
+    function stayStill() {
+      scene.setAttribute("data-crew-state", "static");
+    }
+
     function startLoop() {
       if (looping || reduced() || document.hidden || !onScreen) return;
       if (!leadsReady()) {
+        /* One wait. A 404 leaves the images complete but empty, and another
+           wait would poll forever. A later successful load may still start. */
+        if (leadsFailed() || leadsGaveUp) { stayStill(); return; }
         if (leadTimer) return;
+        watchLeads();
         var tries = 0;
         leadTimer = setInterval(function () {
           tries++;
-          if (leadsReady() || tries > 24 || reduced() || document.hidden || !onScreen) {
+          if (tries > 24) leadsGaveUp = true;
+          if (leadsReady() || leadsGaveUp || leadsFailed() || reduced() || document.hidden || !onScreen) {
             clearInterval(leadTimer);
             leadTimer = 0;
             sync();

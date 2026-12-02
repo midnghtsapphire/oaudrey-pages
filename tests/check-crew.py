@@ -88,6 +88,8 @@ for required in ["prefers-reduced-motion", "visibilitychange", "IntersectionObse
                  "assignEvents", "reactionFor", "oaudreyCrew"]:
     need(required in js, "crew.js handles " + required)
 need("keydown" not in js and "tabindex" not in js, "crew scene does not listen for keys or set a tab stop")
+need("leadsGaveUp" in js and "leadsFailed" in js, "a failed lead-image wait is not started again")
+need("if (tries > 24) leadsGaveUp = true;" in js, "the lead-image wait records its timeout before syncing")
 
 def pair(name, a, b, minimum):
     if not a or not b:
