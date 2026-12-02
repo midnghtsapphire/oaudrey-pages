@@ -38,6 +38,13 @@ need(data["orcid"] == "0009-0004-9108-3995", "JSON ORCID is 0009-0004-9108-3995"
 need(data["orcidUrl"] == "https://orcid.org/0009-0004-9108-3995", "JSON ORCID URL is the public record")
 need(len(data["papers"]) == 25, "twenty-five confirmed papers")
 need(html == build_papers_page.render(data), "index.html matches papers.json")
+need(data["retrieved"] == "2026-12-02", "retrieved date is recorded")
+need("2 December 2026" in html, "page shows the retrieved date")
+shifted = json.loads(json.dumps(data))
+shifted["retrieved"] = "2026-01-03"
+shifted_html = build_papers_page.render(shifted)
+need("3 January 2026" in shifted_html and "2 December 2026" not in shifted_html,
+     "the snapshot sentence follows papers.json retrieved")
 
 need('rel="canonical" href="https://oaudrey.com/papers"' in html or
      '<link rel="canonical" href="https://oaudrey.com/papers">' in html,

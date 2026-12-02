@@ -3,6 +3,7 @@
 
 The page is static. Nothing in the browser calls ORCID, Zenodo, or any other host.
 """
+import datetime
 import html
 import json
 import pathlib
@@ -39,6 +40,16 @@ FOOT = (
 
 def esc(value):
     return html.escape(str(value), quote=True)
+
+
+def retrieved_label(value):
+    """English day-month-year from the ISO date stored in papers.json."""
+    months = (
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    )
+    retrieved = datetime.date.fromisoformat(value)
+    return "%d %s %d" % (retrieved.day, months[retrieved.month - 1], retrieved.year)
 
 
 def render(data):
@@ -153,6 +164,7 @@ def render(data):
         )
     count = len(papers)
     noun = "paper" if count == 1 else "papers"
+    copied = esc(retrieved_label(data["retrieved"]))
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
     return """<!doctype html>
 <html lang="en">
@@ -211,7 +223,7 @@ def render(data):
 <section class="wrap">
   <p class="eyebrow">Papers</p>
   <h1>Papers by Audrey Walter-Evans.</h1>
-  <p class="lead">%d public %s, newest first. Each entry shows the title, the year, the repository, and a DOI. The list is a static copy from 2 December 2026. This page does not call out to another site.</p>
+  <p class="lead">%d public %s, newest first. Each entry shows the title, the year, the repository, and a DOI. The list is a static copy from %s. This page does not call out to another site.</p>
   <p>ORCID <a href="%s">%s</a></p>
   <div class="filters" role="group" aria-label="Filter papers">
     %s
@@ -251,7 +263,7 @@ def render(data):
 </script>
 </body>
 </html>
-""" % (ld, NAV, count, noun, esc(data["orcidUrl"]), esc(orcid), filters_html, "\n".join(year_html), FOOT)
+""" % (ld, NAV, count, noun, copied, esc(data["orcidUrl"]), esc(orcid), filters_html, "\n".join(year_html), FOOT)
 
 
 def main():
