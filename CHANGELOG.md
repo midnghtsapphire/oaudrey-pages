@@ -1,6 +1,7 @@
 - 2026-12-01 — WebForge: The home page is now the oAudrey A Engine introduction (kiln, public GitHub crew, links to the Aloha product tabs). The exposure audit moved to /audit/ and was not deleted. Aloha, apps, books, bots, and sites were left in place. No Worker or DNS change; the edge reads site/ from main.
 
 - 2026-12-02 — Proofy: Added Auky and Lil Audrey mascot art (`site/assets/mascots/`) and a "Meet Auky and Lil Audrey" section to the home page. The site menu now also links Corpus (corpus.oaudrey.com), MindMappr (mind-mapper.oaudrey.com), Minoan Midnight (`/minoan-midnight`) and Security (`/audit/`) on every page that has the site menu. Art only, no Linear A data. No tracking or analytics. — Proofy · Assistant PROOF
+- 2026-12-02 — Proofy: Restored the card, button and heading styling on the home page that the 1 Dec A Engine rewrite had dropped (the page looked flat). CSS only, uses the theme variables. — Proofy · Assistant PROOF
 
 - 2026-11-28 — WebForge: Also rewrite the visible Deck-to-Video footer label so it no longer shows meetaudreyevans.com after the href was pointed at OpenAudrey.
 
