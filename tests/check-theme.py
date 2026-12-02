@@ -24,4 +24,14 @@ for name, a, b in pairs:
         print("WARNING: colour", a, "not found in theme file")
     ratio = cr(a, b); good = ratio >= 4.5; ok = ok and good
     print(f"{name:22} {ratio:5.2f}  {'OK' if good else 'FAIL'}")
+dbg, dpanel = "#0b1220", "#131c2e"
+dark = [("dark text/bg", "#f4f7fb", dbg), ("dark text/panel", "#f4f7fb", dpanel), ("dark muted/bg", "#a7b3c7", dbg),
+        ("dark muted/panel", "#a7b3c7", dpanel), ("dark accent/bg", "#e8b04b", dbg), ("dark accent/panel", "#e8b04b", dpanel),
+        ("dark lead/bg", "#cdd7e6", dbg), ("dark red/bg", "#e2483d", dbg), ("dark button text/accent", "#111111", "#e8b04b")]
+dsrc = (root / "site/theme-dark.css").read_text()
+for name, a, b in dark:
+    if a not in dsrc and a != "#111111" and a != "#f4f7fb":
+        print("WARNING: colour", a, "not found in theme-dark.css")
+    ratio = cr(a, b); good = ratio >= 4.5; ok = ok and good
+    print(f"{name:22} {ratio:5.2f}  {'OK' if good else 'FAIL'}")
 sys.exit(0 if ok else 1)

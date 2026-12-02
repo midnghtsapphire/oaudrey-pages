@@ -1,0 +1,15 @@
+/* oaudrey.com dark theme (the palette used before 2026-11-28), as an opt-in toggle.
+   Default stays the inverted light theme in /theme.css. Loaded after /theme.css.
+   Backup of the original palette: docs/theme/theme-light.css. Header stays the beige box. */
+.theme-toggle{font:inherit;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--header-line,#1a140f);background:transparent;color:var(--header-ink,#1a140f)}
+.theme-toggle:hover,.theme-toggle:focus-visible{background:var(--header-line,#1a140f);color:var(--header-bg,#efe4d2)}
+html[data-theme="dark"]{
+  --bg:#0b1220;--panel:#131c2e;--text:#f4f7fb;--muted:#a7b3c7;
+  --amber:#e8b04b;--accent:#e8b04b;--red:#e2483d;--line:#22304a;
+  color-scheme:dark;
+}
+html[data-theme="dark"]:not(.board) .lead{color:#cdd7e6}
+html[data-theme="dark"]:not(.board) .note{color:#a7b3c7}
+html[data-theme="dark"]:not(.board) .btn.primary{color:#111}
+html[data-theme="dark"]:not(.board) .box{background:rgba(232,176,75,.08)}
