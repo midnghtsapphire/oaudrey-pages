@@ -63,10 +63,35 @@ def render(data):
         },
     }]
     for paper in papers:
-        concept = paper["conceptDoi"]
-        version = paper["versionDoi"]
-        concept_url = "https://doi.org/" + concept
-        version_url = paper["versionUrl"]
+        also = paper.get("also") or []
+        if paper.get("conceptDoi"):
+            primary = paper["conceptDoi"]
+            primary_url = "https://doi.org/" + primary
+            schema_url = "https://doi.org/" + paper["versionDoi"]
+            link_html = (
+                "      <p>Concept DOI <a href=\"{concept_url}\">{concept}</a></p>\n"
+                "      <p class=\"links\"><a href=\"{version_url}\">Latest version</a></p>"
+            ).format(
+                concept_url=esc(primary_url),
+                concept=esc(primary),
+                version_url=esc(paper["versionUrl"]),
+            )
+        else:
+            primary = paper["doi"]
+            primary_url = "https://doi.org/" + primary
+            schema_url = primary_url
+            link_html = "      <p>DOI <a href=\"{url}\">{doi}</a></p>".format(
+                url=esc(primary_url), doi=esc(primary))
+        for extra in also:
+            link_html += (
+                "\n      <p>{label} <a href=\"{href}\">{text}</a></p>"
+            ).format(label=esc(extra["label"]), href=esc(extra["href"]), text=esc(extra["text"]))
+        identifier = {"@type": "PropertyValue", "propertyID": "doi", "value": primary}
+        if also:
+            identifier = [identifier] + [
+                {"@type": "PropertyValue", "propertyID": "doi", "value": extra["text"]}
+                for extra in also
+            ]
         graph.append({
             "@type": "ScholarlyArticle",
             "headline": paper["title"],
@@ -77,12 +102,8 @@ def render(data):
                 "name": data["name"],
                 "sameAs": data["orcidUrl"],
             },
-            "identifier": {
-                "@type": "PropertyValue",
-                "propertyID": "doi",
-                "value": concept,
-            },
-            "url": "https://doi.org/" + version,
+            "identifier": identifier,
+            "url": schema_url,
             "publisher": {"@type": "Organization", "name": paper["venue"]},
             "isPartOf": "https://oaudrey.com/papers",
         })
@@ -90,8 +111,7 @@ def render(data):
             "    <article class=\"paper card\" data-year=\"{year}\" data-topic=\"{topic}\">\n"
             "      <h3>{title}</h3>\n"
             "      <p class=\"meta\">{year} · {venue} · {kind} · {topic_label}</p>\n"
-            "      <p>Concept DOI <a href=\"{concept_url}\">{concept}</a></p>\n"
-            "      <p class=\"links\"><a href=\"{version_url}\">Latest version</a></p>\n"
+            "{links}\n"
             "      <p class=\"note\">{source}</p>\n"
             "    </article>".format(
                 year=esc(paper["year"]),
@@ -100,12 +120,29 @@ def render(data):
                 venue=esc(paper["venue"]),
                 kind=esc(paper["kind"]),
                 topic_label=esc(paper["topicLabel"]),
-                concept_url=esc(concept_url),
-                concept=esc(concept),
-                version_url=esc(version_url),
+                links=link_html,
                 source=esc(paper["source"]),
             )
         )
+    filter_buttons = [
+        '<button type="button" class="btn primary" data-filter="all" aria-pressed="true">All</button>'
+    ]
+    for year in years:
+        filter_buttons.append(
+            '<button type="button" class="btn" data-filter="{year}" aria-pressed="false">{year}</button>'.format(
+                year=esc(year))
+        )
+    seen_topics = []
+    for paper in papers:
+        key = (paper["topic"], paper["topicLabel"])
+        if key not in seen_topics:
+            seen_topics.append(key)
+    for topic, label in seen_topics:
+        filter_buttons.append(
+            '<button type="button" class="btn" data-filter="{topic}" aria-pressed="false">{label}</button>'.format(
+                topic=esc(topic), label=esc(label))
+        )
+    filters_html = "\n    ".join(filter_buttons)
     year_html = []
     for year in years:
         year_html.append(
@@ -177,11 +214,7 @@ def render(data):
   <p class="lead">%d public %s, newest first. Each entry shows the title, the year, the repository, and a DOI. The list is a static copy from 2 December 2026. This page does not call out to another site.</p>
   <p>ORCID <a href="%s">%s</a></p>
   <div class="filters" role="group" aria-label="Filter papers">
-    <button type="button" class="btn primary" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="btn" data-filter="2026" aria-pressed="false">2026</button>
-    <button type="button" class="btn" data-filter="linear-a" aria-pressed="false">Linear A</button>
-    <button type="button" class="btn" data-filter="scripts" aria-pressed="false">Other scripts</button>
-    <button type="button" class="btn" data-filter="energy" aria-pressed="false">Energy</button>
+    %s
   </div>
 </section>
 %s
@@ -218,7 +251,7 @@ def render(data):
 </script>
 </body>
 </html>
-""" % (ld, NAV, count, noun, esc(data["orcidUrl"]), esc(orcid), "\n".join(year_html), FOOT)
+""" % (ld, NAV, count, noun, esc(data["orcidUrl"]), esc(orcid), filters_html, "\n".join(year_html), FOOT)
 
 
 def main():

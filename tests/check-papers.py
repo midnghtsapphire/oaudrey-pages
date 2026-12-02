@@ -36,7 +36,7 @@ sitemap = (root / "site/sitemap.xml").read_text()
 
 need(data["orcid"] == "0009-0004-9108-3995", "JSON ORCID is 0009-0004-9108-3995")
 need(data["orcidUrl"] == "https://orcid.org/0009-0004-9108-3995", "JSON ORCID URL is the public record")
-need(len(data["papers"]) == 11, "eleven confirmed papers")
+need(len(data["papers"]) == 25, "twenty-five confirmed papers")
 need(html == build_papers_page.render(data), "index.html matches papers.json")
 
 need('rel="canonical" href="https://oaudrey.com/papers"' in html or
@@ -76,17 +76,47 @@ need('id="main"' in html and 'href="#main"' in html, "skip link targets main")
 dates = []
 for paper in data["papers"]:
     title = paper["title"]
-    need(title in html or title.replace('"', "&quot;") in html or title.replace("'", "&#x27;") in html,
-         "title on the page: " + title[:48])
-    need(paper["venue"] == "Zenodo", "venue is Zenodo for " + paper["conceptDoi"])
+    escaped = title.replace('"', "&quot;").replace("'", "&#x27;")
+    need(title in html or escaped in html, "title on the page: " + title[:48])
     need(str(paper["year"]) in html, "year shown")
-    concept = "https://doi.org/" + paper["conceptDoi"]
-    need(concept in html, "concept DOI link " + paper["conceptDoi"])
-    need(paper["versionUrl"].startswith("https://zenodo.org/records/"), "latest version URL")
-    need(paper["versionUrl"] in html, "latest version linked " + paper["versionUrl"])
-    need(paper["conceptDoi"] != paper["versionDoi"], "concept DOI is not the version DOI")
+    if paper.get("conceptDoi"):
+        need(paper["venue"] == "Zenodo", "venue is Zenodo for " + paper["conceptDoi"])
+        concept = "https://doi.org/" + paper["conceptDoi"]
+        need(concept in html, "concept DOI link " + paper["conceptDoi"])
+        need(paper["versionUrl"].startswith("https://zenodo.org/records/"), "latest version URL")
+        need(paper["versionUrl"] in html, "latest version linked " + paper["versionUrl"])
+        need(paper["conceptDoi"] != paper["versionDoi"], "concept DOI is not the version DOI")
+    else:
+        need(paper["venue"] == "SSRN", "venue is SSRN for " + paper["doi"])
+        need(paper["doi"].startswith("10.2139/ssrn."), "SSRN DOI " + paper["doi"])
+        need("https://doi.org/" + paper["doi"] in html, "SSRN DOI link " + paper["doi"])
     dates.append(paper["date"])
 need(dates == sorted(dates, reverse=True), "papers.json is newest first")
+need("<h2>2025</h2>" in html and 'data-filter="2025"' in html, "2025 group and filter")
+need('data-filter="other"' in html, "Other topic filter")
+for doi in [
+    "10.2139/ssrn.6106066", "10.2139/ssrn.5964514", "10.2139/ssrn.5902842",
+    "10.2139/ssrn.5915122", "10.2139/ssrn.5915102", "10.2139/ssrn.5890002",
+    "10.2139/ssrn.5964739", "10.2139/ssrn.5964554", "10.2139/ssrn.5780924",
+    "10.2139/ssrn.5768503", "10.2139/ssrn.5792122", "10.2139/ssrn.5890602",
+    "10.2139/ssrn.5792002", "10.2139/ssrn.5643051",
+]:
+    need(doi in html, "included SSRN DOI " + doi)
+for doi in [
+    "10.2139/ssrn.5894022", "10.2139/ssrn.5890243", "10.2139/ssrn.5824202",
+    "10.2139/ssrn.5601452", "10.2139/ssrn.5642870", "10.2139/ssrn.5606090",
+]:
+    need(doi not in html and doi not in data_path.read_text(), "left off " + doi)
+sample = json.loads(json.dumps(data))
+sample["papers"][0]["also"] = [{
+    "label": "SSRN",
+    "href": "https://doi.org/10.2139/ssrn.1",
+    "text": "10.2139/ssrn.1",
+}]
+merged = build_papers_page.render(sample)
+need("https://doi.org/10.2139/ssrn.1" in merged and merged.count(sample["papers"][0]["title"]) >= 1,
+     "one entry can carry a Zenodo link and an SSRN link")
+need("10.2139/ssrn.1" not in html, "the sample second link is not on the live page")
 
 pages = [
     "site/index.html",
