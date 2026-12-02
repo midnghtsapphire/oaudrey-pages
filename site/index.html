@@ -29,13 +29,26 @@
   .brand a{color:inherit;text-decoration:none}
   .nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
   .nav a{text-decoration:none;margin:0;font-weight:600;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
+  /* Restored 2026-12-02: component styling the A Engine rewrite dropped (it made the home look flat). Uses theme variables, so it follows the light and dark themes. */
+  section{padding:56px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;margin:0 0 10px}
+  .btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);cursor:pointer;font:inherit;font-weight:700;background:transparent;color:var(--text)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn:hover,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  a.card{display:block;text-decoration:none;color:inherit}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .15s ease,border-color .15s ease}
+  a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--accent)}
+  .card h3{color:var(--text)}
+  .card p{margin:0}
+  #feed li{padding:4px 0}
+  #kiln canvas{border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 </style>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/theme-dark.css">
 <script src="/theme.js"></script>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><a href="/">GLOBAL <span>FUSION</span> DIGEST</a></div><nav class="nav" aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/apps">Apps</a><a href="/apps/music/">Music Tools</a><a href="/sites">Sites</a><a href="/books">Books</a><a href="/aloha/">Aloha</a><a href="/peekabyss">Peekabyss</a><a href="/openaudrey/">OpenAudrey</a><a href="https://wiki.oaudrey.com">Wiki</a><a href="/bots">Bots</a></nav></div></header>
+<header><div class="wrap"><div class="brand"><a href="/">GLOBAL <span>FUSION</span> DIGEST</a></div><nav class="nav" aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/apps">Apps</a><a href="/apps/music/">Music Tools</a><a href="/sites">Sites</a><a href="/books">Books</a><a href="/aloha/">Aloha</a><a href="/peekabyss">Peekabyss</a><a href="/openaudrey/">OpenAudrey</a><a href="https://corpus.oaudrey.com">Corpus</a><a href="https://mind-mapper.oaudrey.com">MindMappr</a><a href="/minoan-midnight">Minoan Midnight</a><a href="/audit/">Security</a><a href="https://wiki.oaudrey.com">Wiki</a><a href="/bots">Bots</a></nav></div></header>
 
 <section class="wrap">
   <p class="eyebrow">oAudrey A Engine</p>
@@ -45,6 +58,24 @@
     <a class="btn primary" href="#kiln">Open the kiln</a>
     <a class="btn ghost" href="/aloha/#products">Aloha products</a>
     <a class="btn ghost" href="/audit/">Exposure audit</a>
+  </div>
+</section>
+
+<section class="wrap" id="mascots">
+  <style>
+    .mascots{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+    .mascot{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:center}
+    .mascot img{max-width:100%;height:auto;max-height:300px;border-radius:12px}
+    .mascot figcaption{margin-top:10px;font-weight:600}
+    .mascot figcaption span{display:block;font-weight:400;font-size:14px}
+  </style>
+  <p class="eyebrow">The mascots</p>
+  <h2>Meet Auky and Lil Audrey.</h2>
+  <p>Auky is the hula-girl guide for the Aloha side of the site. Lil Audrey is the sapphire-lit little scientist who keeps the lab.</p>
+  <div class="mascots">
+    <figure class="mascot"><img src="/assets/mascots/auky-hero.png" width="512" height="512" loading="lazy" alt="Auky, a smiling yellow round character with a pink hibiscus, a flower lei and a green grass skirt, waving on a beach"><figcaption>Auky<span>Aloha guide</span></figcaption></figure>
+    <figure class="mascot"><img src="/assets/mascots/lil-audrey-wave.jpg" width="357" height="640" loading="lazy" alt="Lil Audrey, a small doll-like scientist with big glasses, a glowing orange tiara and a black dress, waving"><figcaption>Lil Audrey<span>The lab</span></figcaption></figure>
+    <figure class="mascot"><img src="/assets/mascots/auky-hula.png" width="512" height="512" loading="lazy" alt="Auky dancing the hula"><figcaption>Auky, dancing<span>Hula</span></figcaption></figure>
   </div>
 </section>
 
