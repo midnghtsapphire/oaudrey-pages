@@ -1,3 +1,5 @@
+- 2026-12-10 — Proofy: Fixed `/audit/` so the two checklist PDF links and the help-chat script load from the site root (`/exposure-audit-checklist.pdf`, `/assistant.js`). They were relative paths, which resolved under `/audit/` and returned 404, so the checklist downloads and the help chat did not load on the audit page. Call buttons unchanged. — Proofy · Assistant PROOF
+
 - 2026-12-02 — WebForge: `/papers` now includes the SSRN preprints tied to Audrey's confirmed ORCID records. The page still shows only ORCID 0009-0004-9108-3995. Records with no ORCID tie stay off the page.
 
 - 2026-12-02 — WebForge: Added `/papers`, a static list of public papers by Audrey Walter-Evans (ORCID 0009-0004-9108-3995 only). Titles, years, Zenodo, and DOIs. Concept DOI shown, latest version linked. No browser calls to ORCID or Zenodo. Papers link added on the site menu the same way Books is linked. `/papers` is served like `/books` and `/bots`: the Worker reads `site/papers/index.html` from main.
