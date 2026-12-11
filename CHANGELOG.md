@@ -1,3 +1,5 @@
+- 2026-12-11 — Proofy: Added `tests/check-audit-assets.py`, a regression check that `/audit/` loads the checklist PDF and `assistant.js` from root-relative paths that exist under `site/`. It fails on the old relative paths. — Proofy · Assistant PROOF
+
 - 2026-12-10 — Proofy: Fixed `/audit/` so the two checklist PDF links and the help-chat script load from the site root (`/exposure-audit-checklist.pdf`, `/assistant.js`). They were relative paths, which resolved under `/audit/` and returned 404, so the checklist downloads and the help chat did not load on the audit page. Call buttons unchanged. — Proofy · Assistant PROOF
 
 - 2026-12-02 — WebForge: `/papers` now includes the SSRN preprints tied to Audrey's confirmed ORCID records. The page still shows only ORCID 0009-0004-9108-3995. Records with no ORCID tie stay off the page.
