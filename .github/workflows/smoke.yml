@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   ok:
-    runs-on: ubuntu-latest
+    # auto-heal(actions_billing_lock): original -> runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.REVVEL_RUNS_ON || '"ubuntu-latest"') }}
     steps:
       - run: echo "actions-ok"
