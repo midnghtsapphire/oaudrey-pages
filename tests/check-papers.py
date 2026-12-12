@@ -36,14 +36,14 @@ sitemap = (root / "site/sitemap.xml").read_text()
 
 need(data["orcid"] == "0009-0004-9108-3995", "JSON ORCID is 0009-0004-9108-3995")
 need(data["orcidUrl"] == "https://orcid.org/0009-0004-9108-3995", "JSON ORCID URL is the public record")
-need(len(data["papers"]) == 25, "twenty-five confirmed papers")
+need(len(data["papers"]) == 31, "thirty-one confirmed papers")
 need(html == build_papers_page.render(data), "index.html matches papers.json")
-need(data["retrieved"] == "2026-12-02", "retrieved date is recorded")
-need("2 December 2026" in html, "page shows the retrieved date")
+need(data["retrieved"] == "2026-12-12", "retrieved date is recorded")
+need("12 December 2026" in html, "page shows the retrieved date")
 shifted = json.loads(json.dumps(data))
 shifted["retrieved"] = "2026-01-03"
 shifted_html = build_papers_page.render(shifted)
-need("3 January 2026" in shifted_html and "2 December 2026" not in shifted_html,
+need("3 January 2026" in shifted_html and "12 December 2026" not in shifted_html,
      "the snapshot sentence follows papers.json retrieved")
 
 need('rel="canonical" href="https://oaudrey.com/papers"' in html or
@@ -53,6 +53,12 @@ need('href="https://orcid.org/0009-0004-9108-3995"' in html, "ORCID link is pres
 need(html.count("0009-0004-9108-3995") >= 2, "ORCID iD is shown")
 need("0009-0005-0663-7832" not in html and "0009-0005-0663-7832" not in data_path.read_text(),
      "the other ORCID iD is not on the page")
+
+for added in [
+    "10.5281/zenodo.24871717", "10.5281/zenodo.24798579", "10.5281/zenodo.24798574",
+    "10.5281/zenodo.24870860", "10.5281/zenodo.24870856", "10.5281/zenodo.24870847",
+]:
+    need("https://doi.org/" + added in html, "5 Dec 2026 working paper listed " + added)
 
 for banned in [
     "10.5281/zenodo.24635364",
