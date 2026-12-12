@@ -2,8 +2,86 @@
   "name": "Audrey Walter-Evans",
   "orcid": "0009-0004-9108-3995",
   "orcidUrl": "https://orcid.org/0009-0004-9108-3995",
-  "retrieved": "2026-12-02",
+  "retrieved": "2026-12-12",
   "papers": [
+    {
+      "title": "The Copy Is Not the Page",
+      "year": 2026,
+      "date": "2026-12-05",
+      "venue": "Zenodo",
+      "kind": "Working paper",
+      "topic": "linear-a",
+      "topicLabel": "Linear A",
+      "conceptDoi": "10.5281/zenodo.24871717",
+      "versionDoi": "10.5281/zenodo.24871719",
+      "versionUrl": "https://zenodo.org/records/24871719",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24871719. Copied 2026-12-12."
+    },
+    {
+      "title": "Before the Test: Preparing Linear A Text for Structural Language Tests",
+      "year": 2026,
+      "date": "2026-12-05",
+      "venue": "Zenodo",
+      "kind": "Working paper",
+      "topic": "linear-a",
+      "topicLabel": "Linear A",
+      "conceptDoi": "10.5281/zenodo.24798579",
+      "versionDoi": "10.5281/zenodo.24871432",
+      "versionUrl": "https://zenodo.org/records/24871432",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24871432. Copied 2026-12-12."
+    },
+    {
+      "title": "Linear Zombies in the Mist: Using Linear B as the Known-Answer Check for Linear A Language Tests",
+      "year": 2026,
+      "date": "2026-12-05",
+      "venue": "Zenodo",
+      "kind": "Working paper",
+      "topic": "linear-a",
+      "topicLabel": "Linear A",
+      "conceptDoi": "10.5281/zenodo.24798574",
+      "versionDoi": "10.5281/zenodo.24871427",
+      "versionUrl": "https://zenodo.org/records/24871427",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24871427. Copied 2026-12-12."
+    },
+    {
+      "title": "What Language Is Linear A? Start With What It Is Not",
+      "year": 2026,
+      "date": "2026-12-05",
+      "venue": "Zenodo",
+      "kind": "Working paper",
+      "topic": "linear-a",
+      "topicLabel": "Linear A",
+      "conceptDoi": "10.5281/zenodo.24870860",
+      "versionDoi": "10.5281/zenodo.24870861",
+      "versionUrl": "https://zenodo.org/records/24870861",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24870861. Copied 2026-12-12."
+    },
+    {
+      "title": "Many Ways to Split a Unit: Fraction Systems in Linear A, Egypt, Babylonia, and Their Neighbours",
+      "year": 2026,
+      "date": "2026-12-05",
+      "venue": "Zenodo",
+      "kind": "Working paper",
+      "topic": "linear-a",
+      "topicLabel": "Linear A",
+      "conceptDoi": "10.5281/zenodo.24870856",
+      "versionDoi": "10.5281/zenodo.24870857",
+      "versionUrl": "https://zenodo.org/records/24870857",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24870857. Copied 2026-12-12."
+    },
+    {
+      "title": "Adding Up the Ledger: Exact Fractions in the Linear A Accounts",
+      "year": 2026,
+      "date": "2026-12-05",
+      "venue": "Zenodo",
+      "kind": "Working paper",
+      "topic": "linear-a",
+      "topicLabel": "Linear A",
+      "conceptDoi": "10.5281/zenodo.24870847",
+      "versionDoi": "10.5281/zenodo.24870848",
+      "versionUrl": "https://zenodo.org/records/24870848",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24870848. Copied 2026-12-12."
+    },
     {
       "title": "Order Without Sound: A Gated Structural Panel on the Indus Corpus, with Linear B as Yardstick",
       "year": 2026,
@@ -13,9 +91,9 @@
       "topic": "scripts",
       "topicLabel": "Other scripts",
       "conceptDoi": "10.5281/zenodo.24734205",
-      "versionDoi": "10.5281/zenodo.24734206",
-      "versionUrl": "https://zenodo.org/records/24734206",
-      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24734206. DataCite lists the same concept DOI. Copied 2026-12-02."
+      "versionDoi": "10.5281/zenodo.24871419",
+      "versionUrl": "https://zenodo.org/records/24871419",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24871419. DataCite lists the same concept DOI. Copied 2026-12-02."
     },
     {
       "title": "Same Numbers, Fewer Words: Reproducing Two Registered Linear A Tests and Rerunning Them on a Canonical Draft Corpus",
@@ -26,9 +104,9 @@
       "topic": "linear-a",
       "topicLabel": "Linear A",
       "conceptDoi": "10.5281/zenodo.24734203",
-      "versionDoi": "10.5281/zenodo.24734204",
-      "versionUrl": "https://zenodo.org/records/24734204",
-      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24734204. DataCite lists the same concept DOI. Copied 2026-12-02."
+      "versionDoi": "10.5281/zenodo.24871413",
+      "versionUrl": "https://zenodo.org/records/24871413",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24871413. DataCite lists the same concept DOI. Copied 2026-12-02."
     },
     {
       "title": "Do Kings Have a Shape? A Preregistered Behavioural Anchor Scan Fails Its Own Gate",
@@ -39,9 +117,9 @@
       "topic": "linear-a",
       "topicLabel": "Linear A",
       "conceptDoi": "10.5281/zenodo.24734201",
-      "versionDoi": "10.5281/zenodo.24734202",
-      "versionUrl": "https://zenodo.org/records/24734202",
-      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24734202. DataCite lists the same concept DOI. Copied 2026-12-02."
+      "versionDoi": "10.5281/zenodo.24871398",
+      "versionUrl": "https://zenodo.org/records/24871398",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24871398. DataCite lists the same concept DOI. Copied 2026-12-02."
     },
     {
       "title": "The GORILA Problem: Finding the Zombie in the Linear A Pipeline",
@@ -52,9 +130,9 @@
       "topic": "linear-a",
       "topicLabel": "Linear A",
       "conceptDoi": "10.5281/zenodo.24635350",
-      "versionDoi": "10.5281/zenodo.24635351",
-      "versionUrl": "https://zenodo.org/records/24635351",
-      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, record 24635351. DataCite lists the same concept DOI. Copied 2026-12-02."
+      "versionDoi": "10.5281/zenodo.24871437",
+      "versionUrl": "https://zenodo.org/records/24871437",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24871437. DataCite lists the same concept DOI. Copied 2026-12-02."
     },
     {
       "title": "The Whole Linear A and Linear B Corpus: A Status Inventory",
@@ -65,9 +143,9 @@
       "topic": "linear-a",
       "topicLabel": "Linear A",
       "conceptDoi": "10.5281/zenodo.24634084",
-      "versionDoi": "10.5281/zenodo.24634209",
-      "versionUrl": "https://zenodo.org/records/24634209",
-      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24634209. DataCite lists the same concept DOI. Copied 2026-12-02."
+      "versionDoi": "10.5281/zenodo.24871440",
+      "versionUrl": "https://zenodo.org/records/24871440",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24871440. DataCite lists the same concept DOI. Copied 2026-12-02."
     },
     {
       "title": "Twelve Quadrupeds on Ivory: A Pre- Registered Falsification Protocol for the Knossos \"Scepter\" Inscription (KN Zg 57/58), the Longest Known Linear A Text",
@@ -78,9 +156,9 @@
       "topic": "linear-a",
       "topicLabel": "Linear A",
       "conceptDoi": "10.5281/zenodo.24519269",
-      "versionDoi": "10.5281/zenodo.24634207",
-      "versionUrl": "https://zenodo.org/records/24634207",
-      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24634207. DataCite lists the same concept DOI. Copied 2026-12-02."
+      "versionDoi": "10.5281/zenodo.24871445",
+      "versionUrl": "https://zenodo.org/records/24871445",
+      "source": "Zenodo REST API, creator ORCID 0009-0004-9108-3995, latest record 24871445. DataCite lists the same concept DOI. Copied 2026-12-02."
     },
     {
       "title": "The Codex Holds Structure, Not Language: Computational Tests of the Rohonc Codex",
