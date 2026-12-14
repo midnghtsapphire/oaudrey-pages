@@ -36,7 +36,7 @@ sitemap = (root / "site/sitemap.xml").read_text()
 
 need(data["orcid"] == "0009-0004-9108-3995", "JSON ORCID is 0009-0004-9108-3995")
 need(data["orcidUrl"] == "https://orcid.org/0009-0004-9108-3995", "JSON ORCID URL is the public record")
-need(len(data["papers"]) == 31, "thirty-one confirmed papers")
+need(len(data["papers"]) == 32, "thirty-two confirmed papers")
 need(html == build_papers_page.render(data), "index.html matches papers.json")
 need(data["retrieved"] == "2026-12-12", "retrieved date is recorded")
 need("12 December 2026" in html, "page shows the retrieved date")
