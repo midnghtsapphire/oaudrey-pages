@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write Your Name in Linear B (free) | Audrey-Walter-Evans</title>
+<meta name="description" content="Free tool by Audrey Walter-Evans. Type a name and see it written in the Linear B syllabary, the script of Mycenaean Greek, with the rules shown. Nothing leaves your browser.">
+<meta name="author" content="Audrey Walter-Evans">
+<link rel="canonical" href="https://oaudrey.com/tools/linear-b-name-writer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audrey-Walter-Evans Linear B Name Writer">
+<meta property="og:description" content="Free. Type your name, see it in Linear B, and learn the spelling rules. Runs in your browser.">
+<meta property="og:url" content="https://oaudrey.com/tools/linear-b-name-writer/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_author" content="Walter-Evans, Audrey">
+<meta name="citation_title" content="Audrey-Walter-Evans Linear B Name Writer">
+<meta name="citation_publication_date" content="2026/12/14">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://oaudrey.com/#audrey-walter-evans",
+      "name": "Audrey Walter-Evans",
+      "alternateName": ["Audrey-Walter-Evans", "Walter-Evans, Audrey"],
+      "url": "https://oaudrey.com/",
+      "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0004-9108-3995" },
+      "sameAs": ["https://orcid.org/0009-0004-9108-3995"],
+      "affiliation": { "@type": "Organization", "name": "Freedom Angel Corp" },
+      "knowsAbout": ["Linear A", "Linear B", "Aegean Bronze Age epigraphy", "research provenance"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://oaudrey.com/tools/linear-b-name-writer/#app",
+      "name": "Audrey-Walter-Evans Linear B Name Writer",
+      "url": "https://oaudrey.com/tools/linear-b-name-writer/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "softwareVersion": "0.1.0",
+      "datePublished": "2026-12-14",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": { "@id": "https://oaudrey.com/#audrey-walter-evans" },
+      "creator": { "@id": "https://oaudrey.com/#audrey-walter-evans" },
+      "description": "Writes a name in the Linear B syllabary using the standard Mycenaean spelling conventions, and explains each rule it applied."
+    }
+  ]
+}
+</script>
+<style>
+  :root { --green:#1f6f43; --navy:#14264a; --gold:#b8892b; --bg:#fbfaf6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1b1b1b; background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:1.2rem 1rem; }
+  header h1 { margin:0; font-size:1.5rem; } header p { margin:.3rem 0 0; opacity:.9; }
+  main { max-width:46rem; margin:0 auto; padding:1rem; }
+  label { font-weight:600; display:block; margin:.5rem 0 .25rem; }
+  input[type=text] { width:100%; font-size:1.2rem; padding:.6rem; border:2px solid var(--navy); border-radius:6px; }
+  button { font-size:1rem; padding:.55rem 1rem; background:var(--green); color:#fff; border:0; border-radius:6px; cursor:pointer; margin:.5rem .5rem 0 0; }
+  button.alt { background:var(--navy); }
+  .out { background:#fff; border:2px solid var(--gold); border-radius:8px; padding:1rem; margin-top:1rem; text-align:center; }
+  .glyphs { font-size:3.2rem; line-height:1.3; word-break:break-all; font-family:"Noto Sans Linear B","Segoe UI Historic","Segoe UI Symbol",serif; }
+  .translit { font-size:1.4rem; color:var(--green); font-weight:600; }
+  table { border-collapse:collapse; width:100%; margin-top:.8rem; } td, th { border:1px solid #ccc; padding:.35rem .5rem; text-align:center; }
+  .cite { background:#fff; border-left:5px solid var(--gold); padding:.5rem 1rem; margin-top:1.5rem; }
+  pre { white-space:pre-wrap; font-size:.9rem; }
+  small, .fine { font-size:.9rem; color:#444; }
+  .tiny { font-family:"Noto Sans Linear B","Segoe UI Historic","Segoe UI Symbol",serif; font-size:1.6rem; }
+</style>
+</head>
+<body>
+<header><h1>Write Your Name in Linear B</h1><p>Free tool by Audrey Walter-Evans (<a style="color:#fff" href="https://orcid.org/0009-0004-9108-3995">ORCID 0009-0004-9108-3995</a>)</p></header>
+<main>
+  <p>Linear B is the script used to write Greek about 3,400 years ago, on clay tablets at Knossos, Pylos and other palaces. It writes <strong>syllables</strong>, not letters. This tool turns a name into those syllables using the spelling rules of the scribes. It is a fun, honest starting point, not a scholarly transcription: names that did not exist then have no "right" answer.</p>
+  <label for="name">Your name</label>
+  <input id="name" type="text" value="Knossos" autocomplete="off" spellcheck="false">
+  <button id="go" type="button">Write it</button>
+  <button id="copyg" class="alt" type="button">Copy the signs</button>
+  <div class="out" aria-live="polite">
+    <div class="glyphs" id="glyphs"></div>
+    <div class="translit" id="translit"></div>
+    <div id="fontnote" class="fine" hidden>If you see empty boxes, your device has no Linear B font. Install the free "Noto Sans Linear B" font, or read the table below.</div>
+    <table id="tbl"><thead><tr><th>Sign</th><th>Sounds</th><th>Sign number</th></tr></thead><tbody></tbody></table>
+  </div>
+  <h2>What the tool did</h2>
+  <ul id="notes"></ul>
+  <h2>The rules in short</h2>
+  <ul>
+    <li>Every sign is a vowel (a, e, i, o, u) or a consonant plus a vowel (ka, me, to).</li>
+    <li>The script has no l (it uses r), no b, g, c, f, v, h or x. The tool swaps in the nearest sound and tells you.</li>
+    <li>A consonant at the end of a word is not written (Knossos became <em>ko-no-so</em>).</li>
+    <li>A double consonant is written once.</li>
+    <li>Before another consonant, n, m, r and s are left out. Other consonants in a cluster borrow the vowel of the next syllable (Knossos starts <em>ko-no</em>).</li>
+    <li>Words like Maria get a glide sign: <em>ma-ri-ja</em>.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul class="fine">
+    <li>Michael Ventris and John Chadwick, <em>Documents in Mycenaean Greek</em>, 2nd ed., Cambridge University Press, 1973 (spelling conventions).</li>
+    <li>The Unicode Standard, Linear B Syllabary chart (U+10000 to U+1003F). Sign shapes and Bennett sign numbers (B008 and so on) come from the official Unicode character names.</li>
+  </ul>
+  <p class="fine">Only published, public sources are used here. The tool does no deciphering of any undeciphered script.</p>
+  <div class="cite">
+    <h2>Cite this tool</h2>
+    <p><strong>Cite as Audrey Walter-Evans.</strong></p>
+    <pre id="cite">Walter-Evans, A. (2026). Audrey-Walter-Evans Linear B Name Writer (Version 0.1.0) [Web application]. https://oaudrey.com/tools/linear-b-name-writer/ ORCID: https://orcid.org/0009-0004-9108-3995</pre>
+    <button id="copycite" class="alt" type="button">Copy the citation</button>
+  </div>
+  <p class="fine">Free to use. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. If you use it in work you share, please cite it as above. Nothing you type leaves your browser.</p>
+</main>
+<script src="linear-b-name.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var last = null;
+  function render() {
+    var r = AWELinearB.writeName($("name").value || "");
+    last = r;
+    $("glyphs").textContent = r.text || "";
+    $("translit").textContent = r.translit || "";
+    var tb = $("tbl").querySelector("tbody"); tb.innerHTML = "";
+    r.glyphs.forEach(function (g) {
+      var tr = document.createElement("tr");
+      [g.glyph, g.syl, g.bnum || "none"].forEach(function (v, i) { var td = document.createElement("td"); td.textContent = v; if (i === 0) td.className = "tiny"; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    var ul = $("notes"); ul.innerHTML = "";
+    (r.notes.length ? r.notes : ["Nothing needed changing: the name already fits the script."]).forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+    $("fontnote").hidden = !r.text;
+  }
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = t; }, 1200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done); else { var a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); done(); }
+  }
+  $("go").addEventListener("click", render);
+  $("name").addEventListener("input", render);
+  $("copyg").addEventListener("click", function () { copy((last && last.text) || "", this); });
+  $("copycite").addEventListener("click", function () { copy($("cite").textContent, this); });
+  render();
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c0041fc48d31431eb93ab26144beb96a"}'></script>
+</body>
+</html>
