@@ -4,7 +4,7 @@ By **Audrey Walter-Evans**, ORCID 0009-0004-9108-3995. Free, CC BY 4.0.
 
 Type a name, get it in the Linear B syllabary with the Mycenaean spelling rules shown. Static page, no build step, no tracking except Cloudflare Web Analytics.
 
-Files: `index.html`, `linear-b-name.js` (logic), `test.js` (run `node test.js`), `CITATION.cff`.
+Files: `index.html`, `linear-b-name.js` (logic), `CITATION.cff`.
 
 Sources (public only): Ventris and Chadwick, *Documents in Mycenaean Greek*, 2nd ed. (1973), spelling conventions; the Unicode Standard Linear B Syllabary chart (U+10000-1003F), sign shapes and Bennett numbers from Unicode character names. No private research data is used. No undeciphered script is touched.
 
