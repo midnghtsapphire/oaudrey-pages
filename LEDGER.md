@@ -2,6 +2,16 @@
 
 Append-only. Newest first.
 
+## 2026-12-16 — Meet Audrey Evans tab at /meetaudreyevans/
+
+- Request: Audrey asked on 16 Dec 2026 for Meet Audrey Evans to be a sub tab off the main oaudrey.com, and for meetaudreyevans.com to show only that page.
+- Added site/meetaudreyevans/index.html. Bio text follows the current book-back bio: AI enterprise architect for autonomous systems, full-stack senior developer, GIS mapping scientist; also a data scientist who loves to cook. Business contact audrey@freedomangelcorps.com. No address or phone.
+- Added the "Meet Audrey Evans" menu tab after Papers on site/index.html, site/apps/index.html, site/apps/music/index.html, site/apps/music/song-cleaner/index.html, site/sites/index.html, site/books/index.html, site/audit/index.html and site/bots/index.html. Only the menu link was inserted; nothing else on those pages changed.
+- site/papers/index.html left unchanged: tests/check-papers.py requires it to match the output of scripts/build-papers-page.py.
+- Standalone use: the new page references /theme.css, /theme-dark.css, /theme.js and /favicon.ico by full https://oaudrey.com URL, and its menu and footer links are full oaudrey.com URLs, so it renders when served at another domain's root.
+- meetaudreyevans.com returned 404 from the Verisign RDAP service on 16 Dec 2026 (not registered). Nothing bought, no DNS or Worker changes.
+- Add-only; nothing deleted.
+
 ## 2026-12-11 — auto-heal — auto-heal: actions_billing_lock (1 file(s))
 
 - `.github/workflows/smoke.yml`
