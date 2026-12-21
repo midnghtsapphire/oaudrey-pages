@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<title>Slack wrapper | Global Fusion Digest</title>
+<meta name="description" content="A privacy-first launchpad for Audrey Walter-Evans's Slack workspace. Sign-in happens on Slack; this page stores no tokens.">
+<link rel="canonical" href="https://oaudrey.com/apps/slack">
+<style>
+  :root{--bg:#0b1220;--panel:#131c2e;--text:#f4f7fb;--muted:#93a1b8;--amber:#e8b04b;--red:#e2483d;--line:#22304a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--amber)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand span{color:var(--amber)}
+  .brand a{color:inherit;text-decoration:none}
+  .nav a{color:var(--text);text-decoration:none;margin-right:18px;font-weight:600;font-size:14px}
+  .nav a:last-child{margin-right:0}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--amber)}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 18px}
+  h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 16px}
+  h3{margin:0 0 8px}
+  p{margin:0 0 14px;color:var(--muted)}
+  .eyebrow{color:var(--amber);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+  .lead{font-size:19px;color:#cdd7e6;max-width:720px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .card p{margin:0}
+  .card a.btn{margin-top:auto;padding-top:14px;font-weight:700;text-decoration:none}
+  .note{font-size:13px;color:#5e6c84}
+  .subnav{margin-top:20px}
+  .subnav a{color:var(--text);text-decoration:none;margin-right:18px;font-weight:600;font-size:14px}
+  .subnav a:hover,.subnav a[aria-current="page"]{color:var(--amber)}
+  .badge{color:var(--amber);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
+
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand a{color:inherit;text-decoration:none}
+  .nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:100%}
+  .nav a{color:var(--text);text-decoration:none;margin:0;font-weight:600;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--amber);border-bottom-color:var(--amber)}
+  .card .badge{margin:0}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+  .card .actions a.btn{margin-top:0;padding-top:0}
+
+  .slack-wrap{--forest-ink:#1a140f;--forest-bone:#f4efe4;--forest-saffron:#c9841a;--forest-sea:#1f6f78;--forest-glass:rgba(244,239,228,.62);--forest-glass-line:rgba(26,20,15,.18)}
+  html[data-theme="dark"] .slack-wrap{--forest-ink:#0b1220;--forest-bone:#f4efe4;--forest-saffron:#e8b04b;--forest-sea:#3d9aa3;--forest-glass:rgba(19,28,46,.66);--forest-glass-line:rgba(244,239,228,.22)}
+  .launch-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .launch-row a.btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--text)}
+  .launch-row a.btn.primary{background:var(--accent, var(--amber));color:#fff;border-color:var(--accent, var(--amber))}
+  html[data-theme="dark"] .launch-row a.btn.primary{color:#111}
+  .launch-row a.btn:hover,.launch-row a.btn:focus-visible{outline:2px solid var(--accent, var(--amber));outline-offset:2px}
+  .glass-card{background:var(--forest-glass);border:1px solid var(--forest-glass-line);border-radius:16px;padding:20px;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 10px 24px rgba(26,20,15,.1), inset 0 1px 0 rgba(255,255,255,.4)}
+  html[data-theme="dark"] .glass-card{box-shadow:0 10px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(244,239,228,.1)}
+  .glass-card h3{color:var(--text)}
+  .privacy-box{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--forest-glass-line);background:var(--forest-glass);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .privacy-box p{margin:0}
+  ul.tips{margin:8px 0 0;padding-left:18px}
+  ul.tips li{margin:0 0 8px}
+  @media (prefers-reduced-motion:reduce){
+    .slack-wrap,.slack-wrap *{animation:none !important;transition:none !important}
+  }
+</style>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/theme-dark.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><a href="/">GLOBAL <span>FUSION</span> DIGEST</a></div><nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/apps" aria-current="page">Apps</a><a href="/apps/music/">Music Tools</a><a href="/sites">Sites</a><a href="/books">Books</a><a href="/papers">Papers</a><a href="/meetaudreyevans/">Meet Audrey Evans</a><a href="/aloha/">Aloha</a><a href="/peekabyss">Peekabyss</a><a href="/openaudrey/">OpenAudrey</a><a href="https://corpus.oaudrey.com">Corpus</a><a href="https://mind-mapper.oaudrey.com">MindMappr</a><a href="/minoan-midnight">Minoan Midnight</a><a href="/audit/">Security</a><a href="https://wiki.oaudrey.com">Wiki</a><a href="/bots">Bots</a></nav></div></header>
+
+<section class="wrap slack-wrap">
+  <p class="eyebrow">Apps · Forest</p>
+  <h1>Slack workspace wrapper</h1>
+  <p class="lead">A clean launchpad for the Slack tree in the Apps Forest. This page does not embed Slack, and it does not keep workspace secrets on oaudrey.com.</p>
+  <nav class="subnav" aria-label="Apps sections">
+    <a href="/apps">Directory</a>
+    <a href="/apps/music/">Music Tools</a>
+    <a href="/apps#apps-forest">Forest</a>
+    <a href="/apps/slack/" aria-current="page">Slack</a>
+  </nav>
+  <div class="launch-row">
+    <a class="btn primary" href="https://app.slack.com/client" rel="noopener noreferrer">Open Slack in the browser</a>
+    <a class="btn" href="slack://open">Open the Slack desktop app</a>
+    <a class="btn" href="/apps">Back to Apps</a>
+    <a class="btn" href="/bots">Open the crew board</a>
+  </div>
+  <div class="privacy-box">
+    <p>Signing in happens directly on Slack. This site stores no Slack tokens, cookies, invite links, channel IDs, or workspace IDs. After you sign in on Slack, return here or to the forest whenever you like.</p>
+  </div>
+</section>
+
+<section class="wrap slack-wrap">
+  <h2>How Slack sits in the forest</h2>
+  <p>The Slack tree is the workspace hub. The other canopy trees stay one click away, and the wildlife still points at the live crew board.</p>
+  <div class="grid">
+    <article class="card glass-card">
+      <p class="badge">Canopy</p>
+      <h3>Connected apps</h3>
+      <p>Notion holds docs and wikis. Asana holds tasks and timelines. GitHub holds repositories and pull requests. Slack is the conversation hub that ties the day together.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.notion.so/" rel="noopener noreferrer">Open Notion</a>
+        <a class="btn" href="https://app.asana.com/" rel="noopener noreferrer">Open Asana</a>
+        <a class="btn" href="https://github.com/midnghtsapphire" rel="noopener noreferrer">Open GitHub</a>
+        <a class="btn" href="/apps#apps-forest">See the forest</a>
+      </div>
+    </article>
+    <article class="card glass-card">
+      <p class="badge">Wildlife</p>
+      <h3>Auky and the crew</h3>
+      <p>Hula Bird Auky is the Aloha guide and Slack companion, with a hibiscus touch. Sapphire Fox, Wise Owl, and Playful Puppy live on the same forest floor and lead to the live crew board.</p>
+      <div class="actions">
+        <a class="btn" href="/bots">Meet the crew on /bots</a>
+        <a class="btn" href="/aloha/">Visit Aloha</a>
+      </div>
+    </article>
+    <article class="card glass-card">
+      <p class="badge">Shortcuts</p>
+      <h3>Workspace tips</h3>
+      <ul class="tips">
+        <li>Use the browser button when you are on a shared computer.</li>
+        <li>Use the desktop button when the Slack app is already installed.</li>
+        <li>Jump with Slack’s own shortcuts after you sign in: Ctrl or Command + K to switch channels.</li>
+        <li>Keep private channel names and invite links off this public page.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">No watermarks. Search engines may list these pages. This wrapper adds no tracking scripts.</p>
+</section>
+
+<footer><div class="wrap">Audrey Walter-Evans · Global Fusion Digest · <a href="mailto:hello@oaudrey.com">hello@oaudrey.com</a> · <a href="/">Home</a> · <a href="/apps">Apps</a> · <a href="/apps/music/">Music Tools</a> · <a href="/sites">Sites</a> · <a href="/books">Books</a> · <a href="/papers">Papers</a> · <a href="/aloha/">Aloha</a> · <a href="/peekabyss">Peekabyss</a> · <a href="/openaudrey/">OpenAudrey</a> · <a href="https://corpus.oaudrey.com">Corpus</a><a href="https://mind-mapper.oaudrey.com">MindMappr</a><a href="/minoan-midnight">Minoan Midnight</a><a href="/audit/">Security</a><a href="https://wiki.oaudrey.com">Wiki</a> · <a href="/bots">Bots</a></div></footer>
+</body>
+</html>
