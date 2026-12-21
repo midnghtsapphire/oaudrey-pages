@@ -48,25 +48,154 @@
   .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
   .card .actions a.btn{margin-top:0;padding-top:0}
 
-  .slack-wrap{--forest-ink:#1a140f;--forest-bone:#f4efe4;--forest-saffron:#c9841a;--forest-sea:#1f6f78;--forest-glass:rgba(244,239,228,.62);--forest-glass-line:rgba(26,20,15,.18)}
-  html[data-theme="dark"] .slack-wrap{--forest-ink:#0b1220;--forest-bone:#f4efe4;--forest-saffron:#e8b04b;--forest-sea:#3d9aa3;--forest-glass:rgba(19,28,46,.66);--forest-glass-line:rgba(244,239,228,.22)}
-  .launch-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .launch-row a.btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--text)}
-  .launch-row a.btn.primary{background:var(--accent, var(--amber));color:#fff;border-color:var(--accent, var(--amber))}
-  html[data-theme="dark"] .launch-row a.btn.primary{color:#111}
-  .launch-row a.btn:hover,.launch-row a.btn:focus-visible{outline:2px solid var(--accent, var(--amber));outline-offset:2px}
-  .glass-card{background:var(--forest-glass);border:1px solid var(--forest-glass-line);border-radius:16px;padding:20px;
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    box-shadow:0 10px 24px rgba(26,20,15,.1), inset 0 1px 0 rgba(255,255,255,.4)}
-  html[data-theme="dark"] .glass-card{box-shadow:0 10px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(244,239,228,.1)}
-  .glass-card h3{color:var(--text)}
-  .privacy-box{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--forest-glass-line);background:var(--forest-glass);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .privacy-box p{margin:0}
-  ul.tips{margin:8px 0 0;padding-left:18px}
-  ul.tips li{margin:0 0 8px}
+  /* Slack wrapper glass, scoped so /theme.css cannot flatten .card or recolor p/a. */
+  html:not(.board) .slack-wrap{
+    --forest-ink:#10241c;--forest-bone:#f7f1e4;--forest-saffron:#d4921a;--forest-sea:#0f6d68;
+    --forest-glass:linear-gradient(165deg,rgba(255,252,244,.8),rgba(186,232,214,.5) 50%,rgba(18,86,74,.28));
+    --forest-glass-solid:rgba(236,248,242,.78);
+    --forest-glass-line:rgba(255,255,255,.42);
+    --forest-card-ink:#10241c;--forest-card-muted:#1d3d34;
+  }
+  html[data-theme="dark"]:not(.board) .slack-wrap{
+    --forest-ink:#071410;--forest-bone:#f7f1e4;--forest-saffron:#f0c15a;--forest-sea:#5ee0d0;
+    --forest-glass:linear-gradient(165deg,rgba(18,52,48,.8),rgba(8,28,32,.64) 52%,rgba(12,36,28,.72));
+    --forest-glass-solid:rgba(10,28,30,.76);
+    --forest-glass-line:rgba(244,239,228,.28);
+    --forest-card-ink:#f7f1e4;--forest-card-muted:#d5e6df;
+  }
+  html:not(.board) .slack-wrap .lead{color:#1a332c}
+  html[data-theme="dark"]:not(.board) .slack-wrap .lead{color:#d5e6df}
+  html:not(.board) .slack-wrap .slack-hero{
+    position:relative;margin-top:22px;border-radius:24px;overflow:hidden;min-height:280px;
+    container:forest / inline-size;
+    border:1px solid rgba(255,214,120,.38);
+    background:
+      radial-gradient(ellipse 70% 50% at 80% 10%, rgba(255,196,74,.7), transparent 58%),
+      linear-gradient(180deg,#0b3f46 0%,#0f5c52 40%,#1a5a32 100%);
+    box-shadow:0 22px 48px rgba(8,28,22,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-hero{
+    border-color:rgba(240,193,90,.34);
+    background:
+      radial-gradient(ellipse 70% 50% at 80% 10%, rgba(232,176,75,.4), transparent 58%),
+      linear-gradient(180deg,#04161c 0%,#072824 42%,#0c2c1c 100%);
+    box-shadow:0 22px 48px rgba(0,0,0,.45), inset 0 1px 0 rgba(244,239,228,.12);
+  }
+  html:not(.board) .slack-wrap .slack-hero-art{
+    position:absolute;inset:0;width:100%;height:100%;display:block
+  }
+  html:not(.board) .slack-wrap .slack-hero-copy{
+    position:relative;z-index:2;padding:28px 24px 24px;max-width:640px
+  }
+  html:not(.board) .slack-wrap .slack-hero-panel{
+    padding:20px 20px 18px;border-radius:18px;
+    background:var(--forest-glass-solid);background-image:var(--forest-glass);
+    border:1px solid var(--forest-glass-line);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 16px 36px rgba(6,24,20,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  html:not(.board) .slack-wrap .slack-hero-panel h1,
+  html:not(.board) .slack-wrap .slack-hero-panel .eyebrow{color:var(--forest-card-ink)}
+  html:not(.board) .slack-wrap .slack-hero-panel .lead,
+  html:not(.board) .slack-wrap .slack-hero-panel p{color:var(--forest-card-muted)}
+  html:not(.board) .slack-wrap .launch-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  html:not(.board) .slack-wrap .launch-row a.btn{
+    display:inline-block;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:800;
+    border:1px solid var(--forest-glass-line);background:rgba(255,255,255,.28);color:var(--forest-card-ink)
+  }
+  html:not(.board) .slack-wrap .launch-row a.btn.primary{
+    background:linear-gradient(180deg,#ffe08a,#e0a12a);color:#1a140f;border-color:#e0a12a;
+    box-shadow:0 0 18px rgba(232,176,75,.45), inset 0 1px 0 rgba(255,255,255,.55)
+  }
+  html:not(.board) .slack-wrap .launch-row a.btn:hover,
+  html:not(.board) .slack-wrap .launch-row a.btn:focus-visible{
+    outline:2px solid #f0c15a;outline-offset:2px;transform:translateY(-2px)
+  }
+  html:not(.board) .slack-wrap .desktop-note{
+    margin:12px 0 0;font-size:13px;color:var(--forest-card-muted)
+  }
+  html:not(.board) .slack-wrap .desktop-note a{color:#0b5f5a;font-weight:700}
+  html[data-theme="dark"]:not(.board) .slack-wrap .desktop-note a{color:#f0c15a}
+  html:not(.board) .slack-wrap .privacy-box{
+    margin-top:18px;padding:16px 18px;border-radius:16px;
+    border:1px solid var(--forest-glass-line);
+    background:var(--forest-glass-solid);background-image:var(--forest-glass);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 12px 28px rgba(6,24,20,.18), inset 0 1px 0 rgba(255,255,255,.35)
+  }
+  html:not(.board) .slack-wrap .privacy-box p{margin:0;color:var(--forest-card-ink)}
+  html:not(.board) .slack-wrap .card.glass-card{
+    background:var(--forest-glass-solid);background-image:var(--forest-glass);
+    border:1px solid var(--forest-glass-line);border-radius:18px;padding:20px;
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 16px 36px rgba(6,24,20,.22), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .2s ease, box-shadow .2s ease
+  }
+  html[data-theme="dark"]:not(.board) .slack-wrap .card.glass-card{
+    box-shadow:0 16px 36px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16)
+  }
+  html:not(.board) .slack-wrap .card.glass-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px rgba(232,176,75,.24), inset 0 1px 0 rgba(255,255,255,.5)
+  }
+  html:not(.board) .slack-wrap .glass-card h3{color:var(--forest-card-ink)}
+  html:not(.board) .slack-wrap .glass-card p,
+  html:not(.board) .slack-wrap .glass-card li{color:var(--forest-card-muted)}
+  html:not(.board) .slack-wrap .glass-card .badge{color:#0b5f5a}
+  html[data-theme="dark"]:not(.board) .slack-wrap .glass-card .badge{color:#f0c15a}
+  html:not(.board) .slack-wrap .glass-card a.btn{color:#0b5f5a}
+  html[data-theme="dark"]:not(.board) .slack-wrap .glass-card a.btn{color:#f0c15a}
+  html:not(.board) .slack-wrap .slack-forest-band{
+    position:relative;margin-top:8px;border-radius:24px;overflow:hidden;padding:22px 18px 18px;
+    container:forest / inline-size;
+    border:1px solid rgba(255,214,120,.38);
+    background:
+      radial-gradient(ellipse 70% 50% at 82% 8%, rgba(255,196,74,.62), transparent 58%),
+      linear-gradient(180deg,#0b3f46 0%,#0f5c52 42%,#1a5a32 100%);
+    box-shadow:0 22px 48px rgba(8,28,22,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-forest-band{
+    border-color:rgba(240,193,90,.34);
+    background:
+      radial-gradient(ellipse 70% 50% at 82% 8%, rgba(232,176,75,.38), transparent 58%),
+      linear-gradient(180deg,#04161c 0%,#072824 42%,#0c2c1c 100%);
+  }
+  html:not(.board) .slack-wrap .slack-forest-art{
+    position:absolute;inset:0;width:100%;height:100%;display:block
+  }
+  html:not(.board) .slack-wrap .slack-forest-band > :not(.slack-forest-art){position:relative;z-index:2}
+  html:not(.board) .slack-wrap .slack-forest-band h2,
+  html:not(.board) .slack-wrap h2{color:#f7f1e4}
+  html:not(.board) .slack-wrap .slack-forest-band > p,
+  html:not(.board) .slack-wrap > p{color:#e7f4ee}
+  html[data-theme="dark"]:not(.board) .slack-wrap h2{color:#f7f1e4}
+  html[data-theme="dark"]:not(.board) .slack-wrap > p{color:#d5e6df}
+  html:not(.board) .slack-wrap .note{color:#1d3d34}
+  html:not(.board) .slack-wrap .slack-forest-band .note{color:#e7f4ee}
+  html[data-theme="dark"]:not(.board) .slack-wrap .note{color:#d5e6df}
+  html:not(.board) .slack-wrap ul.tips{margin:8px 0 0;padding-left:18px}
+  html:not(.board) .slack-wrap ul.tips li{margin:0 0 8px}
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-hero-art .art-sky-top{stop-color:#04161c}
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-hero-art .art-sky-mid{stop-color:#0a3330}
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-hero-art .art-sky-low{stop-color:#1a3a22}
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-forest-art .art-sky-top{stop-color:#04161c}
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-forest-art .art-sky-mid{stop-color:#0a3330}
+  html[data-theme="dark"]:not(.board) .slack-wrap .slack-forest-art .art-sky-low{stop-color:#1a3a22}
+  @container forest (max-width: 640px){
+    html:not(.board) .slack-wrap .slack-hero-copy{padding:16px}
+    html:not(.board) .slack-wrap .launch-row{flex-direction:column;align-items:stretch}
+  }
+  @media (max-width:640px){
+    html:not(.board) .slack-wrap .slack-hero-copy{padding:16px}
+  }
   @media (prefers-reduced-motion:reduce){
-    .slack-wrap,.slack-wrap *{animation:none !important;transition:none !important}
+    html:not(.board) .slack-wrap,
+    html:not(.board) .slack-wrap *{
+      animation:none !important;transition:none !important
+    }
   }
 </style>
 <link rel="stylesheet" href="/theme.css">
@@ -86,11 +215,46 @@
     <a href="/apps#apps-forest">Forest</a>
     <a href="/apps/slack/" aria-current="page">Slack</a>
   </nav>
-  <div class="launch-row">
-    <a class="btn primary" href="https://app.slack.com/client" rel="noopener noreferrer">Open Slack in the browser</a>
-    <a class="btn" href="slack://open">Open the Slack desktop app</a>
-    <a class="btn" href="/apps">Back to Apps</a>
-    <a class="btn" href="/bots">Open the crew board</a>
+  <div class="slack-hero">
+    <svg class="slack-hero-art" viewBox="0 0 960 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Enchanted forest canopy with saffron light and misty pines">
+      <defs>
+        <linearGradient id="slackSky" x1="0" y1="0" x2="0" y2="1">
+          <stop class="art-sky-top" offset="0%" stop-color="#0a3d4a"/>
+          <stop class="art-sky-mid" offset="48%" stop-color="#14685c"/>
+          <stop class="art-sky-low" offset="100%" stop-color="#c9842a"/>
+        </linearGradient>
+      </defs>
+      <rect width="960" height="320" fill="url(#slackSky)"/>
+      <circle cx="820" cy="58" r="70" fill="#ffe7a0" opacity=".35"/>
+      <circle cx="820" cy="58" r="32" fill="#ffe08a"/>
+      <path d="M0 150 C120 100 220 160 340 120 C470 76 560 140 680 108 C800 78 880 120 960 100 L960 320 L0 320 Z" fill="#0d4a44"/>
+      <g fill="#0a3a34">
+        <path d="M40 190 C70 90 110 90 138 190 C114 154 64 154 40 190 Z"/>
+        <path d="M180 198 C214 86 260 86 292 198 C264 158 210 158 180 198 Z"/>
+        <path d="M360 192 C396 84 444 84 476 192 C448 152 390 152 360 192 Z"/>
+        <path d="M560 200 C596 88 646 88 680 200 C650 158 592 158 560 200 Z"/>
+        <path d="M760 194 C796 86 844 86 876 194 C848 154 790 154 760 194 Z"/>
+      </g>
+      <path d="M0 230 C160 190 300 250 470 214 C640 178 780 236 960 206 L960 320 L0 320 Z" fill="#1a6a3c"/>
+      <ellipse cx="180" cy="286" rx="120" ry="22" fill="#3d8f48" opacity=".55"/>
+      <ellipse cx="520" cy="296" rx="150" ry="20" fill="#2f7a3c" opacity=".5"/>
+      <circle cx="120" cy="70" r="2.2" fill="#ffe7a0"/>
+      <circle cx="260" cy="48" r="1.8" fill="#ffe7a0"/>
+      <circle cx="410" cy="80" r="2.4" fill="#ffe7a0"/>
+      <circle cx="640" cy="54" r="1.7" fill="#ffe7a0"/>
+    </svg>
+    <div class="slack-hero-copy">
+      <div class="slack-hero-panel">
+        <p class="eyebrow">Workspace kingdom</p>
+        <p class="lead">Open Slack in the browser to sign in. This wrapper never stores tokens.</p>
+        <div class="launch-row">
+          <a class="btn primary" href="https://app.slack.com/client" target="_blank" rel="noopener noreferrer">Open Slack in Browser</a>
+          <a class="btn" href="/apps">Back to Apps</a>
+          <a class="btn" href="/bots">Open the crew board</a>
+        </div>
+        <p class="desktop-note">Already have the Slack desktop app installed? <a href="slack://open">Open in desktop app</a></p>
+      </div>
+    </div>
   </div>
   <div class="privacy-box">
     <p>Signing in happens directly on Slack. This site stores no Slack tokens, cookies, invite links, channel IDs, or workspace IDs. After you sign in on Slack, return here or to the forest whenever you like.</p>
@@ -98,6 +262,27 @@
 </section>
 
 <section class="wrap slack-wrap">
+  <div class="slack-forest-band">
+    <svg class="slack-forest-art" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Misty emerald forest behind the Slack glass cards">
+      <defs>
+        <linearGradient id="slackBandSky" x1="0" y1="0" x2="0" y2="1">
+          <stop class="art-sky-top" offset="0%" stop-color="#0a3d4a"/>
+          <stop class="art-sky-mid" offset="48%" stop-color="#14685c"/>
+          <stop class="art-sky-low" offset="100%" stop-color="#1a5a32"/>
+        </linearGradient>
+      </defs>
+      <rect width="960" height="420" fill="url(#slackBandSky)"/>
+      <circle cx="840" cy="48" r="54" fill="#ffe08a" opacity=".85"/>
+      <path d="M0 160 C140 110 240 180 380 140 C520 100 640 170 780 130 C860 108 920 140 960 128 L960 420 L0 420 Z" fill="#0d4a44"/>
+      <g fill="#0a3a34">
+        <path d="M30 230 C68 110 118 110 152 230 C124 188 60 188 30 230 Z"/>
+        <path d="M210 238 C250 108 304 108 340 238 C310 194 242 194 210 238 Z"/>
+        <path d="M430 232 C470 104 526 104 562 232 C532 188 462 188 430 232 Z"/>
+        <path d="M660 240 C700 112 754 112 790 240 C760 196 692 196 660 240 Z"/>
+        <path d="M830 228 C868 108 918 108 952 228 C924 186 860 186 830 228 Z"/>
+      </g>
+      <path d="M0 300 C180 250 340 320 520 276 C700 232 820 300 960 268 L960 420 L0 420 Z" fill="#1a6a3c"/>
+    </svg>
   <h2>How Slack sits in the forest</h2>
   <p>The Slack tree is the workspace hub. The other canopy trees stay one click away, and the wildlife still points at the live crew board.</p>
   <div class="grid">
@@ -106,9 +291,9 @@
       <h3>Connected apps</h3>
       <p>Notion holds docs and wikis. Asana holds tasks and timelines. GitHub holds repositories and pull requests. Slack is the conversation hub that ties the day together.</p>
       <div class="actions">
-        <a class="btn" href="https://www.notion.so/" rel="noopener noreferrer">Open Notion</a>
-        <a class="btn" href="https://app.asana.com/" rel="noopener noreferrer">Open Asana</a>
-        <a class="btn" href="https://github.com/midnghtsapphire" rel="noopener noreferrer">Open GitHub</a>
+        <a class="btn" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">Open Notion</a>
+        <a class="btn" href="https://app.asana.com/" target="_blank" rel="noopener noreferrer">Open Asana</a>
+        <a class="btn" href="https://github.com/midnghtsapphire" target="_blank" rel="noopener noreferrer">Open GitHub</a>
         <a class="btn" href="/apps#apps-forest">See the forest</a>
       </div>
     </article>
@@ -126,13 +311,14 @@
       <h3>Workspace tips</h3>
       <ul class="tips">
         <li>Use the browser button when you are on a shared computer.</li>
-        <li>Use the desktop button when the Slack app is already installed.</li>
+        <li>Use the desktop app only if Slack is already installed on this device.</li>
         <li>Jump with Slack’s own shortcuts after you sign in: Ctrl or Command + K to switch channels.</li>
         <li>Keep private channel names and invite links off this public page.</li>
       </ul>
     </article>
   </div>
   <p class="note">No watermarks. Search engines may list these pages. This wrapper adds no tracking scripts.</p>
+  </div>
 </section>
 
 <footer><div class="wrap">Audrey Walter-Evans · Global Fusion Digest · <a href="mailto:hello@oaudrey.com">hello@oaudrey.com</a> · <a href="/">Home</a> · <a href="/apps">Apps</a> · <a href="/apps/music/">Music Tools</a> · <a href="/sites">Sites</a> · <a href="/books">Books</a> · <a href="/papers">Papers</a> · <a href="/aloha/">Aloha</a> · <a href="/peekabyss">Peekabyss</a> · <a href="/openaudrey/">OpenAudrey</a> · <a href="https://corpus.oaudrey.com">Corpus</a><a href="https://mind-mapper.oaudrey.com">MindMappr</a><a href="/minoan-midnight">Minoan Midnight</a><a href="/audit/">Security</a><a href="https://wiki.oaudrey.com">Wiki</a> · <a href="/bots">Bots</a></div></footer>
