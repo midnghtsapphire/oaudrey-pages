@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+type: software
+title: "Audrey-Walter-Evans Linear B Sign Lookup"
+version: "0.1.0"
+date-released: "2026-12-21"
+license: CC-BY-4.0
+url: "https://oaudrey.com/tools/linear-b-sign-lookup/"
+authors:
+  - family-names: "Walter-Evans"
+    given-names: "Audrey"
+    orcid: "https://orcid.org/0009-0004-9108-3995"
+    affiliation: "Freedom Angel Corp"
+abstract: "A free browser tool that looks up a published Linear B sign by sound or by Bennett number and shows the glyph, transliteration, Bennett number, Unicode code point, and character name."
+references:
+  - type: book
+    title: "Documents in Mycenaean Greek"
+    edition: "2"
+    year: 1973
+    publisher: { name: "Cambridge University Press" }
+    authors:
+      - family-names: "Ventris"
+        given-names: "Michael"
+      - family-names: "Chadwick"
+        given-names: "John"
+  - type: standard
+    title: "The Unicode Standard, Linear B Syllabary (U+10000-1007F)"
+    publisher: { name: "Unicode Consortium" }
+    year: 2026
