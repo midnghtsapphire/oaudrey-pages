@@ -51,6 +51,103 @@
   .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
   .card .actions a.btn{margin-top:0;padding-top:0}
   .soon-note{margin:0;color:var(--muted);font-weight:700;font-size:14px}
+
+  /* Apps Forest & Wildlife — glass canopy over an ink/bone/saffron/sea scene.
+     Uses theme variables so light (default) and dark both stay readable. */
+  .forest-wrap{--forest-ink:#1a140f;--forest-bone:#f4efe4;--forest-saffron:#c9841a;--forest-sea:#1f6f78;--forest-glass:rgba(244,239,228,.58);--forest-glass-line:rgba(26,20,15,.18);--forest-mist:rgba(31,111,120,.18)}
+  html[data-theme="dark"] .forest-wrap{--forest-ink:#0b1220;--forest-bone:#f4efe4;--forest-saffron:#e8b04b;--forest-sea:#3d9aa3;--forest-glass:rgba(19,28,46,.62);--forest-glass-line:rgba(244,239,228,.22);--forest-mist:rgba(61,154,163,.22)}
+  .forest-lead{max-width:720px}
+  .forest-scene{position:relative;margin-top:22px;border-radius:22px;overflow:hidden;border:1px solid var(--forest-glass-line);background:
+    radial-gradient(ellipse 80% 50% at 18% 12%, rgba(232,176,75,.28), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(31,111,120,.22), transparent 50%),
+    linear-gradient(180deg, #dce8ea 0%, #c5d9d4 38%, #b7c9a8 68%, #8fa37a 100%);
+    box-shadow:0 18px 40px rgba(26,20,15,.12)}
+  html[data-theme="dark"] .forest-scene{background:
+    radial-gradient(ellipse 80% 50% at 18% 12%, rgba(232,176,75,.18), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(61,154,163,.2), transparent 50%),
+    linear-gradient(180deg, #10182a 0%, #132433 40%, #163028 72%, #1a2418 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .forest-art{display:block;width:100%;height:auto;vertical-align:top}
+  html[data-theme="dark"] .forest-art .art-sky{fill:#132433}
+  html[data-theme="dark"] .forest-art .art-cloud{fill:#cdd7e6;opacity:.18}
+  html[data-theme="dark"] .forest-art .art-mist{fill:#3d9aa3;opacity:.28}
+  html[data-theme="dark"] .forest-art .art-pines{fill:#0b1220;opacity:.55}
+  html[data-theme="dark"] .forest-art .art-ground{fill:#1a2418;opacity:.8}
+  html[data-theme="dark"] .forest-art .art-path{fill:#8a7348;opacity:.55}
+  .forest-canopy{position:absolute;left:4%;right:4%;top:8%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;z-index:2}
+  .forest-tree{display:flex;flex-direction:column;gap:6px;min-height:148px;padding:12px 12px 14px;border-radius:16px;color:var(--forest-ink);
+    background:var(--forest-glass);border:1px solid var(--forest-glass-line);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 10px 24px rgba(26,20,15,.12), inset 0 1px 0 rgba(255,255,255,.45)}
+  html[data-theme="dark"] .forest-tree{color:var(--forest-bone);box-shadow:0 10px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(244,239,228,.12)}
+  .forest-tree svg{width:42px;height:58px;display:block}
+  .tree-figure{position:relative;width:48px;height:62px}
+  .tree-hole{position:absolute;left:50%;bottom:0;width:18px;height:22px;margin-left:-9px;border-radius:50% 50% 46% 46%;
+    display:block;text-decoration:none;
+    background:radial-gradient(circle at 50% 38%, rgba(244,239,228,.95), rgba(232,176,75,.82) 42%, rgba(31,111,120,.78) 78%, rgba(26,20,15,.88));
+    border:1px solid rgba(244,239,228,.78);
+    box-shadow:0 0 10px rgba(232,176,75,.7), inset 0 0 7px rgba(255,255,255,.4);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  html[data-theme="dark"] .tree-hole{
+    background:radial-gradient(circle at 50% 38%, rgba(232,176,75,.95), rgba(61,154,163,.7) 48%, rgba(11,18,32,.92));
+    border-color:rgba(244,239,228,.55);
+    box-shadow:0 0 12px rgba(232,176,75,.8), inset 0 0 8px rgba(244,239,228,.28)}
+  .tree-hole:hover,.tree-hole:focus-visible{outline:2px solid var(--forest-saffron);outline-offset:3px;
+    box-shadow:0 0 16px rgba(232,176,75,.95), inset 0 0 8px rgba(255,255,255,.5)}
+  .forest-svg-portals{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;pointer-events:none}
+  .forest-svg-portals .tree-hole{pointer-events:auto;width:20px;height:26px;margin:0;bottom:auto;transform:translate(-50%,-50%)}
+  .forest-svg-portals .tree-hole:nth-child(1){left:11.46%;top:61.2%}
+  .forest-svg-portals .tree-hole:nth-child(2){left:26.04%;top:61.9%}
+  .forest-svg-portals .tree-hole:nth-child(3){left:42.71%;top:61.2%}
+  .forest-svg-portals .tree-hole:nth-child(4){left:60.94%;top:61.5%}
+  .forest-hint{margin:10px 0 0;font-weight:700;color:var(--text)}
+  html[data-theme="dark"] .forest-hint{color:var(--forest-bone)}
+  .forest-tree .tree-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-sea)}
+  html[data-theme="dark"] .forest-tree .tree-kicker{color:var(--forest-saffron)}
+  .forest-tree h3{margin:0;font-size:16px;line-height:1.2;color:inherit}
+  .forest-tree p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+  html[data-theme="dark"] .forest-tree p{color:#cdd7e6}
+  .forest-floor{position:absolute;left:3%;right:3%;bottom:4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;z-index:2}
+  .forest-critter{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--forest-ink);
+    background:var(--forest-glass);border:1px solid var(--forest-glass-line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  html[data-theme="dark"] .forest-critter{color:var(--forest-bone)}
+  .forest-critter:hover,.forest-critter:focus-visible{outline:2px solid var(--forest-sea);outline-offset:2px}
+  .forest-critter svg{width:36px;height:36px;flex:0 0 36px}
+  .forest-critter strong{display:block;font-size:12px;line-height:1.2}
+  .forest-critter span{display:block;font-size:11px;line-height:1.3;color:var(--muted)}
+  html[data-theme="dark"] .forest-critter span{color:#cdd7e6}
+  .forest-note{margin:12px 0 0;font-size:13px}
+  @keyframes forest-sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes forest-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes portal-glow{0%,100%{box-shadow:0 0 8px rgba(232,176,75,.55), inset 0 0 6px rgba(255,255,255,.3)}50%{box-shadow:0 0 16px rgba(232,176,75,.95), inset 0 0 8px rgba(255,255,255,.5)}}
+  .tree-hole{animation:portal-glow 3.4s ease-in-out infinite}
+  .forest-tree{animation:forest-sway 7s ease-in-out infinite}
+  .forest-tree:nth-child(2){animation-delay:.6s}
+  .forest-tree:nth-child(3){animation-delay:1.2s}
+  .forest-tree:nth-child(4){animation-delay:1.8s}
+  .forest-critter{animation:forest-bob 5.5s ease-in-out infinite}
+  .forest-critter:nth-child(2){animation-delay:.4s}
+  .forest-critter:nth-child(3){animation-delay:.8s}
+  .forest-critter:nth-child(4){animation-delay:1.2s}
+  @media (max-width:760px){
+    .forest-scene{min-height:0}
+    .forest-art{display:none}
+    .forest-canopy,.forest-floor{position:static;left:auto;right:auto;top:auto;bottom:auto;padding:12px}
+    .forest-canopy{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:6px}
+    .forest-floor{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:6px}
+    .forest-tree{min-height:0}
+    .forest-svg-portals{display:none}
+  }
+  @media (max-width:420px){
+    .forest-canopy,.forest-floor{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .forest-scene,.forest-scene *,.forest-scene *::before,.forest-scene *::after{
+      animation:none !important;transition:none !important
+    }
+    .forest-svg-portals .tree-hole{transform:translate(-50%,-50%)}
+  }
 </style>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/theme-dark.css">
@@ -66,7 +163,110 @@
   <nav class="subnav" aria-label="Apps sections">
     <a href="/apps" aria-current="page">Directory</a>
     <a href="/apps/music/">Music Tools</a>
+    <a href="#apps-forest">Forest</a>
+    <a href="/apps/slack/">Slack</a>
   </nav>
+</section>
+
+<section class="wrap forest-wrap" id="apps-forest" aria-labelledby="forest-title">
+  <p class="eyebrow">Connected apps</p>
+  <h2 id="forest-title">Apps Forest &amp; Wildlife</h2>
+  <p class="lead forest-lead">Four glass canopy trees for the work that stays connected: Notion, Asana, GitHub, and Slack. Wildlife on the forest floor leads to the live crew board.</p>
+  <p class="forest-hint">Select the hollow in any tree to enter its kingdom.</p>
+  <div class="forest-scene">
+    <svg class="forest-art" viewBox="0 0 960 520" role="img" aria-label="A glassmorphic forest with a saffron sky, sea mist, and a bone-colored path">
+      <defs>
+        <linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4efe4"/>
+          <stop offset="45%" stop-color="#d7e4df"/>
+          <stop offset="100%" stop-color="#9bb58a"/>
+        </linearGradient>
+        <linearGradient id="forestHill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2f6f78"/>
+          <stop offset="100%" stop-color="#1a140f"/>
+        </linearGradient>
+      </defs>
+      <rect class="art-sky" width="960" height="520" fill="url(#forestSky)"/>
+      <circle class="art-sun" cx="790" cy="78" r="42" fill="#e8b04b" opacity=".85"/>
+      <ellipse class="art-cloud" cx="180" cy="120" rx="90" ry="28" fill="#ffffff" opacity=".35"/>
+      <ellipse class="art-cloud" cx="310" cy="96" rx="70" ry="22" fill="#ffffff" opacity=".28"/>
+      <path class="art-mist" d="M0 250 C140 190 260 280 400 230 C560 170 700 250 960 200 L960 520 L0 520 Z" fill="#2f6f78" opacity=".28"/>
+      <path class="art-hill" d="M0 310 C180 250 320 340 500 290 C680 240 800 320 960 280 L960 520 L0 520 Z" fill="url(#forestHill)" opacity=".55"/>
+      <g class="art-pines" fill="#1a140f" opacity=".28">
+        <polygon points="70,340 110,210 150,340"/>
+        <polygon points="200,350 250,190 300,350"/>
+        <polygon points="360,345 410,200 460,345"/>
+        <polygon points="530,350 585,185 640,350"/>
+        <polygon points="700,340 750,205 800,340"/>
+        <polygon points="840,355 890,220 940,355"/>
+      </g>
+      <rect class="art-ground" x="0" y="400" width="960" height="120" fill="#6f8a58" opacity=".55"/>
+      <path class="art-path" d="M0 430 C200 410 360 450 520 428 C700 404 820 446 960 424 L960 520 L0 520 Z" fill="#c9b48a" opacity=".7"/>
+    </svg>
+    <div class="forest-svg-portals">
+      <a class="tree-hole" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer" aria-label="Enter the Notion kingdom (Knowledge and Docs)"></a>
+      <a class="tree-hole" href="https://app.asana.com/" target="_blank" rel="noopener noreferrer" aria-label="Enter the Asana kingdom (Tasks and Projects)"></a>
+      <a class="tree-hole" href="https://github.com/midnghtsapphire" target="_blank" rel="noopener noreferrer" aria-label="Enter the GitHub kingdom (Code and Repos)"></a>
+      <a class="tree-hole" href="/apps/slack/" aria-label="Enter the Slack kingdom (Workspace Wrapper)"></a>
+    </div>
+    <div class="forest-canopy">
+      <article class="forest-tree">
+        <div class="tree-figure">
+          <svg viewBox="0 0 48 64" aria-hidden="true"><polygon points="24,4 44,34 4,34" fill="#1f6f78"/><polygon points="24,16 40,42 8,42" fill="#2f8a78"/><rect x="20" y="42" width="8" height="18" rx="1" fill="#8a5a2b"/></svg>
+          <a class="tree-hole" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer" aria-label="Enter the Notion kingdom (Knowledge and Docs)"></a>
+        </div>
+        <p class="tree-kicker">Knowledge</p>
+        <h3>Notion</h3>
+        <p>Docs, wikis, and the knowledge tree.</p>
+      </article>
+      <article class="forest-tree">
+        <div class="tree-figure">
+          <svg viewBox="0 0 48 64" aria-hidden="true"><polygon points="24,4 44,34 4,34" fill="#c9841a"/><polygon points="24,16 40,42 8,42" fill="#e8b04b"/><rect x="20" y="42" width="8" height="18" rx="1" fill="#8a5a2b"/></svg>
+          <a class="tree-hole" href="https://app.asana.com/" target="_blank" rel="noopener noreferrer" aria-label="Enter the Asana kingdom (Tasks and Projects)"></a>
+        </div>
+        <p class="tree-kicker">Projects</p>
+        <h3>Asana</h3>
+        <p>Tasks, timelines, and project tracking.</p>
+      </article>
+      <article class="forest-tree">
+        <div class="tree-figure">
+          <svg viewBox="0 0 48 64" aria-hidden="true"><polygon points="24,4 44,34 4,34" fill="#3d5c4a"/><polygon points="24,16 40,42 8,42" fill="#5d7a62"/><rect x="20" y="42" width="8" height="18" rx="1" fill="#8a5a2b"/></svg>
+          <a class="tree-hole" href="https://github.com/midnghtsapphire" target="_blank" rel="noopener noreferrer" aria-label="Enter the GitHub kingdom (Code and Repos)"></a>
+        </div>
+        <p class="tree-kicker">Open work</p>
+        <h3>GitHub</h3>
+        <p>Repositories, pull requests, and public work.</p>
+      </article>
+      <article class="forest-tree">
+        <div class="tree-figure">
+          <svg viewBox="0 0 48 64" aria-hidden="true"><polygon points="24,4 44,34 4,34" fill="#1f6f78"/><polygon points="24,16 40,42 8,42" fill="#e8b04b"/><rect x="20" y="42" width="8" height="18" rx="1" fill="#8a5a2b"/></svg>
+          <a class="tree-hole" href="/apps/slack/" aria-label="Enter the Slack kingdom (Workspace Wrapper)"></a>
+        </div>
+        <p class="tree-kicker">Workspace</p>
+        <h3>Slack</h3>
+        <p>Workspace hub and wrapper on this site.</p>
+      </article>
+    </div>
+    <div class="forest-floor" aria-label="Wildlife bots">
+      <a class="forest-critter" href="/bots">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="22" rx="11" ry="8" fill="#c9841a"/><polygon points="8,16 12,6 16,16" fill="#c9841a"/><polygon points="20,16 24,6 28,16" fill="#c9841a"/><circle cx="14" cy="21" r="1.4" fill="#1a140f"/><circle cx="22" cy="21" r="1.4" fill="#1a140f"/><circle cx="18" cy="24" r="1.2" fill="#1a140f"/><path d="M26 24 C32 22 33 28 28 30" fill="none" stroke="#1f6f78" stroke-width="2"/></svg>
+        <span><strong>Sapphire Fox</strong><span>Web, code, and repo craft</span></span>
+      </a>
+      <a class="forest-critter" href="/bots">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="20" rx="10" ry="8" fill="#e8b04b"/><circle cx="26" cy="16" r="5" fill="#e8b04b"/><polygon points="30,16 35,18 30,20" fill="#c9841a"/><circle cx="27" cy="15" r="1.1" fill="#1a140f"/><circle cx="12" cy="12" r="3.2" fill="#ff4d8d"/><path d="M10 28 C14 24 22 24 26 28" fill="none" stroke="#2f8a78" stroke-width="2"/></svg>
+        <span><strong>Hula Bird Auky</strong><span>Aloha guide and Slack companion</span></span>
+      </a>
+      <a class="forest-critter" href="/bots">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="20" rx="10" ry="11" fill="#3d4a3a"/><circle cx="14" cy="18" r="3.2" fill="#f4efe4"/><circle cx="22" cy="18" r="3.2" fill="#f4efe4"/><circle cx="14" cy="18" r="1.4" fill="#1a140f"/><circle cx="22" cy="18" r="1.4" fill="#1a140f"/><polygon points="18,21 16,25 20,25" fill="#e8b04b"/><polygon points="10,10 14,16 8,16" fill="#3d4a3a"/><polygon points="26,10 28,16 22,16" fill="#3d4a3a"/></svg>
+        <span><strong>Wise Owl</strong><span>Research, proofing, and papers</span></span>
+      </a>
+      <a class="forest-critter" href="/bots">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="22" rx="10" ry="8" fill="#c9b48a"/><circle cx="18" cy="14" r="7" fill="#c9b48a"/><ellipse cx="11" cy="12" rx="3" ry="5" fill="#8a5a2b"/><ellipse cx="25" cy="12" rx="3" ry="5" fill="#8a5a2b"/><circle cx="15.5" cy="14" r="1.2" fill="#1a140f"/><circle cx="20.5" cy="14" r="1.2" fill="#1a140f"/><ellipse cx="18" cy="17" rx="1.6" ry="1.2" fill="#1a140f"/><path d="M26 24 C32 26 30 32 24 30" fill="none" stroke="#c9b48a" stroke-width="2.4"/></svg>
+        <span><strong>Playful Puppy</strong><span>Animal rescue and community care</span></span>
+      </a>
+    </div>
+  </div>
+  <p class="note forest-note">Select the hollow in any tree to enter its kingdom. Each wildlife card opens the live crew board at <a href="/bots">/bots</a>. Slack opens the on-site wrapper at <a href="/apps/slack/">/apps/slack/</a>.</p>
 </section>
 
 <section class="wrap">
