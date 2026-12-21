@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear B Sign Lookup (free) | Audrey-Walter-Evans</title>
+<meta name="description" content="Free tool by Audrey Walter-Evans. Search the published Linear B sign list by sound or by Bennett number. See the glyph, transliteration, Bennett number, and Unicode name. Nothing leaves your browser.">
+<meta name="author" content="Audrey Walter-Evans">
+<link rel="canonical" href="https://oaudrey.com/tools/linear-b-sign-lookup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audrey-Walter-Evans Linear B Sign Lookup">
+<meta property="og:description" content="Free. Search Linear B signs by sound or Bennett number. Runs in your browser.">
+<meta property="og:url" content="https://oaudrey.com/tools/linear-b-sign-lookup/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_author" content="Walter-Evans, Audrey">
+<meta name="citation_title" content="Audrey-Walter-Evans Linear B Sign Lookup">
+<meta name="citation_publication_date" content="2026/12/21">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://oaudrey.com/#audrey-walter-evans",
+      "name": "Audrey Walter-Evans",
+      "alternateName": ["Audrey-Walter-Evans", "Walter-Evans, Audrey"],
+      "url": "https://oaudrey.com/",
+      "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0004-9108-3995" },
+      "sameAs": ["https://orcid.org/0009-0004-9108-3995"],
+      "affiliation": { "@type": "Organization", "name": "Freedom Angel Corp" },
+      "knowsAbout": ["Linear A", "Linear B", "Aegean Bronze Age epigraphy", "research provenance"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://oaudrey.com/tools/linear-b-sign-lookup/#app",
+      "name": "Audrey-Walter-Evans Linear B Sign Lookup",
+      "url": "https://oaudrey.com/tools/linear-b-sign-lookup/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "softwareVersion": "0.1.0",
+      "datePublished": "2026-12-21",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": { "@id": "https://oaudrey.com/#audrey-walter-evans" },
+      "creator": { "@id": "https://oaudrey.com/#audrey-walter-evans" },
+      "description": "Looks up a published Linear B sign by sound or by Bennett number and shows the glyph, transliteration, Bennett number, Unicode code point, and character name."
+    }
+  ]
+}
+</script>
+<style>
+  :root { --green:#1f6f43; --navy:#14264a; --gold:#b8892b; --bg:#fbfaf6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1b1b1b; background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:1.2rem 1rem; }
+  header h1 { margin:0; font-size:1.5rem; } header p { margin:.3rem 0 0; opacity:.9; }
+  main { max-width:52rem; margin:0 auto; padding:1rem; }
+  label { font-weight:600; display:block; margin:.5rem 0 .25rem; }
+  input[type=text] { width:100%; font-size:1.2rem; padding:.6rem; border:2px solid var(--navy); border-radius:6px; }
+  button { font-size:1rem; padding:.55rem 1rem; background:var(--green); color:#fff; border:0; border-radius:6px; cursor:pointer; margin:.5rem .5rem 0 0; }
+  button.alt { background:var(--navy); }
+  .out { background:#fff; border:2px solid var(--gold); border-radius:8px; padding:1rem; margin-top:1rem; }
+  .status { font-weight:600; margin:0 0 .6rem; }
+  .card { display:flex; gap:1rem; align-items:flex-start; background:#fbfaf6; border:1px solid #ddd; border-radius:8px; padding:.8rem; margin:.5rem 0; }
+  .glyph { font-size:3.2rem; line-height:1.1; font-family:"Noto Sans Linear B","Segoe UI Historic","Segoe UI Symbol",serif; min-width:3.4rem; text-align:center; }
+  .meta { margin:0; }
+  .meta dt { font-weight:600; float:left; clear:left; width:11rem; }
+  .meta dd { margin:0 0 .2rem 11.2rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(4.4rem, 1fr)); gap:.4rem; margin-top:.6rem; }
+  .grid button { margin:0; padding:.35rem .2rem .45rem; background:#fff; color:var(--navy); border:1px solid #ccc; }
+  .grid button .g { display:block; font-size:1.8rem; font-family:"Noto Sans Linear B","Segoe UI Historic","Segoe UI Symbol",serif; }
+  .grid button .s { display:block; font-size:.85rem; }
+  .grid button[aria-pressed="true"] { border-color:var(--gold); box-shadow:0 0 0 2px var(--gold); }
+  .cite { background:#fff; border-left:5px solid var(--gold); padding:.5rem 1rem; margin-top:1.5rem; }
+  pre { white-space:pre-wrap; font-size:.9rem; }
+  small, .fine { font-size:.9rem; color:#444; }
+  .date { font-size:.95rem; color:#333; }
+</style>
+</head>
+<body>
+<header><h1>Linear B Sign Lookup</h1><p>Free tool by Audrey Walter-Evans (<a style="color:#fff" href="https://orcid.org/0009-0004-9108-3995">ORCID 0009-0004-9108-3995</a>)</p></header>
+<main>
+  <p class="date">Written: 2026-12-21 · Published/Revised: 2026-12-21</p>
+  <p>Linear B is the deciphered script of Mycenaean Greek. Each basic sign stands for a syllable such as <em>ko</em> or <em>a</em>. This page looks up the published Linear B sign list by sound or by Bennett number. It is a beginner reference, not a transcription of a tablet.</p>
+  <label for="q">Sound or Bennett number</label>
+  <input id="q" type="text" value="" placeholder="Try ko, a, ri, 70, B070, or AB 70" autocomplete="off" spellcheck="false">
+  <button id="go" type="button">Look up</button>
+  <button id="clear" class="alt" type="button">Clear</button>
+  <div class="out" aria-live="polite">
+    <p class="status" id="status">Type a sound such as ko, or a Bennett number such as 70.</p>
+    <div id="results"></div>
+    <p id="fontnote" class="fine">If you see empty boxes, your device has no Linear B font. Install the free "Noto Sans Linear B" font, or read the numbers and names below.</p>
+  </div>
+  <h2>Browse the 60 basic signs</h2>
+  <p class="fine">Click a sign to see its details. The list is the 60 basic Linear B syllabic signs from the Unicode chart.</p>
+  <div class="grid" id="grid"></div>
+  <h2>How to search</h2>
+  <ul>
+    <li>Type a sound: <em>ko</em>, <em>a</em>, or <em>ri</em>. Capital letters are ignored.</li>
+    <li>Type a Bennett number: <em>70</em>, <em>B070</em>, or <em>AB 70</em>.</li>
+    <li>An empty box asks you to type something. An unknown sound or number says there is no match.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul class="fine">
+    <li>The Unicode Standard, Linear B Syllabary chart (U+10000 to U+1007F). Sign shapes, Unicode code points, and character names such as LINEAR B SYLLABLE B070 KO come from that chart. This page uses the 60 basic syllabic signs.</li>
+    <li>Bennett sign numbers (B008, B070, and so on) as published in the Unicode character names, and as used in Michael Ventris and John Chadwick, <em>Documents in Mycenaean Greek</em>, 2nd ed., Cambridge University Press, 1973.</li>
+  </ul>
+  <p class="fine">Only published, public sources are used here. The tool does no deciphering of any undeciphered script.</p>
+  <div class="cite">
+    <h2>Cite this tool</h2>
+    <p><strong>Cite as Audrey Walter-Evans.</strong></p>
+    <pre id="cite">Walter-Evans, A. (2026). Audrey-Walter-Evans Linear B Sign Lookup (Version 0.1.0) [Web application]. https://oaudrey.com/tools/linear-b-sign-lookup/ ORCID: https://orcid.org/0009-0004-9108-3995</pre>
+    <button id="copycite" class="alt" type="button">Copy the citation</button>
+  </div>
+  <p class="fine">Free to use. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. If you use it in work you share, please cite it as above. Nothing you type leaves your browser.</p>
+</main>
+<script src="linear-b-sign-lookup.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var selected = null;
+  function addMeta(dl, label, value) {
+    var dt = document.createElement("dt"); dt.textContent = label;
+    var dd = document.createElement("dd"); dd.textContent = value;
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+  function renderCard(sign) {
+    var card = document.createElement("div"); card.className = "card";
+    var g = document.createElement("div"); g.className = "glyph"; g.textContent = sign.glyph;
+    var dl = document.createElement("dl"); dl.className = "meta";
+    addMeta(dl, "Glyph", sign.glyph);
+    addMeta(dl, "Transliteration", sign.syl);
+    addMeta(dl, "Bennett number", sign.bnum);
+    addMeta(dl, "Unicode code point", sign.codepoint);
+    addMeta(dl, "Unicode name", sign.unicodeName);
+    card.appendChild(g); card.appendChild(dl);
+    return card;
+  }
+  function markGrid() {
+    var buttons = $("grid").querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", selected && buttons[i].getAttribute("data-syl") === selected ? "true" : "false");
+    }
+  }
+  function show(result) {
+    $("status").textContent = result.message;
+    var box = $("results"); box.innerHTML = "";
+    result.matches.forEach(function (sign) { box.appendChild(renderCard(sign)); });
+    selected = result.matches.length === 1 ? result.matches[0].syl : null;
+    markGrid();
+  }
+  function run() { show(AWELinearBLookup.lookup($("q").value)); }
+  function fillGrid() {
+    var grid = $("grid"); grid.innerHTML = "";
+    AWELinearBLookup.allSigns().forEach(function (sign) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-syl", sign.syl);
+      btn.setAttribute("aria-pressed", "false");
+      btn.title = sign.syl + " · " + sign.bnum;
+      var g = document.createElement("span"); g.className = "g"; g.textContent = sign.glyph;
+      var s = document.createElement("span"); s.className = "s"; s.textContent = sign.syl + " " + sign.bnum;
+      btn.appendChild(g); btn.appendChild(s);
+      btn.addEventListener("click", function () {
+        $("q").value = sign.syl;
+        show(AWELinearBLookup.lookup(sign.syl));
+      });
+      grid.appendChild(btn);
+    });
+  }
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = t; }, 1200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done); else { var a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); done(); }
+  }
+  $("go").addEventListener("click", run);
+  $("q").addEventListener("input", run);
+  $("clear").addEventListener("click", function () { $("q").value = ""; run(); $("q").focus(); });
+  $("copycite").addEventListener("click", function () { copy($("cite").textContent, this); });
+  fillGrid();
+  run();
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c0041fc48d31431eb93ab26144beb96a"}'></script>
+</body>
+</html>
