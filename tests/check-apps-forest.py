@@ -74,6 +74,33 @@ need("GitHub" in apps, "GitHub tree is named")
 need('href="https://github.com/midnghtsapphire"' in apps, "GitHub tree links to midnghtsapphire")
 need("Slack" in apps, "Slack tree is named")
 need('href="/apps/slack/"' in apps, "Slack tree links to /apps/slack/")
+need("Select the hollow in any tree to enter its kingdom" in apps, "forest hint tells visitors to use the tree hollows")
+need(":focus-visible" in apps and ".tree-hole:focus-visible" in apps.replace(" ", ""), "tree-hole portals have a visible focus ring")
+
+portals = re.findall(r'<a class="tree-hole"[^>]*>', apps)
+need(len(portals) >= 4, "at least four tree-hole portal anchors exist (found %d)" % len(portals))
+for tag in portals:
+    need('href="' in tag, "tree-hole portal is an anchor with href: " + tag[:90])
+    need("aria-label=" in tag, "tree-hole portal has an accessible label: " + tag[:90])
+    need("tabindex=\"-1\"" not in tag, "tree-hole portal stays keyboard-focusable")
+
+kingdoms = [
+    ("Notion", "https://www.notion.so/", "Enter the Notion kingdom"),
+    ("Asana", "https://app.asana.com/", "Enter the Asana kingdom"),
+    ("GitHub", "https://github.com/midnghtsapphire", "Enter the GitHub kingdom"),
+    ("Slack", "/apps/slack/", "Enter the Slack kingdom"),
+]
+for name, href, label in kingdoms:
+    matching = [tag for tag in portals if 'href="%s"' % href in tag and label in tag]
+    need(len(matching) >= 1, name + " kingdom portal uses " + href + " and an accessible label")
+    if name != "Slack":
+        need(any('target="_blank"' in tag and 'rel="noopener noreferrer"' in tag for tag in matching),
+             name + " kingdom portal opens with noopener noreferrer")
+
+need(apps.count('aria-label="Enter the Notion kingdom (Knowledge and Docs)"') >= 1, "Notion portal label is present")
+need(apps.count('aria-label="Enter the Asana kingdom (Tasks and Projects)"') >= 1, "Asana portal label is present")
+need(apps.count('aria-label="Enter the GitHub kingdom (Code and Repos)"') >= 1, "GitHub portal label is present")
+need(apps.count('aria-label="Enter the Slack kingdom (Workspace Wrapper)"') >= 1, "Slack portal label is present")
 
 for animal in ["Sapphire Fox", "Hula Bird Auky", "Wise Owl", "Playful Puppy"]:
     need(animal in apps, "wildlife card present: " + animal)
