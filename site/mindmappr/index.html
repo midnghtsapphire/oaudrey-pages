@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/mindmappr/"><link rel="canonical" href="https://oaudrey.com/mindmappr/"><title>Mindmappr-bot | Autonomous AI Coding Agents</title>
+<meta name="description" content="Open Mindmappr-bot, explore the OpenClaw workflow, and create a project brief for your AI coding agents.">
+<link rel="icon" href="bot.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="#top"><img src="bot.svg" width="39" alt="">Mindmappr-bot</a>
+<nav id="nav"><a href="#workflow">How it works</a><a href="#agents">Agents</a><a href="#examples">Use cases</a><a href="#faq">FAQ</a></nav>
+<a class="launch" href="https://mind-mappr.com/">Open Mindmappr</a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button></div></header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<div class="badge"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19 5 24 5Q19 6 19 11Q18 6 13 5Q18 5 19 0"/></svg>Autonomous AI Coding Agents</div>
+<h1>Build your AI<br>Software Factory<br>with <span>Mindmappr-bot</span></h1>
+<p>Meet Mindmappr, an OpenClaw agent that coordinates coding tasks, tracks GitHub issues, and helps manage pull requests.</p>
+<div class="actions"><button class="start"><svg viewBox="0 0 24 24"><path d="M4 17v-7l6 3V9l6 3 1-8h3l1 16H4zM8 16h1m3 0h1m3 0h1"/></svg>Create a brief</button><button class="secondary demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" d="M10 8l6 4-6 4z"/></svg>See demo</button></div>
+</div>
+<img class="art" src="factory.jpg" alt="Three robot agents assemble and inspect code cubes along a winding conveyor belt." width="1254" height="1254">
+</section>
+<section id="workflow" class="tint"><div class="wrap">
+<div class="label">How it works</div><h2>From idea to pull request</h2>
+<div class="flow" id="agents"></div>
+<div class="output"><div><strong id="role"></strong><p id="description"></p></div><pre id="sample"></pre></div>
+</div></section>
+<section class="wrap block" id="examples"><div class="label">Use cases</div><h2>Pick a task to try</h2><div class="cases"></div></section>
+<section class="tint" id="faq"><div class="wrap"><div class="label">FAQ</div><h2>Common questions</h2>
+<details><summary>Where do I use Mindmappr?</summary><p>Go to <a href="https://mind-mappr.com/">mind-mappr.com</a> to use the hosted app. Start with a focused task, such as “Review this issue and propose a test plan before changing any code.”</p></details>
+<details><summary>How does Mindmappr use LM Studio?</summary><p>In a local setup, LM Studio can run a compatible model downloaded from Hugging Face. OpenClaw can send prompts to that model. The hosted app uses a separate setup, so changing your local model doesn’t change the hosted service.</p></details>
+<details><summary>What is an AI software factory?</summary><p>It’s a way to divide software development among specialized agents. One breaks down a request, another writes code, and others check the result. A person decides which changes to merge.</p></details>
+<details><summary>Does the demo run real coding agents?</summary><p>The demo uses scripted examples to illustrate each handoff. It doesn’t connect to a repository, execute code, or open a real pull request.</p></details>
+<details><summary>What goes into a project brief?</summary><p>You’ll choose a task, describe your goal, and set acceptance criteria. Download the resulting Markdown brief to use with your team or coding tools. Your entries stay in this browser tab.</p></details>
+<details><summary>How do I use my project brief?</summary><p>Add the brief to your project as an issue or paste it into your coding assistant. Review the proposed changes and run your own tests before merging.</p></details></div></section>
+</main><footer class="bar wrap"><a href="/">oAudrey home</a><a class="brand footbrand" href="#top"><img src="bot.svg" width="32" alt="">Mindmappr-bot</a><a href="#top">Back to top</a></footer>
+<dialog id="panel" aria-labelledby="title"><button class="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<script src="app.js"></script></body></html>
