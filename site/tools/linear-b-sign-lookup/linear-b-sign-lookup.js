@@ -104,8 +104,8 @@
       }
       return { query: raw, status: "none", matches: [], message: "No matching Linear B sign for \"" + q + "\"." };
     }
-    var sound = q.toLowerCase().replace(/[^a-z]/g, "");
-    if (!sound) {
+    var sound = q.toLowerCase();
+    if (!/^[a-z]+$/.test(sound)) {
       return { query: raw, status: "none", matches: [], message: "No matching Linear B sign for \"" + q + "\"." };
     }
     var exact = bySound(sound);
